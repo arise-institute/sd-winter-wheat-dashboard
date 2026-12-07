@@ -1,0 +1,195 @@
+# SD Winter Wheat Dashboard (website)
+
+A static, client-side dashboard over the SDSU winter wheat CPT trial
+data, in the spirit of
+[the Winter Wheat Innovation Lab](https://swaskaushal.github.io/winter-wheat-innovation-lab/),
+extended with a pick-your-own-years selector (any combination of years,
+not just a trailing window) and maturity (heading-date) based selection.
+
+## Layout
+
+A sidebar (brand, page nav, Region/Years controls) on desktop, since it
+keeps every control visible alongside the content instead of competing
+for space in a top bar. Below 900px wide it collapses into a slide-out
+drawer behind a hamburger button (top-left) with a tap-outside-to-close
+backdrop, tested down to phone width (375px): stat tiles reflow to 2
+columns, the leaderboard bars and Compare page stack appropriately, and
+the Varieties table scrolls horizontally with the Variety column pinned
+so you always know which row you're looking at.
+
+The Overview page's hero banner (`images/hero.jpg`) is a field photo of
+the CPT trial plots, with an SDSU-blue gradient ribbon overlay (gold
+eyebrow text, white title) carrying the region/year heading. To swap in
+a different photo, replace `images/hero.jpg` (any reasonably wide/short
+aspect ratio works; `background-position` in `styles.css`'s `.hero` rule
+controls the crop, with a mobile-specific override lower in the file for
+narrower images).
+
+## Running it
+
+No build step, no server-side code. Any static file server works:
+
+```bash
+cd website
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+To deploy (e.g. GitHub Pages): copy `index.html`, `styles.css`, `app.js`,
+and `site_data.json` to the repo/branch Pages serves from.
+
+## Regenerating the data
+
+`site_data.json` is generated, not hand-edited:
+
+```bash
+Rscript ../analysis/R/07_export_website_data.R
+```
+
+This re-reads the database and re-runs `fit_trial()` for every
+(region/state &times; non-empty subset of years) combination, the same
+engine used by `analysis/R/03_run_all.R` and the report generator. With 4
+years loaded that's 2<sup>4</sup>-1 = 15 year-combinations per scope;
+re-run it after loading new data (a new year, more locations, or
+heading-date/maturity records) or after any change to
+`analysis/R/01_fit_models.R`.
+
+## Pages
+
+- **Overview** &mdash; an editorial-style summary (trial average yield,
+  leading variety, experimental CV, environments combined), a trial-network
+  map of all 15 sites (click a pin to drill into that location -- dimmed
+  pins are outside the current Region/Location selection), a yield
+  leaderboard, an LSD "difference needed to matter" callout, and a
+  yield-vs-protein scatter, all for the current Region / Location / Years
+  selection. The map is a self-contained SVG with a simplified SD outline
+  (not survey-accurate boundaries) and town-center coordinates (not exact
+  field GPS) from the `locations` table -- no map tiles or external
+  libraries, consistent with the rest of the site having no runtime
+  dependencies. The yield-vs-protein scatter includes a dashed OLS
+  trendline with its equation, fit client-side over whatever varieties are
+  currently in view and labeled as a whole-selection tendency, not a claim
+  about any one variety.
+- **Varieties** &mdash; the full sortable table (click any column header),
+  search box, maturity (heading-date) range filter, and a "% of trial
+  average" toggle that appends each value's percentage of the scope's
+  grand mean (wheattrials.com's relative-performance convention). The
+  currently-sorted column highlights only the cells statistically tied
+  for the top performance group -- within one LSD of the best value,
+  direction-aware (lower is better for lodging/heading date) -- not a
+  fixed trait, not a/b/c/d letters, and not a whole-row shade. A **Grain
+  Protein Deviation (GPD)** column sits next to Protein: following
+  [Haley & Stromberger's CSU Wheat Program method](https://agsci.colostate.edu/wheat/wp-content/uploads/sites/85/2019/12/Grain-Protein-Deviation-5-19.pdf),
+  protein is regressed on yield separately *within each environment*
+  (across every variety tested there, using the same per-environment
+  plot-level means as `env_yield`/`env_protein`) -- not pooled across
+  already-combined multi-environment means, which would mix
+  between-environment variation into what's supposed to be a
+  same-environment yield/protein trade-off. A variety's GPD is the average
+  of its per-environment deviations across every environment (with enough
+  varieties to fit a line) in the current selection -- separating "more
+  protein" from "just lower-yielding." Computed in `compute_gpd()`
+  (`analysis/R/07_export_website_data.R`), not a separate replicated-plot
+  model, so it carries no LSD/CV of its own; the statline above the table
+  explains the method instead when GPD is the sorted column.
+- **Compare** &mdash; select 2 to 5 varieties from the current selection.
+  Exactly 2 adds a Head-to-Head Summary scorecard at the top first --
+  variety names, current scope/years context, shared-environment count,
+  and a win-rate bar per trait (Grain Yield / Test Weight / Grain
+  Protein: "X has had higher Y than Z in n/N shared trials (pct%)"),
+  computed from the raw per-environment matrices (`env_yield`,
+  `env_test_weight`, `env_protein` in `site_data.json`) -- the same
+  "win count out of shared trials" convention as wheattrials.com's
+  Head-to-Head Summary, with each trait's own denominator since not
+  every environment has every trait recorded (protein in particular).
+  Below that, the rich side-by-side view: an LSD-based "is this
+  difference real" callout, and a per-location grain yield bar chart (in
+  the style of wheattrials.com's head-to-head page) showing every
+  environment where both varieties were actually tested together --
+  plot-level arithmetic means, not the model-adjusted means used
+  elsewhere, exported alongside each cell's summary stats as `env_yield`
+  (and, for test weight, `env_test_weight`) in `site_data.json`. 3-5
+  varieties switch to a trait-rows &times; variety-columns table with the
+  best value in each row highlighted, matching wheattrials.com's
+  multi-variety "Table Display."
+
+  For exactly 2 varieties, a collapsed "More head-to-head views" panel
+  (View/Hide buttons, matching wheattrials.com's own pattern) adds three
+  more comparisons, all computed client-side from the raw per-environment
+  trait matrices -- no extra data beyond what's already in
+  `site_data.json`:
+  - **Grain Yield / Test Weight Regression Plot** -- a Finlay-Wilkinson
+    stability regression: each variety's value at an environment plotted
+    against that environment's mean across *every* variety tested there
+    (not just the two compared), with a fitted OLS line and equation per
+    variety. A slope above 1 means the variety gains more than average in
+    favorable environments and loses more in poor ones.
+  - **Yield Map** -- an SD trial-map pin per location where both varieties
+    were actually tested together, colored by which one averaged higher
+    yield there and by how much (4 margin tiers per direction: <2, 2-5,
+    5-8, 8+ bu/a), sized by how many years of shared data back it up.
+- **Recommend** &mdash; a weighted-priority shortlist (yield / test weight /
+  protein / earliness sliders), client-side min-max scoring -- a decision
+  aid, not agronomic advice.
+- **Sources** &mdash; methodology, data coverage caveats, and the
+  comparison against SDSU Extension's published results.
+
+## Controls
+
+- **Region**: Eastern / Central / Western / Statewide.
+- **Location** (drill into one site): every individual trial location,
+  grouped by region in the dropdown -- the single-location counterpart to
+  wheattrials.com's separate Single-Location Trial Data page, using the
+  exact same `fit_trial()` engine and JSON cell shape as the combined
+  scopes (a location is just another `scope` in `site_data.json`, keyed
+  by location name instead of region). Picking a Region button resets
+  this back to "All locations"; picking a location overrides the Region
+  selection for everything else on the page.
+- **Years**: tap any year present in the data (2023-2026 as of the last
+  export) to toggle it on/off -- pick just one (e.g. 2026 alone) or any
+  combination (e.g. 2024+2025+2026, or even a non-consecutive 2023+2026).
+  At least one year must stay selected. Selecting more than one year
+  restricts the analysis to varieties evaluated in every one of the
+  selected years, the same rule used throughout this pipeline.
+
+## Known gaps vs. wheattrials.com
+
+Left out because the underlying data doesn't exist in the loaded source
+files (not a display limitation):
+
+- Variety characteristics / disease-resistance ratings (market class,
+  origin, pedigree, 1-9 agronomic/disease scores). The database has
+  `germplasm.origin` / `pedigree` / `market_class` columns ready for this,
+  but they're NULL -- no such data was in the 2023-2026 source CSVs.
+- Historical depth back to 1974 -- only 2023-2026 is loaded.
+- The "regions most similar to yours" correlation-based location
+  suggestion on wheattrials.com's Multiple Location Trial Summary page --
+  not yet attempted.
+
+## Data notes carried over from `analysis/README.md`
+
+- Variety means come from the additive (variety + environment) model;
+  variety&times;environment is a separate GxE diagnostic, not what the
+  displayed means come from (see `analysis/README.md` for why).
+- Heading date stands in for "maturity" -- no direct physiological
+  maturity-date measurement exists in the 2023-2026 source files.
+  Coverage is partial (Brookings, Hayes, Onida, Selby, Winner only, and
+  not every year) -- see `etl/load_heading_date.py`.
+- Brookings-Fungicide is a full member of the Eastern region in every
+  combined view here (as well as its own location in the Excel reports),
+  by explicit decision -- this is why Eastern-region numbers differ from
+  the public SDSU Extension regional summary PDFs. See
+  `analysis/README.md`'s "Validated against the live SDSU Extension
+  website" section for the full comparison.
+- Three data corrections applied directly to `db/sdsu_wheat.db` (2026-12-06):
+  `NHH19668` was the experimental-line designation under which the variety
+  later released as `NE DUNBAR CLP` was entered at several 2026 sites --
+  merged into one germplasm record (`NE DUNBAR CLP`) so it now shows its
+  full combined environment count instead of being split in two; the
+  `Mount Vernon` location was renamed to `Mt Vernon` (both spellings were
+  already the same site via `location_aliases` -- this just fixes the
+  canonical display name, kept consistent for future loads via
+  `etl/config.py`'s `LOCATION_CODE_OVERRIDES`); and the `Surgis2025`
+  typo in `studies.study_name` was corrected to `Sturgis2025` (cosmetic
+  only -- that study's location had already resolved correctly to Sturgis
+  via the ETL's location-code override, so no numbers changed).

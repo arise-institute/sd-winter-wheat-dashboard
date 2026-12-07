@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SD Winter Wheat Dashboard</title>
+<link rel="stylesheet" href="styles.css?v=16">
+</head>
+<body>
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="layout">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark">SD</span>
+      <div>
+        <div class="brand-title">SD Winter Wheat Dashboard</div>
+        <div class="brand-sub">SDSU Winter Wheat CPT Variety Trials</div>
+      </div>
+    </div>
+
+    <nav class="side-nav" id="tabs">
+      <button class="tab active" data-page="overview">Overview</button>
+      <button class="tab" data-page="varieties">Varieties</button>
+      <button class="tab" data-page="compare">Compare</button>
+      <button class="tab" data-page="recommend">Recommend</button>
+      <button class="tab" data-page="sources">Sources</button>
+    </nav>
+
+    <div class="side-controls">
+      <div class="control-group">
+        <label>Region</label>
+        <div class="seg" id="scopeSeg"></div>
+      </div>
+      <div class="control-group">
+        <label>Location <span class="label-hint">(drill into one site)</span></label>
+        <select id="locationSelect"></select>
+      </div>
+      <div class="control-group">
+        <label>Years <span class="label-hint">(tap to combine)</span></label>
+        <div class="seg seg-multi" id="yearSeg"></div>
+      </div>
+      <div class="control-note" id="scopeNote"></div>
+    </div>
+  </aside>
+
+  <main id="app">
+    <section id="page-overview" class="page"></section>
+    <section id="page-varieties" class="page" hidden></section>
+    <section id="page-compare" class="page" hidden></section>
+    <section id="page-recommend" class="page" hidden></section>
+    <section id="page-sources" class="page" hidden></section>
+
+    <footer class="footer">
+      Data: SDSU Winter Wheat CPT variety trials, 2023&ndash;2026 &middot;
+      Generated from <code>DASHBOARD/analysis</code> &middot;
+      Not an official SDSU Extension publication.
+    </footer>
+  </main>
+</div>
+
+<script src="app.js?v=16"></script>
+</body>
+</html>
