@@ -1190,71 +1190,8 @@ function renderSources() {
   const el = document.getElementById("page-sources");
   el.innerHTML = `
     <div class="card sources-body">
-      <h2>Data &amp; method</h2>
-      <p>Built from SDSU's winter wheat CPT (Crop Performance Test) variety trial plot data, 2023&ndash;2026,
-      via the BrAPI-style database and R analysis pipeline in <code>DASHBOARD/</code>.</p>
-
-      <h3>How the numbers are produced</h3>
-      <p>Variety is always a fixed effect; replication is nested within environment (location &times; year).
-      A single year/region combines locations with environment (and variety&times;environment) as fixed
-      effects and replicate-within-environment as random; the reported means come from the additive model
-      (variety + environment) so a variety missing from a few environments still gets an estimable mean,
-      while variety&times;environment is tested separately as a genotype-by-environment diagnostic.</p>
-      <p>The <strong>Years</strong> control lets you pick any combination of years directly &mdash; just
-      2026 alone, or 2024+2025+2026, or any other mix. Picking more than one year restricts the analysis to
-      varieties evaluated in <em>every</em> one of the years selected &mdash; the same rule used throughout
-      this analysis pipeline.</p>
-      <p>Mean separation uses unprotected Fisher's LSD (shown as the LSD value and CV% for the trait, not as
-      in-table significance letters, to keep the table readable) &mdash; two varieties need to differ by at
-      least the LSD value before the difference is likely real rather than trial noise. In the Varieties
-      table, the currently sorted column highlights only the varieties statistically tied for the top
-      performance group &mdash; within one LSD of the best value, direction-aware so lower-is-better traits
-      (lodging, heading date) highlight correctly &mdash; not a/b/c/d letters, not a fixed trait, and not a
-      whole-row shade.</p>
-
-      <h3>Grain Protein Deviation (GPD)</h3>
-      <p>Protein and yield are naturally negatively correlated &mdash; higher-yielding entries tend to run
-      lower in protein simply from more starch being produced per unit of nitrogen taken up (the "dilution
-      effect"), not because the variety is agronomically worse. GPD separates that confound, following the
-      method described in Haley &amp; Stromberger, <a href="https://agsci.colostate.edu/wheat/wp-content/uploads/sites/85/2019/12/Grain-Protein-Deviation-5-19.pdf" target="_blank" rel="noopener">"Grain Protein Deviation"</a>
-      (Colorado Wheat / CSU Wheat Program, 2019): for each environment separately, protein is regressed on
-      yield across every variety tested there, and the vertical distance from that environment's line is the
-      variety's GPD at that one environment &mdash; deliberately <em>not</em> a single regression pooled
-      across already-combined multi-environment means, which would mix between-environment variation into
-      what's supposed to be a same-environment yield/protein trade-off. The value shown here is the average
-      of a variety's per-environment deviations across every environment (with enough varieties to fit a
-      line) in the current selection. A positive GPD means a variety carries more protein than its yield
-      level predicted at the environments it was tested in; negative means less. Computed directly from the
-      per-environment plot-level means already exported for the Compare page's regression/yield-map views,
-      not from a separate replicated-plot model, so no LSD or CV applies to it the way it does to the other
-      traits.</p>
-
-      <h3>Heading date ("maturity")</h3>
-      <p>No direct physiological maturity-date measurement was available for 2023&ndash;2026; heading date
-      (days to heading, Julian day) is used as the practical stand-in for relative maturity, which is the
-      common convention in cereal variety trials. Coverage is partial: only Brookings, Hayes, Onida, Selby,
-      and Winner have heading-date records, and not in every year &mdash; other locations will show no
-      heading date and are excluded by the maturity filter only when a range is actively narrowed away from
-      the full span.</p>
-
-      <h3>Independent verification</h3>
-      <p>Every analysis behind this site was cross-checked against a second, independently implemented
-      computation of the same model (plain least-squares refits vs. the mixed model) &mdash; see
-      <code>analysis/README.md</code> for the full methodology and verification report.</p>
-
-      <h3>Validated against SDSU Extension's published results</h3>
-      <p>Checked against the live PDFs at
-      <a href="https://extension.sdstate.edu/winter-wheat-variety-trial-results" target="_blank" rel="noopener">extension.sdstate.edu/winter-wheat-variety-trial-results</a>.
-      Yield, test weight, and protein matched closely almost everywhere. One deliberate methodology
-      difference: Brookings-Fungicide is included as a full member of the Eastern region in every combined
-      analysis here (as well as being its own location), which the published regional summaries do not
-      appear to do except when it's the only Eastern site with data at all for a given year &mdash; so
-      Eastern-region numbers on this site will differ from the public PDFs by design.</p>
-
-      <h3>Credits</h3>
-      <p>Sunish Sehgal &middot; SDSU Winter Wheat Breeder, and the SDSU CPT trial program team.
-      This dashboard is independent of, and not an official publication of, SDSU Extension.</p>
-      <p class="hint">Data generated ${state.data.meta.generated_at}.</p>
+      <h2>Data Source</h2>
+      <p><a href="https://extension.sdstate.edu/winter-wheat-variety-trial-results" target="_blank" rel="noopener">extension.sdstate.edu/winter-wheat-variety-trial-results</a></p>
     </div>
   `;
 }
