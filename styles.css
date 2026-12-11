@@ -282,6 +282,8 @@ td.lsd-top { background: var(--top-third); font-weight: 700; }
 .map-wrap { max-width: 480px; margin: 0 auto; }
 .sd-map-svg { width: 100%; height: auto; display: block; }
 .sd-outline { fill: #eef1f6; stroke: var(--border); stroke-width: 1.5; }
+.sd-river { fill: none; stroke: #a9c6e8; stroke-width: 1.6; stroke-linejoin: round; opacity: 0.85; }
+.sd-highway { fill: none; stroke: #c3c9d4; stroke-width: 1; stroke-dasharray: 3 2; }
 .map-pin circle { cursor: pointer; transition: opacity .15s, r .15s; }
 .map-pin:hover circle { opacity: 1 !important; r: 9; }
 .map-pin.active circle { stroke: var(--sd-gold); stroke-width: 3; }

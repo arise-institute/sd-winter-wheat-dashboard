@@ -66,7 +66,9 @@ heading-date/maturity records) or after any change to
   29-point simplification of the real South Dakota boundary (US Census
   cartographic boundary data, not hand-drawn -- recognizable, including
   the Big Sioux River jag and the Missouri River bulge, but not
-  survey-accurate at the county level) with town-center coordinates (not
+  survey-accurate at the county level), plus the Missouri, James, and
+  Cheyenne Rivers and I-90 as orientation landmarks (simplified from
+  Natural Earth line data) -- with town-center coordinates (not
   exact field GPS) from the `locations` table -- no map tiles or external
   libraries, consistent with the rest of the site having no runtime
   dependencies. Hovering a pin (desktop) enlarges it and shows the
