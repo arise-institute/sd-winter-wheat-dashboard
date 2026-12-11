@@ -237,3 +237,12 @@ files (not a display limitation):
   silently clamped its default max to the nearest whole-number step from
   the minimum -- hiding `SD Andes` (and any other variety at the extreme
   late end of the heading-date range) from the table by default.
+- Eleven LCS-brand germplasm display names given proper spacing
+  (2026-12-11): `LCSChrome`, `LCSHelixAX`, `LCSRunner`, `LCSSteelAX`,
+  `LCSJulep`, `LCSJet`, `LCSMissile`, `LCSWarbirdAX`, `LCSAries`,
+  `LCSMojo`, and `LCSRadar` are now `LCS Chrome`, `LCS Helix AX`,
+  `LCS Runner`, `LCS Steel AX`, `LCS Julep`, `LCS Jet`, `LCS Missile`,
+  `LCS Warbird AX`, `LCS Aries`, `LCS Mojo`, and `LCS Radar` -- matching
+  the spacing already used for these varieties in some of the raw field
+  files. `LCS ATOMIC AX` already had proper spacing and was left as is.
+  All raw run-together/all-caps spellings remain in `germplasm_aliases`.
