@@ -33,6 +33,8 @@ const state = {
   maturityRange: null, // [min, max] or null (no filter)
   showPct: false, // show each value's % of the trial average alongside it
   compareList: [], // 2-5 variety names currently in the Compare view
+  buySeedVariety: "", // variety preselected when jumping in from Recommend/Varieties, "" = all
+  buySeedSearch: "", // free-text filter (county/town/grower) on the Buy Seed page
 };
 
 async function boot() {
@@ -158,6 +160,18 @@ function selectLocation(name) {
   renderAll();
 }
 
+/** Jump to the Buy Seed tab pre-filtered to one variety -- used by the
+ * "Buy seed" links on the Varieties table and the Recommend shortlist. */
+function goToBuySeed(variety) {
+  state.buySeedVariety = variety || "";
+  state.page = "buyseed";
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.page === "buyseed"));
+  document.querySelectorAll(".page").forEach(p => p.hidden = true);
+  document.getElementById("page-buyseed").hidden = false;
+  closeMenu();
+  renderAll();
+}
+
 function wireTabs() {
   document.querySelectorAll(".tab").forEach(tab => {
     tab.onclick = () => {
@@ -247,6 +261,7 @@ function renderAll() {
   if (state.page === "varieties") renderVarieties(cell);
   if (state.page === "compare") renderCompare(cell);
   if (state.page === "recommend") renderRecommend(cell);
+  if (state.page === "buyseed") renderBuySeed();
   if (state.page === "sources") renderSources();
 }
 
@@ -561,7 +576,7 @@ function renderVarietyTable(allRows, stats) {
       <tbody>
         ${rows.map(r => `
           <tr>
-            <td>${r.variety}</td>
+            <td>${r.variety}${hasSeedSources(r.variety) ? ` <button class="buy-seed-btn buy-seed-btn-sm" data-variety="${escapeHtml(r.variety)}">Buy seed</button>` : ""}</td>
             ${TRAIT_ORDER.map(trait => cellHtml(r, trait)).join("")}
           </tr>`).join("") || `<tr><td colspan="${TRAIT_ORDER.length + 1}" class="empty-msg">No varieties match.</td></tr>`}
       </tbody>
@@ -574,6 +589,9 @@ function renderVarietyTable(allRows, stats) {
       else { state.sortTrait = trait; state.sortDir = "desc"; }
       renderVarietyTable(allRows, stats);
     };
+  });
+  host.querySelectorAll(".buy-seed-btn").forEach(btn => {
+    btn.onclick = () => goToBuySeed(btn.dataset.variety);
   });
 }
 
@@ -1074,6 +1092,96 @@ function computeRecommend(rows, traits) {
         <div class="rank-detail">Yield ${fmt(s.r.yield_bu_ac,1)} bu/a &middot; Test wt ${fmt(s.r.test_weight_lb_bu,1)} &middot; Protein ${fmt(s.r.protein_pct,1)}%${s.r.heading_date != null ? ` &middot; Heading day ${fmt(s.r.heading_date,0)}` : ""}</div>
       </div>
       <div class="rank-score">${s.score.toFixed(0)}</div>
+      ${hasSeedSources(s.r.variety) ? `<button class="buy-seed-btn" data-variety="${escapeHtml(s.r.variety)}">Buy seed</button>` : ""}
+    </div>
+  `).join("");
+  host.querySelectorAll(".buy-seed-btn").forEach(btn => {
+    btn.onclick = () => goToBuySeed(btn.dataset.variety);
+  });
+}
+
+/** Rows from the certified-seed directory (meta.seed_directory) matching
+ * one dashboard variety name, or all rows when variety is falsy. */
+function seedSourcesFor(variety) {
+  const dir = state.data.meta.seed_directory;
+  if (!dir) return [];
+  return dir.rows.filter(r => !variety || r.dashboard_variety === variety);
+}
+function hasSeedSources(variety) {
+  return seedSourcesFor(variety).length > 0;
+}
+
+/** Buy Seed: lets a producer go from "this variety does well for me" to
+ * "who do I call for certified seed" -- the certified-seed grower
+ * directory (meta.seed_directory) isn't scoped by Region/Location/Years
+ * like the rest of the site, so this reads directly off state.data. */
+function renderBuySeed() {
+  const el = document.getElementById("page-buyseed");
+  const dir = state.data.meta.seed_directory;
+  if (!dir || !dir.rows.length) { el.innerHTML = emptyMsg(); return; }
+
+  const varietyLabel = r => r.dashboard_variety || r.variety;
+  const varieties = [...new Set(dir.rows.map(varietyLabel))].sort();
+
+  el.innerHTML = `
+    <div class="card">
+      <h2>Buy certified seed</h2>
+      <div class="hint">South Dakota Crop Improvement Association certified-seed grower directory
+      (Hard Red Winter Wheat, Fall 2026/Spring 2027). These growers are not a marketing
+      organization for SDSU or SDCIA -- call directly to check availability and price.
+      Listed fields are planted with Foundation or Registered seed pending final certification;
+      growers will only accept tentative orders until the seed lot passes certification.</div>
+      <div class="toolbar">
+        <select id="buySeedVariety">
+          <option value="">All varieties</option>
+          ${varieties.map(v => `<option value="${escapeHtml(v)}" ${state.buySeedVariety === v ? "selected" : ""}>${escapeHtml(v)}</option>`).join("")}
+        </select>
+        <input type="search" id="buySeedSearch" placeholder="Search county, town, or grower..." value="${escapeHtml(state.buySeedSearch)}">
+      </div>
+      <div id="buySeedHost"></div>
+    </div>
+  `;
+  document.getElementById("buySeedVariety").onchange = (e) => { state.buySeedVariety = e.target.value; renderBuySeedList(); };
+  document.getElementById("buySeedSearch").oninput = (e) => { state.buySeedSearch = e.target.value; renderBuySeedList(); };
+  renderBuySeedList();
+}
+
+function renderBuySeedList() {
+  const host = document.getElementById("buySeedHost");
+  const dir = state.data.meta.seed_directory;
+  const varietyLabel = r => r.dashboard_variety || r.variety;
+  const q = state.buySeedSearch.trim().toLowerCase();
+
+  let rows = dir.rows.filter(r => !state.buySeedVariety || varietyLabel(r) === state.buySeedVariety);
+  if (q) {
+    rows = rows.filter(r => [r.county, r.town, r.grower].some(f => (f || "").toLowerCase().includes(q)));
+  }
+
+  const groups = new Map();
+  rows.forEach(r => {
+    const key = varietyLabel(r);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  });
+  const groupNames = [...groups.keys()].sort();
+
+  if (!groupNames.length) {
+    host.innerHTML = `<div class="empty-msg">No seed sources match this search.</div>`;
+    return;
+  }
+
+  host.innerHTML = groupNames.map(name => `
+    <div class="seed-group">
+      <h3>${escapeHtml(name)}</h3>
+      <div class="seed-grower-list">
+        ${groups.get(name).map(r => `
+          <div class="seed-grower-card">
+            <div class="seed-grower-name">${escapeHtml(r.grower)}</div>
+            <div class="seed-grower-loc">${escapeHtml(r.town || "")}${r.county ? `, ${escapeHtml(r.county)} County` : ""}</div>
+            <a class="seed-grower-phone" href="tel:${r.phone.replace(/[^0-9+]/g, "")}">${escapeHtml(r.phone)}</a>
+          </div>
+        `).join("")}
+      </div>
     </div>
   `).join("");
 }
