@@ -328,13 +328,36 @@ function renderOverview(cell) {
   drawLocationMap(document.getElementById("mapHost"), document.getElementById("mapLegend"));
 }
 
-/** Simplified South Dakota outline (lat, lon), enough to be recognizable --
- * not survey-accurate county/river boundaries. */
+/** South Dakota's actual outer boundary (lat, lon), simplified from US Census
+ * state-boundary data down to 29 vertices -- enough to be recognizable
+ * (including the Big Sioux River jag in the southeast and the Missouri
+ * River bulge in the south-central border) without survey-level detail. */
 const SD_OUTLINE = [
-  [45.94, -104.05], [45.94, -96.56], [43.85, -96.50], [43.00, -96.45],
-  [42.49, -96.45], [42.49, -98.50], [43.00, -98.50], [43.00, -104.05],
+  [45.9441, -104.0475], [45.9332, -96.5606], [45.8181, -96.5825], [45.6045, -96.8563],
+  [45.4128, -96.681], [45.2978, -96.451], [43.5014, -96.451], [43.4795, -96.5825],
+  [43.3973, -96.5277], [43.2221, -96.5606], [43.1235, -96.4346], [43.0523, -96.5113],
+  [42.8551, -96.5441], [42.7072, -96.6318], [42.4882, -96.4455], [42.5155, -96.6263],
+  [42.6579, -96.692], [42.8442, -97.2178], [42.8442, -97.6888], [42.8661, -97.8312],
+  [42.7675, -97.9517], [42.9482, -98.4665], [42.9975, -98.4994], [42.9975, -101.6267],
+  [43.003, -103.3246], [43.003, -104.053], [44.9966, -104.0585], [44.9966, -104.0421],
+  [45.9441, -104.0475],
 ];
+const SD_MAP_BOUNDS = { lonMin: -104.15, lonMax: -96.35, latMin: 42.4, latMax: 46.0 };
 const REGION_COLOR = { Eastern: "var(--sd-blue)", Central: "var(--accent-amber)", Western: "var(--green)" };
+
+/** Shared lon/lat -> SVG-pixel projection for every self-contained SD map
+ * (trial network, yield map) -- one set of bounds so they always agree. */
+function sdProjection(w, h, pad) {
+  const { lonMin, lonMax, latMin, latMax } = SD_MAP_BOUNDS;
+  return {
+    X: lon => pad + (lon - lonMin) / (lonMax - lonMin) * (w - 2 * pad),
+    Y: lat => pad + (latMax - lat) / (latMax - latMin) * (h - 2 * pad),
+  };
+}
+function sdOutlinePolygon(X, Y) {
+  const pts = SD_OUTLINE.map(([lat, lon]) => `${X(lon).toFixed(1)},${Y(lat).toFixed(1)}`).join(" ");
+  return `<polygon class="sd-outline" points="${pts}" />`;
+}
 
 function drawLocationMap(host, legendHost) {
   const coords = state.data.meta.location_coords || {};
@@ -343,12 +366,9 @@ function drawLocationMap(host, legendHost) {
   if (!names.length) { host.innerHTML = emptyMsg(); if (legendHost) legendHost.innerHTML = ""; return; }
 
   const w = 600, h = 380, pad = 24;
-  const lonMin = -104.05, lonMax = -96.45, latMin = 42.49, latMax = 45.94;
-  const X = lon => pad + (lon - lonMin) / (lonMax - lonMin) * (w - 2 * pad);
-  const Y = lat => pad + (latMax - lat) / (latMax - latMin) * (h - 2 * pad);
+  const { X, Y } = sdProjection(w, h, pad);
 
-  const outlinePts = SD_OUTLINE.map(([lat, lon]) => `${X(lon).toFixed(1)},${Y(lat).toFixed(1)}`).join(" ");
-  let svg = `<svg viewBox="0 0 ${w} ${h}" class="sd-map-svg"><polygon class="sd-outline" points="${outlinePts}" />`;
+  let svg = `<svg viewBox="0 0 ${w} ${h}" class="sd-map-svg">${sdOutlinePolygon(X, Y)}`;
 
   names.forEach(name => {
     const { lat, lon } = coords[name];
@@ -358,7 +378,9 @@ function drawLocationMap(host, legendHost) {
     const cx = X(lon).toFixed(1), cy = Y(lat).toFixed(1);
     svg += `<g class="map-pin${isPicked ? " active" : ""}" data-location="${name}">`
          + `<circle cx="${cx}" cy="${cy}" r="${isPicked ? 8 : 5.5}" fill="${REGION_COLOR[region] || "#888"}" opacity="${inView ? 1 : 0.3}">`
-         + `<title>${name} (${region})</title></circle></g>`;
+         + `<title>${name} (${region})</title></circle>`
+         + `<text class="pin-label" x="${cx}" y="${(Number(cy) - 10).toFixed(1)}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${name}</text>`
+         + `</g>`;
   });
   svg += `</svg>`;
   host.innerHTML = svg;
@@ -835,16 +857,13 @@ function drawYieldMap(host, cell, nameA, nameB) {
   }
 
   const w = 600, h = 380, pad = 24;
-  const lonMin = -104.05, lonMax = -96.45, latMin = 42.49, latMax = 45.94;
-  const X = lon => pad + (lon - lonMin) / (lonMax - lonMin) * (w - 2 * pad);
-  const Y = lat => pad + (latMax - lat) / (latMax - latMin) * (h - 2 * pad);
-  const outlinePts = SD_OUTLINE.map(([lat, lon]) => `${X(lon).toFixed(1)},${Y(lat).toFixed(1)}`).join(" ");
+  const { X, Y } = sdProjection(w, h, pad);
 
   const COLOR_A = ["#c7d6f2", "#7fa0dd", "#3366c2", "#0033A0"];
   const COLOR_B = ["#fbe3b8", "#f3c069", "#e8a200", "#b97900"];
   const tierOf = mag => mag < 2 ? 0 : mag < 5 ? 1 : mag < 8 ? 2 : 3;
 
-  let svg = `<svg viewBox="0 0 ${w} ${h}" class="sd-map-svg"><polygon class="sd-outline" points="${outlinePts}" />`;
+  let svg = `<svg viewBox="0 0 ${w} ${h}" class="sd-map-svg">${sdOutlinePolygon(X, Y)}`;
   margins.forEach(m => {
     const { lat, lon } = coords[m.location];
     const mag = Math.abs(m.avgDiff);
@@ -852,8 +871,12 @@ function drawYieldMap(host, cell, nameA, nameB) {
     const color = m.avgDiff > 0 ? COLOR_A[tier] : COLOR_B[tier];
     const r = 5 + Math.min(m.nYears, 6) * 1.6;
     const winner = m.avgDiff > 0 ? nameA : nameB;
-    svg += `<circle cx="${X(lon).toFixed(1)}" cy="${Y(lat).toFixed(1)}" r="${r.toFixed(1)}" fill="${color}" fill-opacity="0.9" stroke="#fff" stroke-width="1">`
-         + `<title>${m.location}: ${winner} by ${mag.toFixed(1)} bu/a avg (${m.nYears} year${m.nYears === 1 ? "" : "s"})</title></circle>`;
+    const cx = X(lon).toFixed(1), cy = Y(lat).toFixed(1);
+    svg += `<g class="map-pin yield-pin">`
+         + `<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}" fill="${color}" fill-opacity="0.9" stroke="#fff" stroke-width="1">`
+         + `<title>${m.location}: ${winner} by ${mag.toFixed(1)} bu/a avg (${m.nYears} year${m.nYears === 1 ? "" : "s"})</title></circle>`
+         + `<text class="pin-label" x="${cx}" y="${(Number(cy) - r - 4).toFixed(1)}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${m.location}</text>`
+         + `</g>`;
   });
   svg += `</svg>`;
 

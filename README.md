@@ -62,11 +62,17 @@ heading-date/maturity records) or after any change to
   pins are outside the current Region/Location selection), a yield
   leaderboard, an LSD "difference needed to matter" callout, and a
   yield-vs-protein scatter, all for the current Region / Location / Years
-  selection. The map is a self-contained SVG with a simplified SD outline
-  (not survey-accurate boundaries) and town-center coordinates (not exact
-  field GPS) from the `locations` table -- no map tiles or external
+  selection. The map is a self-contained SVG: the state outline is a
+  29-point simplification of the real South Dakota boundary (US Census
+  cartographic boundary data, not hand-drawn -- recognizable, including
+  the Big Sioux River jag and the Missouri River bulge, but not
+  survey-accurate at the county level) with town-center coordinates (not
+  exact field GPS) from the `locations` table -- no map tiles or external
   libraries, consistent with the rest of the site having no runtime
-  dependencies. The yield-vs-protein scatter includes a dashed OLS
+  dependencies. Hovering a pin (desktop) enlarges it and shows the
+  location name in a labeled callout; the same outline, projection, and
+  hover behavior are shared with the Compare page's Yield Map. The
+  yield-vs-protein scatter includes a dashed OLS
   trendline with its equation, fit client-side over whatever varieties are
   currently in view and labeled as a whole-selection tendency, not a claim
   about any one variety.

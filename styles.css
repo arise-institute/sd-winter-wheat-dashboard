@@ -283,8 +283,17 @@ td.lsd-top { background: var(--top-third); font-weight: 700; }
 .sd-map-svg { width: 100%; height: auto; display: block; }
 .sd-outline { fill: #eef1f6; stroke: var(--border); stroke-width: 1.5; }
 .map-pin circle { cursor: pointer; transition: opacity .15s, r .15s; }
-.map-pin:hover circle { opacity: 1 !important; }
+.map-pin:hover circle { opacity: 1 !important; r: 9; }
 .map-pin.active circle { stroke: var(--sd-gold); stroke-width: 3; }
+.map-pin .pin-label {
+  opacity: 0;
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--text);
+  pointer-events: none;
+  transition: opacity .15s;
+}
+.map-pin:hover .pin-label { opacity: 1; }
 .map-legend { display: flex; justify-content: center; gap: 18px; margin-top: 10px; flex-wrap: wrap; }
 .legend-item { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
 .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
