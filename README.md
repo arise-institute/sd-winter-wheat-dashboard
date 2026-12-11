@@ -138,7 +138,21 @@ heading-date/maturity records) or after any change to
     5-8, 8+ bu/a), sized by how many years of shared data back it up.
 - **Recommend** &mdash; a weighted-priority shortlist (yield / test weight /
   protein / earliness sliders), client-side min-max scoring -- a decision
-  aid, not agronomic advice.
+  aid, not agronomic advice. A "Buy seed" link on any shortlisted variety
+  that has one jumps to the Buy Seed tab, pre-filtered.
+- **Buy Seed** &mdash; the SD Crop Improvement Association's certified-seed
+  grower directory (Hard Red Winter Wheat section, Fall 2026/Spring 2027,
+  sdcrop.org), so a producer can go from "this variety does well for me"
+  straight to "who do I call for certified seed": grower, town/county, and
+  a tap-to-call phone number, filterable by variety or by county/town/
+  grower text search. Directory variety names are matched to our own
+  trial germplasm by normalized key where possible (`dashboard_variety` in
+  `meta.seed_directory`); a directory variety we don't trial (e.g. a
+  Montana forage release) is still listed, just with no trial-performance
+  link. Loaded from the PDF once into `etl/data/seed_directory_hrw_2026_27.json`
+  by `etl/load_seed_directory.py` into the `seed_producers` /
+  `seed_producer_varieties` tables -- not part of the yearly CSV pipeline,
+  so it only needs re-loading when SDCIA publishes a new directory.
 - **Sources** &mdash; methodology, data coverage caveats, and the
   comparison against SDSU Extension's published results.
 
@@ -201,3 +215,10 @@ files (not a display limitation):
   typo in `studies.study_name` was corrected to `Sturgis2025` (cosmetic
   only -- that study's location had already resolved correctly to Sturgis
   via the ETL's location-code override, so no numbers changed).
+- Two more location coordinates corrected (2026-12-10): `Winner` and
+  `Vivian` were off by 58 km and 44 km respectively (both specifically in
+  longitude), found by cross-checking all 15 locations against Wikipedia's
+  coordinates -- every other location matched within ~3 km, so these were
+  data-entry errors, not map-rendering bugs. This is why the trial-network
+  map used to show Winner sitting right on/near the Missouri River and
+  looking implausibly close to Platte.
