@@ -548,6 +548,8 @@ td.better { background: #eaf7f0; }
 .herb-card-section { font-size: 12.5px; line-height: 1.5; margin: 8px 0; }
 .herb-card-restrictions { font-size: 12.5px; margin: 8px 0; }
 .herb-card-restrictions ul { margin: 4px 0 0 18px; padding: 0; }
+.timing-list { margin: 6px 0 10px 18px; padding: 0; font-size: 12.5px; line-height: 1.6; }
+.timing-list li { margin-bottom: 4px; }
 
 .sources-body { font-size: 14px; line-height: 1.6; }
 .sources-body h3 { font-size: 14.5px; margin-top: 18px; }

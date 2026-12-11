@@ -36,13 +36,19 @@ const state = {
   buySeedVariety: "", // variety preselected when jumping in from Recommend/Varieties, "" = all
   buySeedSearch: "", // free-text filter (county/town/grower) on the Buy Seed page
   managementSubpage: "herbicide", // "planting" | "fertility" | "herbicide" | "fungicides" | "disease"
-  herbicideData: null, // lazy-loaded from herbicide_guide_2024.json
+  herbicideData: null, // lazy-loaded from herbicide_guide_2026.json
   herbicideStage: "", // growth-stage bucket filter, "" = all
   herbicideWeed: "", // weed name/search filter, "" = all
   herbicideSearch: "", // free-text/voice search filter
   diseaseData: null, // lazy-loaded from disease_id_guide.json
   diseasePart: "", // plant-part filter, "" = all
   diseaseSearch: "", // free-text/voice search filter
+  fungicideData: null, // lazy-loaded from fungicide_guide_2026.json
+  fungicideDisease: "", // disease filter, "" = all
+  fungicideSearch: "", // free-text/voice search filter
+  pestData: null, // lazy-loaded from pest_guide_2026.json
+  pestName: "", // pest filter, "" = all
+  pestSearch: "", // free-text/voice search filter
 };
 
 async function boot() {
@@ -283,6 +289,7 @@ const MANAGEMENT_SUBPAGES = [
   { key: "herbicide", label: "Herbicide" },
   { key: "disease", label: "Disease ID" },
   { key: "fungicides", label: "Fungicides" },
+  { key: "pest", label: "Pest" },
 ];
 
 function renderManagement() {
@@ -303,6 +310,8 @@ function renderManagement() {
   const host = document.getElementById("mgmtSubpageHost");
   if (state.managementSubpage === "herbicide") renderHerbicideTool(host);
   else if (state.managementSubpage === "disease") renderDiseaseTool(host);
+  else if (state.managementSubpage === "fungicides") renderFungicideTool(host);
+  else if (state.managementSubpage === "pest") renderPestTool(host);
   else renderManagementComingSoon(host, state.managementSubpage);
 }
 
@@ -380,7 +389,7 @@ function classifyStages(text) {
 function renderHerbicideTool(host) {
   if (!state.herbicideData) {
     host.innerHTML = `<div class="hint mgmt-coming-soon">Loading herbicide guide&hellip;</div>`;
-    fetch("herbicide_guide_2024.json", { cache: "no-store" })
+    fetch("herbicide_guide_2026.json", { cache: "no-store" })
       .then(r => r.json())
       .then(data => { state.herbicideData = data; if (state.page === "management" && state.managementSubpage === "herbicide") renderHerbicideTool(document.getElementById("mgmtSubpageHost")); })
       .catch(() => { host.innerHTML = `<div class="hint mgmt-coming-soon">Herbicide guide failed to load.</div>`; });
@@ -517,7 +526,7 @@ function herbicideCard(p, sections) {
       <div class="herb-card-rates">${p.rates.map(r => `<div>${escapeHtml(r)}</div>`).join("")}</div>
       ${sections.map(cs => `<div class="herb-card-section"><strong>${escapeHtml(cs.crop_label)}:</strong> ${escapeHtml(cs.full_text)}</div>`).join("")}
       ${p.key_restrictions && p.key_restrictions.length ? `<div class="herb-card-restrictions"><strong>Key restrictions:</strong><ul>${p.key_restrictions.map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul></div>` : ""}
-      <div class="hint">Cost: ${p.cost_range ? escapeHtml(p.cost_range) : "not listed"} &middot; Source: 2024 SDSU Pest Management Guide, p.${p.source_page}</div>
+      <div class="hint">Cost: ${p.cost_range ? escapeHtml(p.cost_range) : "not listed"} &middot; Source: 2026 SDSU Pest Management Guide, p.${p.source_page}</div>
     </details>
   `;
 }
@@ -616,6 +625,292 @@ function diseaseCard(d) {
       <div class="herb-card-section"><strong>Symptoms:</strong> ${escapeHtml(d.symptoms)}</div>
       <div class="herb-card-restrictions"><strong>Management:</strong><ul>${d.management.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>
       ${d.supplementary_note ? `<div class="hint">${escapeHtml(d.supplementary_note)}</div>` : ""}
+    </details>
+  `;
+}
+
+function plusMinusBadge(code) {
+  if (code === "+") return `<span class="rating-badge rating-e">Protects</span>`;
+  if (code === "-") return `<span class="rating-badge rating-na">&ndash;</span>`;
+  return `<span class="rating-badge rating-na">&ndash;</span>`;
+}
+
+// --- Fungicides -----------------------------------------------------------
+
+function renderFungicideTool(host) {
+  if (!state.fungicideData) {
+    host.innerHTML = `<div class="hint mgmt-coming-soon">Loading fungicide guide&hellip;</div>`;
+    fetch("fungicide_guide_2026.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => { state.fungicideData = data; if (state.page === "management" && state.managementSubpage === "fungicides") renderFungicideTool(document.getElementById("mgmtSubpageHost")); })
+      .catch(() => { host.innerHTML = `<div class="hint mgmt-coming-soon">Fungicide guide failed to load.</div>`; });
+    return;
+  }
+  const data = state.fungicideData;
+  const diseases = data.disease_efficacy_table.columns;
+
+  host.innerHTML = `
+    <div class="advisor-disclaimer">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Full guide (PDF)</a></div>
+    <div class="card herb-ratings-card">
+      <h3>Spray timing guidance</h3>
+      <ul class="timing-list">${data.timing_guidance.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
+      <div class="hint">Live, location-specific disease risk: <a href="https://climate.sdstate.edu/tools/smallgrains/" target="_blank" rel="noopener">SD Mesonet Small Grains Tool</a>.</div>
+    </div>
+    <div class="advisor-controls">
+      <div class="advisor-field">
+        <label>Disease</label>
+        <div class="seg advisor-chips" id="diseaseChipsF">
+          <button data-disease="">Any</button>
+          ${diseases.map(d => `<button data-disease="${escapeHtml(d)}">${escapeHtml(d)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="advisor-field">
+        <label>Or search / speak (product, disease, active ingredient)</label>
+        <div class="advisor-search-row">
+          <input type="search" id="fungicideSearch" placeholder="e.g. FHB, tebuconazole, Prosaro..." value="${escapeHtml(state.fungicideSearch)}">
+          <button type="button" id="fungicideMic" class="mic-btn" title="Speak" aria-label="Voice search">&#127908;</button>
+        </div>
+      </div>
+    </div>
+    <div id="fungicideRatings"></div>
+    <div id="fungicideResults"></div>
+  `;
+
+  document.querySelectorAll("#diseaseChipsF button").forEach(b => {
+    b.classList.toggle("active", b.dataset.disease === state.fungicideDisease);
+    b.onclick = () => { state.fungicideDisease = b.dataset.disease; renderFungicideTool(host); };
+  });
+  const searchInput = document.getElementById("fungicideSearch");
+  searchInput.oninput = (e) => { state.fungicideSearch = e.target.value; renderFungicideResults(); };
+  wireVoiceButton(document.getElementById("fungicideMic"), (text) => {
+    searchInput.value = text;
+    state.fungicideSearch = text;
+    renderFungicideResults();
+  });
+
+  renderFungicideRatings();
+  renderFungicideResults();
+}
+
+function renderFungicideRatings() {
+  const el = document.getElementById("fungicideRatings");
+  if (!el) return;
+  const disease = state.fungicideDisease;
+  if (!disease) { el.innerHTML = ""; return; }
+  const data = state.fungicideData;
+  const rows = data.disease_efficacy_table.rows
+    .map(r => ({ product_names: r.product_names, rating: r.ratings[disease] }))
+    .filter(r => r.rating != null)
+    .sort((a, b) => (b.rating === "+" ? 1 : 0) - (a.rating === "+" ? 1 : 0));
+
+  el.innerHTML = `
+    <div class="card herb-ratings-card">
+      <h3>${escapeHtml(disease)}</h3>
+      <div class="table-wrap">
+        <table class="herb-ratings-table">
+          <thead><tr><th style="text-align:left">Product</th><th>Label protection</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr><td style="text-align:left">${escapeHtml(r.product_names)}</td><td>${plusMinusBadge(r.rating)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderFungicideResults() {
+  const el = document.getElementById("fungicideResults");
+  if (!el) return;
+  const data = state.fungicideData;
+  const disease = state.fungicideDisease;
+  const search = (state.fungicideSearch || "").trim().toLowerCase();
+
+  // The disease-efficacy table's product_names are label synonyms for one
+  // product line (e.g. "Aframe, Azoxystar, Azoxy 2SC, Quadris, Satori,
+  // Tetraban"), which don't appear verbatim in a product's own prose -- so
+  // a disease filter is driven from the table's "+" rated rows, matched
+  // against each product's trade_names, rather than a text search.
+  let protectedNames = null;
+  if (disease) {
+    protectedNames = new Set();
+    data.disease_efficacy_table.rows
+      .filter(r => r.ratings[disease] === "+")
+      .forEach(r => r.product_names.split(",").forEach(n => protectedNames.add(n.trim().toLowerCase())));
+  }
+
+  const matches = data.products.filter(p => {
+    if (protectedNames) {
+      const hasMatch = p.trade_names.some(n => protectedNames.has(n.trim().toLowerCase()));
+      if (!hasMatch) return false;
+    }
+    if (search) {
+      const haystack = [
+        ...p.trade_names, p.active_ingredient, p.target_diseases_text, p.restrictions,
+        ...(p.target_diseases || []),
+      ].join(" ").toLowerCase();
+      if (!haystack.includes(search)) return false;
+    }
+    return true;
+  });
+
+  if (!disease && !search) {
+    el.innerHTML = `<div class="hint advisor-empty">Pick a disease above, or search/speak a product or active-ingredient name, to see matching fungicides.</div>`;
+    return;
+  }
+  if (matches.length === 0) {
+    el.innerHTML = `<div class="hint advisor-empty">No products matched. Try a broader filter.</div>`;
+    return;
+  }
+
+  el.innerHTML = `<div class="hint advisor-count">${matches.length} product${matches.length === 1 ? "" : "s"} matched.</div>`
+    + matches.map(fungicideCard).join("");
+}
+
+function fungicideCard(p) {
+  const restricted = p.restricted_use ? `<span class="rating-badge rating-p">Restricted use</span>` : "";
+  const frac = Array.isArray(p.frac_group) ? p.frac_group.join("+") : p.frac_group;
+  return `
+    <details class="herb-card">
+      <summary>
+        <span class="herb-card-name">${escapeHtml(p.trade_names.join(" / "))}</span>
+        <span class="herb-card-ai">${escapeHtml(p.active_ingredient)}${frac ? " &middot; FRAC " + escapeHtml(frac) : ""}</span>
+        ${restricted}
+      </summary>
+      <div class="herb-card-rates">${(p.application_rates || []).map(r => `<div>${escapeHtml(r)}</div>`).join("")}</div>
+      <div class="herb-card-section"><strong>Targets:</strong> ${escapeHtml(p.target_diseases_text || "n/a")}</div>
+      ${p.restrictions ? `<div class="herb-card-section">${escapeHtml(p.restrictions)}</div>` : ""}
+      <div class="hint">REI: ${escapeHtml(p.rei || "not listed")} &middot; Source: 2026 SDSU Pest Management Guide, p.${p.source_page}</div>
+    </details>
+  `;
+}
+
+// --- Pest (Insects) --------------------------------------------------------
+
+function renderPestTool(host) {
+  if (!state.pestData) {
+    host.innerHTML = `<div class="hint mgmt-coming-soon">Loading pest guide&hellip;</div>`;
+    fetch("pest_guide_2026.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => { state.pestData = data; if (state.page === "management" && state.managementSubpage === "pest") renderPestTool(document.getElementById("mgmtSubpageHost")); })
+      .catch(() => { host.innerHTML = `<div class="hint mgmt-coming-soon">Pest guide failed to load.</div>`; });
+    return;
+  }
+  const data = state.pestData;
+
+  host.innerHTML = `
+    <div class="advisor-disclaimer">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Full guide (PDF)</a></div>
+    <div class="advisor-controls">
+      <div class="advisor-field">
+        <label>Pest</label>
+        <div class="seg advisor-chips" id="pestChips">
+          <button data-pest="">Any</button>
+          ${data.pests.map(p => `<button data-pest="${escapeHtml(p.common_name)}">${escapeHtml(p.common_name)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="advisor-field">
+        <label>Or search / speak (pest or product name)</label>
+        <div class="advisor-search-row">
+          <input type="search" id="pestSearch" placeholder="e.g. aphid, grasshopper, Warrior..." value="${escapeHtml(state.pestSearch)}">
+          <button type="button" id="pestMic" class="mic-btn" title="Speak" aria-label="Voice search">&#127908;</button>
+        </div>
+      </div>
+    </div>
+    <div id="pestInfo"></div>
+    <div id="pestResults"></div>
+  `;
+
+  document.querySelectorAll("#pestChips button").forEach(b => {
+    b.classList.toggle("active", b.dataset.pest === state.pestName);
+    b.onclick = () => { state.pestName = b.dataset.pest; renderPestTool(host); };
+  });
+  const searchInput = document.getElementById("pestSearch");
+  searchInput.oninput = (e) => { state.pestSearch = e.target.value; renderPestResults(); };
+  wireVoiceButton(document.getElementById("pestMic"), (text) => {
+    searchInput.value = text;
+    state.pestSearch = text;
+    renderPestResults();
+  });
+
+  renderPestInfo();
+  renderPestResults();
+}
+
+function renderPestInfo() {
+  const el = document.getElementById("pestInfo");
+  if (!el) return;
+  const name = state.pestName;
+  if (!name) { el.innerHTML = ""; return; }
+  const data = state.pestData;
+  const pest = data.pests.find(p => p.common_name === name);
+  if (!pest) { el.innerHTML = ""; return; }
+
+  const ratingRows = data.pest_response_table.rows
+    .filter(r => r[name] != null)
+    .filter(r => r[name] === "+")
+    .map(r => ({ product: r.active_ingredient, group: r.mode_of_action_group }));
+
+  el.innerHTML = `
+    <div class="card herb-ratings-card">
+      <h3>${escapeHtml(pest.common_name)}</h3>
+      <div class="hint">${escapeHtml(pest.group || "")}${pest.status ? " &middot; " + escapeHtml(pest.status) : ""}</div>
+      ${ratingRows.length ? `
+        <div class="table-wrap">
+          <table class="herb-ratings-table">
+            <thead><tr><th style="text-align:left">Active ingredient</th><th>Mode of action</th></tr></thead>
+            <tbody>
+              ${ratingRows.map(r => `<tr><td style="text-align:left">${escapeHtml(r.product)}</td><td>${escapeHtml(r.group || "")}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      ` : `<div class="hint">No labeled active ingredients found for this pest in the product checklist.</div>`}
+    </div>
+  `;
+}
+
+function renderPestResults() {
+  const el = document.getElementById("pestResults");
+  if (!el) return;
+  const data = state.pestData;
+  const name = (state.pestName || "").toLowerCase();
+  const search = (state.pestSearch || "").trim().toLowerCase();
+
+  const matches = data.products.filter(p => {
+    const haystack = [
+      ...p.trade_names, p.active_ingredient, p.targeted_insects_label_text,
+      ...(p.targeted_insects || []), p.restrictions || "",
+    ].join(" ").toLowerCase();
+    if (name && !haystack.includes(name)) return false;
+    if (search && !haystack.includes(search)) return false;
+    return true;
+  });
+
+  if (!name && !search) {
+    el.innerHTML = `<div class="hint advisor-empty">Pick a pest above, or search/speak a pest or product name, to see matching insecticide options.</div>`;
+    return;
+  }
+  if (matches.length === 0) {
+    el.innerHTML = `<div class="hint advisor-empty">No products matched. Try a broader filter.</div>`;
+    return;
+  }
+
+  el.innerHTML = `<div class="hint advisor-count">${matches.length} product${matches.length === 1 ? "" : "s"} matched.</div>`
+    + matches.map(pestCard).join("");
+}
+
+function pestCard(p) {
+  const restricted = p.restricted_use ? `<span class="rating-badge rating-p">Restricted use</span>` : "";
+  const typeTag = p.treatment_type === "seed_treatment" ? "Seed treatment" : "Foliar";
+  return `
+    <details class="herb-card">
+      <summary>
+        <span class="herb-card-name">${escapeHtml(p.trade_names.join(" / "))}</span>
+        <span class="herb-card-ai">${escapeHtml(p.active_ingredients.join(" + "))}${p.mode_of_action_group ? " &middot; Group " + escapeHtml(p.mode_of_action_group) : ""} &middot; ${typeTag}</span>
+        ${restricted}
+      </summary>
+      <div class="herb-card-rates">${(p.rates || []).map(r => `<div>${escapeHtml(r)}</div>`).join("")}</div>
+      <div class="herb-card-section"><strong>Targets:</strong> ${escapeHtml(p.targeted_insects_label_text || "n/a")}</div>
+      ${p.restrictions ? `<div class="herb-card-section">${escapeHtml(p.restrictions)}</div>` : ""}
+      <div class="hint">REI: ${escapeHtml(p.rei || "not listed")}${p.phi ? " &middot; PHI: " + escapeHtml(p.phi) : ""} &middot; Source: 2026 SDSU Pest Management Guide, p.${p.source_page}</div>
     </details>
   `;
 }

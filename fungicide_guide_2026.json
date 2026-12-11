@@ -1,0 +1,1828 @@
+{
+  "source": "South Dakota Pest Management Guide - Wheat, 2026 edition (SDSU Extension S-0041-04-26)",
+  "source_url": "https://extension.sdstate.edu/sites/default/files/2026-01/S-0041-04-26.pdf",
+  "source_chapter": "Foliar Fungicides in Wheat (Madalyn Shires, Sierra Mesman), p.61-72",
+  "disclaimer": "For general guidance only. Always read and follow the actual product label before applying any fungicide; rates, restrictions and pre-harvest intervals here are condensed from the 2026 SDSU Pest Management Guide and may not reflect the most current label.",
+  "timing_guidance": [
+    "Wheat consistently shows a profitable fungicide response at flag leaf/heading or at flowering (Feekes 10.5.1), especially in seasons with higher moisture in the second half of the growing season.",
+    "Scout the second leaf below the flag leaf between flag leaf emergence and boot: 1-3 lesions there justifies a fungicide application.",
+    "If no disease is present at flag leaf/boot, scout again 3 days before flowering and consult the small-grains disease forecasting tool (climate.sdstate.edu/tools/smallgrains/) for both foliar disease and Fusarium head blight (scab) risk.",
+    "For Fusarium head blight (FHB/scab) management, the fungicide application window is flowering: applying before 50% of plants have flowered, or more than 4 days after flowering, may not provide sufficient protection.",
+    "Avoid using a fungicide with the same mode of action at tillering and again at flag leaf/flowering, to reduce resistance risk.",
+    "Fungicides are preventive, not curative: timing ahead of/at the start of disease development matters more than rate once severity is already high."
+  ],
+  "frac_table": [
+    {
+      "code": "1",
+      "group_name": "Methyl benzimidazole carbamates (MBC)"
+    },
+    {
+      "code": "3",
+      "group_name": "Demethylation inhibitor (DMI)"
+    },
+    {
+      "code": "7",
+      "group_name": "Succinate dehydrogenase inhibitor (SDHI)"
+    },
+    {
+      "code": "11",
+      "group_name": "Quinone outside inhibitor (QoI)"
+    },
+    {
+      "code": "M1",
+      "group_name": "Inorganic (copper salts)"
+    },
+    {
+      "code": "M3",
+      "group_name": "Dithiocarbamates and relatives"
+    }
+  ],
+  "disease_efficacy_table": {
+    "legend": {
+      "rating": {
+        "+": "provides protection",
+        "-": "does not provide protection"
+      },
+      "column_order_note": "Column order verified 2026-12-11 by rendering PDF page 63 (pdftoppm -r 200) of the 2026 guide and visually reading the table header and several data rows against the pdftotext extraction; the two matched exactly (no column rotation, unlike the 2024 herbicide weed-response table bug). 'Viathon' appears twice with identical values in the source PDF itself (not an extraction artifact) - kept as one row here."
+    },
+    "columns": [
+      "Leaf rust",
+      "Stem rust",
+      "Stripe rust",
+      "Tan spot",
+      "Septoria leaf and glume blotch",
+      "Stagonospora blotch",
+      "Powdery mildew",
+      "Black point",
+      "Fusarium head blight (FHB, scab)",
+      "Fusarium head blight (FHB, scab) suppression only",
+      "Bacterial leaf streak"
+    ],
+    "rows": [
+      {
+        "product_names": "Absolute Maxx",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Aframe, Azoxystar, Azoxy 2SC, Quadris, Satori, Tetraban",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "-",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Aframe Plus, Avaris, Cover XL, Quilt Xcel",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Alto 100 SL",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Bumper 41.8EC, Fitness, Propimax EC, Propi-Star EC, Shar-Shield PPZ, Tilt, Tide Propiconazole 41.8 EC, Topaz, Vigil",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "+",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Aproach",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "+",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Aproach Prima",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "+",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "+",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Badge SC",
+        "ratings": {
+          "Leaf rust": "-",
+          "Stem rust": "+",
+          "Stripe rust": "-",
+          "Tan spot": "-",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "+",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Onset 3.6L, Tebuconazole 3.6F, Tebu-Crop 3.6F, Tebuzol 3.6F, Toledo 3.6F",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "-",
+          "Septoria leaf and glume blotch": "-",
+          "Stagonospora blotch": "-",
+          "Powdery mildew": "-",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "+",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Caramba",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "+",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "+",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Delaro Complete",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Dithane F-45 Rainshield",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "-",
+          "Stripe rust": "-",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "-",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Dithane M-45, Fortuna 75 DWG, Koverall, Manzate Pro Stick, Penncozeb 75 DF, Penncozeb 80 WP, Roper DF Rainshield",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "-",
+          "Stripe rust": "-",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "-",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Evito 480 SC, Aftershock",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Fortix",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Headline, Headline SC",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "+",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Lucento",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Microthiol Disperss, Super Six",
+        "ratings": {
+          "Leaf rust": "-",
+          "Stem rust": "-",
+          "Stripe rust": "-",
+          "Tan spot": "-",
+          "Septoria leaf and glume blotch": "-",
+          "Stagonospora blotch": "-",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Miravis Ace",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "+",
+          "Fusarium head blight (FHB, scab)": "+",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Nexicor",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "+",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Priaxor Xemium",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "+",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Proline 480 SC",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "+",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Prosaro 421 SC",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "+",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Serenade ASO, Serenade MAX",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "-",
+          "Septoria leaf and glume blotch": "-",
+          "Stagonospora blotch": "-",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "+"
+        }
+      },
+      {
+        "product_names": "Sonata",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "-",
+          "Septoria leaf and glume blotch": "-",
+          "Stagonospora blotch": "-",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Sphaerex",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "+",
+          "Fusarium head blight (FHB, scab)": "+",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Stratego",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Stratego YLD",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Topguard",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "-",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "-",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "+",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Topguard EQ",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Trivapro",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "+",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Twinline",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "-",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "-",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Vertisan",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "+",
+          "Bacterial leaf streak": "-"
+        }
+      },
+      {
+        "product_names": "Viathon",
+        "ratings": {
+          "Leaf rust": "+",
+          "Stem rust": "+",
+          "Stripe rust": "+",
+          "Tan spot": "+",
+          "Septoria leaf and glume blotch": "+",
+          "Stagonospora blotch": "+",
+          "Powdery mildew": "+",
+          "Black point": "-",
+          "Fusarium head blight (FHB, scab)": "-",
+          "Fusarium head blight (FHB, scab) suppression only": "+",
+          "Bacterial leaf streak": "-"
+        }
+      }
+    ]
+  },
+  "products": [
+    {
+      "id": "absolute-maxx",
+      "trade_names": [
+        "Absolute Maxx"
+      ],
+      "active_ingredient": "tebuconazole + trifloxystrobin",
+      "frac_group": [
+        "3",
+        "11"
+      ],
+      "frac_group_abbr": "DMI, QoI",
+      "application_rates": [
+        "3-4 fl oz/A early season suppression",
+        "5.0 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Glume blotch, leaf blight, powdery mildew, rusts, and tan spot",
+      "resistance_management": "",
+      "restrictions": "Begin applications preventatively when conditions are favorable for disease development. For early season leaf disease suppression, apply 3-4 fl oz/A for suppression of tan spot, leaf blight, and powdery mildew. For optimum disease control, the lowest labeled rate of a spray non-ionic surfactant (NIS) may be tank-mixed, Absolute Maxx may be applied by ground, aerial or chemigation. Do not apply more than 5 fl oz of Absolute Maxx per season. Do not apply more than 2 consecutive applications of Absolute Maxx or other Group 11 containing fungicide per acre without alternating with at least 2 applications from a different mode of action (not group 11). Do not apply within 35 days of harvest. Do not allow livestock to graze within the treated area within 30 days after application, and do not harvest the treated crop for forage within 30 days after application or for hay and wheat straw within 45 days after application.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Glume blotch",
+        "leaf blight",
+        "powdery mildew",
+        "rusts",
+        "tan spot"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "aframe",
+      "trade_names": [
+        "Aframe",
+        "Azoxystar",
+        "Azoxy 2SC",
+        "Quadris",
+        "Satori",
+        "Tetraban"
+      ],
+      "active_ingredient": "azoxystrobin",
+      "frac_group": [
+        "11"
+      ],
+      "frac_group_abbr": "QoI",
+      "application_rates": [
+        "4-12 fl oz/A",
+        "7.5-11 fl oz/A for powdery mildew"
+      ],
+      "rei": "4 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf and glume blotch, and powdery mildew",
+      "resistance_management": "Do not apply more than 24 fl oz of product/A per season. Do not make more than two applications of strobilurin fungicides in one year to minimize resistance issues. Do not apply more than 0.40 lb ai/A/ year of azoxystrobin-containing products.",
+      "restrictions": "Do not apply within 14 days of grazing. Do not apply within 7 days for harvest of forage and hay. A crop oil concentrate adjuvant may be added at 1.0% V/V to optimize efficacy (Quadris, Aframe, AzoxyStar, Azoxy 2SC, Satori, and Tetraban). Do not apply Quadris, Aframe and Azoxy 2SC after Feekes growth stage 10.54 (full head emergence) (). An adjuvant such as Liberate, or Franchise may be added with Satori to enhance consistency and performance. Aframe, Azoxystar, Azoxy 2SC, Quadris, Satori, and Tetraban may be applied by ground, aerial, or chemigation.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf",
+        "glume blotch",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.54 (full head emergence)"
+      ]
+    },
+    {
+      "id": "aframe-plus",
+      "trade_names": [
+        "Aframe Plus",
+        "Avaris",
+        "Cover XL",
+        "Quilt Xcel"
+      ],
+      "active_ingredient": "azoxystrobin + propiconazole",
+      "frac_group": [
+        "11",
+        "3",
+        "7"
+      ],
+      "frac_group_abbr": "QoI, DMI,\n         SDHI",
+      "application_rates": [
+        "7-14 fl oz/A early season suppression",
+        "10.5-14 fl oz/A control of leaf diseases"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Glume blotch, leaf blight, powdery mildew, tan spot, Helminthosporium leaf blight, rust, and spot blotch",
+      "resistance_management": "",
+      "restrictions": "For early suppression of glume blotch, leaf blight, powdery mildew, and tan spot; apply in the spring and follow up with a second application for full season control. Flecking and burning is possible when mixed with herbicides and fertilizers at this time. Highest yields are normally obtained when applied when the flag leaf is 50% fully emerged. Applications may be made no closer than a 14-day interval. Can be applied through full head emergence (Feekes growth stage 10.5.4). Do not apply after this stage. Do not apply more than 28 fl oz/A per year. Do not apply more than 14 fl oz/A/application of Aframe Plus. Do not apply more than 0.22 lb ai of propiconazole-containing product/A/year. Do not apply more than 0.40 lb ai of azoxystrobin-containing product/A/year. 6) Do not apply within 7 days of harvest (7-day PHI) for forage and hay. Aframe Plus, Avaris, Cover Xl, and Quilt Xcel may be applied by ground, air, or chemigation.",
+      "other_notes": {},
+      "intro_note": "SDHI)",
+      "target_diseases": [
+        "Glume blotch",
+        "leaf blight",
+        "powdery mildew",
+        "tan spot",
+        "Helminthosporium leaf blight",
+        "rust",
+        "spot blotch"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.5.4"
+      ]
+    },
+    {
+      "id": "alto-100sl",
+      "trade_names": [
+        "Alto 100SL"
+      ],
+      "active_ingredient": "cyproconazole",
+      "frac_group": [
+        "3"
+      ],
+      "frac_group_abbr": "DMI",
+      "application_rates": [
+        "1.5-5.5 fl oz/A early season suppression (apply at Feekes 5)",
+        "3-5.5 fl oz/A control of leaf diseases"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, glume blotch, powdery mildew, leaf blight, Helminthosporium leaf blight, and spot blotch",
+      "resistance_management": "",
+      "restrictions": "For early season suppression of powdery mildew, leaf blight, glume blotch, and tan spot apply in the spring at Feekes Stage 5. For control of leaf diseases apply between Feekes 8 and Feekes 10.5.1 for the best results. Do not harvest forage or hay within 21 days of application. Do not apply within 30 days of harvest. Allow at least 14 days between applications. Do not apply more than 5.5 fl oz/A per year. Alto 100SL may be applied by ground, air or chemigation.\n\nBumper 41.8EC, Fitness, Propimax EC, Propi-Star EC, Shar-Shield PPZ, Tilt, Tide Propiconazole 41.8 EC,",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "glume blotch",
+        "powdery mildew",
+        "leaf blight",
+        "Helminthosporium leaf blight",
+        "spot blotch"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes 10.5.1",
+        "Feekes 8"
+      ]
+    },
+    {
+      "id": "bumper-41-8ec",
+      "trade_names": [
+        "Bumper 41.8EC",
+        "Fitness",
+        "Propimax EC",
+        "Propi-Star EC",
+        "Shar-Shield PPZ",
+        "Tilt",
+        "Tide Propiconazole 41.8EC",
+        "Topaz",
+        "Vigil"
+      ],
+      "active_ingredient": "propiconazole",
+      "frac_group": [
+        "3"
+      ],
+      "frac_group_abbr": "DMI",
+      "application_rates": [
+        "2-4 fl oz/A early suppression",
+        "4 fl oz/A control of leaf diseases and suppression of Fusarium head blight"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blotch, glume blotch, powdery mildew, leaf blight, Helminthosporium blight, spot blotch, and net blotch. Suppression only: Fusarium head blight (scab)",
+      "resistance_management": "",
+      "restrictions": "Do not apply within 30 days of harvest for forage, 40 days before harvest for grain and straw and 45 days before harvest for hay (Tide Propiconazole, PropiMax EC, and Shar-Shield PPZ). Do not apply within 30 days of harvest for forage or hay (Bumper 41.8 EC, Propicon 3.6EC, Propi-Star EC, Topaz, and Vigil). Do not apply PropiMax EC within 40 days of harvest of forage or hay. Do not apply Fitness within 45 days of harvest for grain and straw. Do not apply within 7 days of harvest for forage or hay (Fitness, Propi-Star EC, Tilt, and Topaz). Do not apply Bumper 41.8 EC, Fitness, Propicon 3.6EC, PropiMax EC, Propi-Star EC, Shar-Shield PPZ, Tide Propiconazole, Topaz, and Vigil after Feekes growth stage 10.5 (heading) to avoid possible illegal residues. Do not apply Tilt after Feekes growth stage 10.5.4 (Tilt). May be applied by ground, air or chemigation. Apply a minimum of 2 gal/A by air or 10 gal/A ground. Do not apply more than 4 fl oz/A per year if forage or hay will be harvested. Do not apply more than 8 fl oz of product/A per year.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "powdery mildew",
+        "leaf blight",
+        "Helminthosporium blight",
+        "spot blotch",
+        "net blotch"
+      ],
+      "suppression_only_diseases": [
+        "Fusarium head blight (scab)"
+      ],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.5 (heading)",
+        "Feekes growth stage 10.5.4 (Tilt)"
+      ]
+    },
+    {
+      "id": "aproach",
+      "trade_names": [
+        "Aproach"
+      ],
+      "active_ingredient": "picoxystrobin",
+      "frac_group": [
+        "11"
+      ],
+      "frac_group_abbr": "QoI",
+      "application_rates": [
+        "2-12 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blotch, glume blotch, net blotch, spot blotch, black point, and powdery mildew",
+      "resistance_management": "",
+      "restrictions": "Apply prior to disease presence. Minimum retreatment interval is 14 days. Apply immediately at flag leaf emergence (Feekes growth stage 9) for optimum results. Use the higher rate and shorter interval when disease pressure is high. Aproach may be applied by ground, air or chemigation. Do not apply more than 36 fluid ounces of Approach Funigicide or make more than 4 applications per year. The minimum pre-harvest interval (PHI) between the last application and harvest is 7 days for forage and 14 days for hay. Do not apply more than two sequential applications without alternating with another fungicide chemistry.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "net blotch",
+        "spot blotch",
+        "black point",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 9"
+      ]
+    },
+    {
+      "id": "aproach-prima",
+      "trade_names": [
+        "Aproach Prima"
+      ],
+      "active_ingredient": "picoxystrobin + cyproconazole",
+      "frac_group": [
+        "11",
+        "3"
+      ],
+      "frac_group_abbr": "QoI, DMI",
+      "application_rates": [
+        "3.4-6.8 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blotch, glume blotch, black point, powdery mildew, and spot blotch. Suppression only: Fusarium head blight (scab)",
+      "resistance_management": "",
+      "restrictions": "Apply prior to disease. Minimum retreatment interval is 14 days. Apply immediately at flag leaf emergence (Feekes growth stage 9) for optimum results. Use the higher rate and shorter interval when disease pressure is high. Do not apply with 45 days of harvest for grain or 21 days for forage and hay. Do not apply more than two sequential applications without alternating with another fungicide chemistry. Aproach Prima may be applied by ground, air or chemigation. Do not apply more than 6.8 fl oz of product/A per season.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "black point",
+        "powdery mildew",
+        "spot blotch"
+      ],
+      "suppression_only_diseases": [
+        "Fusarium head blight (scab)"
+      ],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 9"
+      ]
+    },
+    {
+      "id": "badge-sc",
+      "trade_names": [
+        "Badge SC"
+      ],
+      "active_ingredient": "copper oxychloride + copper hydroxide",
+      "frac_group": [
+        "M3"
+      ],
+      "frac_group_abbr": "Multi-site contact activity",
+      "application_rates": [
+        "0.5-1.8 pints/A"
+      ],
+      "rei": "48 hours",
+      "target_diseases_text": "Glume blotch, Helminthosporium leaf blight, Septoria leaf blotch, stem rust, Fusarium head blight suppression, and powdery mildew suppression",
+      "resistance_management": "",
+      "restrictions": "Apply Badge SC for early season disease control and again at early heading then followed with another application 10 days later. Use higher rates when conditions favor disease development. Max rate of 3.73 pt/A per season.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Glume blotch",
+        "Helminthosporium leaf blight",
+        "Septoria leaf blotch",
+        "stem rust",
+        "Fusarium head blight suppression",
+        "powdery mildew suppression"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "onset-3-6l",
+      "trade_names": [
+        "Onset 3.6L",
+        "Orius 3.6F",
+        "Tebuconazole 3.6F",
+        "Tebu-Crop 3.6F",
+        "Tebuzol 3.6F",
+        "Toledo 3.6F"
+      ],
+      "active_ingredient": "tebuconazole",
+      "frac_group": [
+        "3"
+      ],
+      "frac_group_abbr": "DMI",
+      "application_rates": [
+        "4 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, and head blight or scab",
+      "resistance_management": "",
+      "restrictions": "Apply in the spring. Make a second application up to Feekes growth stage 10.5 for season-long control. Applications may be made no closer than at 14-day intervals. A maximum of 4 fl oz/A may be applied per acre per crop season. Do not apply within 30 days of harvest. Straw may be fed or used for bedding. Do not allow livestock to graze or feed green forage to livestock prior to 6 days after treatment. Apply in a minimum of 10 gallons of spray solution per acre by ground, or in a minimum of 5 gallons of spray solution per acre by air.",
+      "other_notes": {
+        "Rusts": "Apply at the earliest sign of rust pustules on foliage.",
+        "Fusarium head blight": "Optimal timing of application for suppression is the beginning of flowering on main stem heads, or Feekes 10.51."
+      },
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "head blight or scab"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes 10.51",
+        "Feekes growth stage 10.5"
+      ]
+    },
+    {
+      "id": "caramba",
+      "trade_names": [
+        "Caramba"
+      ],
+      "active_ingredient": "metconazole",
+      "frac_group": [
+        "3"
+      ],
+      "frac_group_abbr": "DMI",
+      "application_rates": [
+        "(Early Season): 5- 8.3 fl oz/A (rate is dependent on disease being controlled)",
+        "(Regular Season): 10-14 fl oz/A (dependent on disease being controlled)",
+        "for Fusarium Head Blight suppression: 13.5-17 fl oz/A (regular season)"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, powdery mildew, Septoria leaf blotch, glume blotch, leaf blotch, net blotch, black point, and spot blotch. Suppression only: Fusarium head blight (scab)",
+      "resistance_management": "",
+      "restrictions": "Apply prior to disease development. Apply immediately after flag leaf emergence (Feekes growth stage 9) for optimum results. Maximum of two applications. Do not apply within 30 days of harvest. Do not apply more than 34 fl oz/A/Season. Early season diseases- 5-8.3 fl oz/A rate: Leaf Blotch, Net Blotch, Septoria Leaf Blotch, Spot Blotch, Powdery Mildew, Rust, Scald, Tan Spot. When the early season application rate is used a second application at flag leaf may be required to protect the flag leaf. Minimum retreatment interval is 6 days. There are no livestock feeding restrictions.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "powdery mildew",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "leaf blotch",
+        "net blotch",
+        "black point",
+        "spot blotch"
+      ],
+      "suppression_only_diseases": [
+        "Fusarium head blight (scab)"
+      ],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 9"
+      ]
+    },
+    {
+      "id": "delaro-complete",
+      "trade_names": [
+        "Delaro Complete"
+      ],
+      "active_ingredient": "prothioconazle + trifloxystrobin + fluopyram",
+      "frac_group": [
+        "3",
+        "11",
+        "7"
+      ],
+      "frac_group_abbr": "DMI, QoI, SDHI",
+      "application_rates": [
+        "4-6 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, powdery mildew, Septoria leaf blotch, and Stagonospora blotch",
+      "resistance_management": "",
+      "restrictions": "Begin applications preventatively when conditions are favorable for disease development. A second application may be made if needed after 14 days. For early control of powdery mildew, Septoria, Stagonospora, tan spot, and suppression of rusts apply at 4-6 fl oz/A. Maximum of two applications per year. Do not apply within 35 days of harvest. Do not apply Delaro Complete more than twice (16 fl oz/A)/ Season. Do not apply after Feekes 10.5. If up to a total of 8.0 fl oz of Delaro Complete per year are applied, do not allow livestock to graze within the treated area within 30 days are application, and do not harvest the treated crop for forage within 30 days after application or for hay within 45 days after application. If greater than 8.0 fl oz of Delaro Complete are applied per year, do not allow livestock to graze within the treated area, and do not harvest the treated crop for forage or hay.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "powdery mildew",
+        "Septoria leaf blotch",
+        "Stagonospora blotch"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes 10.5"
+      ]
+    },
+    {
+      "id": "dithane-f-45-rainshield",
+      "trade_names": [
+        "Dithane F-45 Rainshield"
+      ],
+      "active_ingredient": "manganese + zinc + ethylene bisdithiocarbamate ion",
+      "frac_group": [
+        "M3"
+      ],
+      "frac_group_abbr": "multi- site\n         contact",
+      "application_rates": [
+        "1.6 qt/A"
+      ],
+      "rei": "24 hours",
+      "target_diseases_text": "Helminthosporium leaf spot, leaf rust, glume blotch, Septoria leaf spot, and tan spot",
+      "resistance_management": "",
+      "restrictions": "Start application at onset of disease or when plants are in the tillering to jointing stage and repeat at 7-10 day intervals. The addition of Latron CS-7 to spray solutions will improve performance. Do not make more than three applications during the season. Do not apply after Feekes Growth Stage 10.5 (typically 35-45 days) but no less than 26 days before harvest. Do not graze livestock in treated areas prior to harvest. Maximum seasonal application rate is 4.8 quarts of product per acre.\n\nDithane M45, Fortuna 75 WDG, Koverall, Manzate Pro-Stick, Pennozeb 75 DF, Penncozeb 80 WP, Roper DF",
+      "other_notes": {},
+      "intro_note": "contact)",
+      "target_diseases": [
+        "Helminthosporium leaf spot",
+        "leaf rust",
+        "glume blotch",
+        "Septoria leaf spot",
+        "tan spot"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "dithane-m45",
+      "trade_names": [
+        "Dithane M45",
+        "Fortuna 75 WDG",
+        "Koverall",
+        "Manzate Pro Stick",
+        "Penncozeb 75 DF",
+        "Penncozeb 80 WP",
+        "Roper DF Rainshield"
+      ],
+      "active_ingredient": "mancozeb",
+      "frac_group": [
+        "M3"
+      ],
+      "frac_group_abbr": "multi-site contact",
+      "application_rates": [
+        "Dithane M45, Fortuna 75 WG, Koverall, Manzate Pro Stick, Roper DF Rainshield: 2 lbs/A",
+        "Penncozeb 75 DF, Penncozeb 80 WP: 1-2 lbs/A"
+      ],
+      "rei": "24 hours",
+      "target_diseases_text": "Leaf rust, tan spot, Helminthosporium leaf blight, Septoria leaf spot, and glume blotch",
+      "resistance_management": "",
+      "restrictions": "Start applications at disease onset or when crop is in the tillering to jointing stage and repeat at\n\n7-10 day intervals. Do not make more than three applications during the season. Do not apply after Feekes growth stage 10.5 or heading, and not less than 26 days before harvest. Do not graze livestock in treated areas prior to harvest. Do not apply more than 4.8 qts (Dithane M45), 6 lbs (Fortuna 75 WDG, Koverall, Penncozeb 80WP, Manzate Pro-Stick), or 6.4 lbs (Penncozeb 75 DF) of product per acre per year. Mancozeb products are not specifically labeled for stripe rust or stem rust, only for leaf rust. Low rates are intended for use at the tillering stage when the crop canopy volume is relatively small.",
+      "other_notes": {},
+      "intro_note": "Dithane M45, Fortuna 75 WG, Koverall, Manzate Pro Stick, Roper DF Rainshield",
+      "target_diseases": [
+        "Leaf rust",
+        "tan spot",
+        "Helminthosporium leaf blight",
+        "Septoria leaf spot",
+        "glume blotch"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.5"
+      ]
+    },
+    {
+      "id": "evito-480-sc",
+      "trade_names": [
+        "Evito 480 SC",
+        "Aftershock"
+      ],
+      "active_ingredient": "fluoxastrobin",
+      "frac_group": [
+        "11"
+      ],
+      "frac_group_abbr": "QoI",
+      "application_rates": [
+        "Evito 480 SC: (Early Season disease suppression of leaf, stem, and stripe rust): 1-2 fl oz/A",
+        "Evito 480 SC: 2-4 fl oz/A",
+        "Evito 480 SC: 2.5-4 fl oz/A for powdery mildew and stagonospora blotch",
+        "Aftershock: 2-4 fl oz/A",
+        "Aftershock: 2.5-4 fl oz/A for powdery mildew"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blotch, glume blotch, spot blotch, powdery mildew, and stagonospora blotch",
+      "resistance_management": "",
+      "restrictions": "Begin preventative applications when conditions favor disease development (from Feekes growth stage 5 up to Feekes growth stage 10.5 (heading)) and repeat at a 14-21 day interval if conditions remain favorable for disease development. Use the higher rate and shorter interval when disease pressure is high. Do not apply more than 8 fl oz/A/season. Do not apply after full head emergence (Feekes growth stage 10.5). Do not apply within 40 days of harvest of barley and wheat (EVITO 480 SC) or grain and straw (Aftershock). Do not apply within 7 days of harvest for forage and hay. Do not make more than one application prior to harvest of wheat forage. Evito 480 SC or Aftershock may be applied by ground, air or chemigation. Apply a minimum of 5 gal/A by air or 10 gal/A by ground. Do not apply more than two sequential applications without alternating with another fungicide chemistry.",
+      "other_notes": {},
+      "intro_note": "Evito 480 SC",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "spot blotch",
+        "powdery mildew",
+        "stagonospora blotch"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.5",
+        "Feekes growth stage 10.5 (heading)",
+        "Feekes growth stage 5"
+      ]
+    },
+    {
+      "id": "fortix",
+      "trade_names": [
+        "Fortix"
+      ],
+      "active_ingredient": "fluoxastrobin + flutriafol",
+      "frac_group": [
+        "11",
+        "3"
+      ],
+      "frac_group_abbr": "QoI, DMI",
+      "application_rates": [
+        "2-6 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blotch, glume blotch, and powdery mildew",
+      "resistance_management": "",
+      "restrictions": "Apply 2-3 fl oz/A early season control of Septoria, tan spot, powdery mildew, and suppression of rust. A second application after 14 days may be made if needed. Apply 4-6 fl oz/A when the flag leaf is 50% to fully emerged. Do not apply more than 12 fl oz/A per year. Do not apply more than 2 applications per year. Do not apply within 40 days of harvest of grain or straw. Do not apply within 15 days of harvest for hay or within 7 days of harvest for forage. Do not apply past Feekes 10.5.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes 10.5"
+      ]
+    },
+    {
+      "id": "headline",
+      "trade_names": [
+        "Headline",
+        "Headline SC"
+      ],
+      "active_ingredient": "pyraclostrobin",
+      "frac_group": [
+        "11"
+      ],
+      "frac_group_abbr": "QoI",
+      "application_rates": [
+        "6-9 fl oz/A",
+        "3-6 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blotch, glume blotch, powdery mildew, and black point",
+      "resistance_management": "",
+      "restrictions": "Maximum of two applications. Do not harvest wheat hay or feed green-chopped wheat within 14 days after application. Apply no later than the beginning of flowering (Feekes growth stage 10.5). Do not apply more than 18 fl oz/A per year. For early season control of tan spot, Septoria leaf and glume blotch, spot blotch when conditions favor disease development, apply 3 to 6 fl ozs per acre of Headline or Headline SC. When the early season application rate is used a second application of Headline or Headline SC may be required to protect the emerged flag leaf.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "powdery mildew",
+        "black point"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.5"
+      ]
+    },
+    {
+      "id": "lucento",
+      "trade_names": [
+        "Lucento"
+      ],
+      "active_ingredient": "bixafen + flutriafol",
+      "frac_group": [
+        "7",
+        "3"
+      ],
+      "frac_group_abbr": "SDHI, DMI",
+      "application_rates": [
+        "3-5.5 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blotch, glume blotch, and powdery mildew",
+      "resistance_management": "",
+      "restrictions": "Maximum 2 applications per year. Do not apply more than 11 fl oz of product/A/year. Do not apply within 30 days of harvest for stover, forage, or grain. For optimum control of foliar diseases, a surfactant must be tank mixed with Lucento fungicide. Lucento may be applied via ground, air, or chemigation.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "microthiol-disperss",
+      "trade_names": [
+        "Microthiol Disperss",
+        "Super Six"
+      ],
+      "active_ingredient": "sulfur",
+      "frac_group": [
+        "M4"
+      ],
+      "frac_group_abbr": "inorganic-multi site contact activity",
+      "application_rates": [
+        "Microthiol Disperss: 8-15 lbs/A",
+        "Super Six: 1-4 qt/acre"
+      ],
+      "rei": "24 hours",
+      "target_diseases_text": "Powdery mildew",
+      "resistance_management": "",
+      "restrictions": "Apply when symptoms first appear and repeat applications as necessary. Do not apply more than 15 lbs A.I. per acre per application. Do not apply more than 11 applications per year when applied at the lowest rate. Do not apply more than 39.6 lbs A.I. per acre per year. Minimum retreatment interval is 7 days. This product may be used up to the day of harvest.",
+      "other_notes": {},
+      "intro_note": "Microthiol Disperss",
+      "target_diseases": [
+        "Powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "miravis-ace",
+      "trade_names": [
+        "Miravis Ace"
+      ],
+      "active_ingredient": "pydiflumetofen + propiconazole",
+      "frac_group": [
+        "7",
+        "3"
+      ],
+      "frac_group_abbr": "SDHI, DMI",
+      "application_rates": [
+        "13.7 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Fusarium head blight, ergot, tan spot, powdery mildew, Septoria leaf blotch, glume blotch,Helminthosporium leaf spot, black point, spot blotch, and rusts",
+      "resistance_management": "Do not make more than two applications of Miravis Ace or other Group 7 and 3 fungicides before alternation with a fungicide that is not in Group 7 or 3 management.",
+      "restrictions": "For early season suppression, apply prior to disease development after first tiller visible to 2-6 node stage (Feekes 2-7). For hay and forage: do not apply more than one application and do not apply more than 13.7 fl oz/A. For grain: do not make more than 2 applications at the maximum rate per year (13.7 fl oz/A) and do not apply more than 27.4 fl oz/Acre/ year total. Repeat applications must be at a minimum of 14 days apart. Apply between Feekes growth stage 10.3 (head emerging) and Feekes 10.5.2 (mid-flowering) for Fusarium head blight. Do not apply Miravis Ace after full head emergence for grain. For forage and hay do not apply within 7 days of harvesting. Miravis Ace may be applied by ground, air, or chemigation.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Fusarium head blight",
+        "ergot",
+        "tan spot",
+        "powdery mildew",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "Helminthosporium leaf spot",
+        "black point",
+        "spot blotch",
+        "rusts"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes 10.5.2 (mid-flowering)",
+        "Feekes 2",
+        "Feekes growth stage 10.3 (head emerging)"
+      ]
+    },
+    {
+      "id": "nexicor",
+      "trade_names": [
+        "Nexicor"
+      ],
+      "active_ingredient": "fluxapyroxad + pyraclostrobin + propiconazole",
+      "frac_group": [
+        "7",
+        "11",
+        "3"
+      ],
+      "frac_group_abbr": "SDHI, QoI, DMI",
+      "application_rates": [
+        "7-13 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, powdery mildew, Septoria leaf blotch, glume blotch, black point, and spot blotch",
+      "resistance_management": "",
+      "restrictions": "Apply prior to disease development. Apply immediately after flag leaf emergence (Feekes growth stage 9) for optimum results. For early season control of Septoria leaf and glume blotch, spot blotch, and tan spot apply 3.5-7 fl oz/A with herbicide application or when conditions favor disease development. A second application may be required to protect the emerged flag leaf. Maximum of two applications. Do not harvest wheat hay or feed green- chopped wheat within 7 days of application. Do not apply more than two sequential applications without alternating with another fungicide chemistry. Apply no later than the beginning of flowering (Feekes growth stage 10.5). Do not apply more than 13 fl oz/A per year if forage or hay will be harvested.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "powdery mildew",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "black point",
+        "spot blotch"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.5",
+        "Feekes growth stage 9"
+      ]
+    },
+    {
+      "id": "priaxor-xemium",
+      "trade_names": [
+        "Priaxor Xemium"
+      ],
+      "active_ingredient": "fluxapyroxad + pyraclostrobin",
+      "frac_group": [
+        "7",
+        "11"
+      ],
+      "frac_group_abbr": "SDHI, QoI",
+      "application_rates": [
+        "4-8 fl oz/A (Dependent on disease being controlled)"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, powdery mildew, Septoria leaf and glume blotch, black point, and spot blotch",
+      "resistance_management": "",
+      "restrictions": "Apply prior to disease development. Apply immediately after flag leaf emergence (Feekes growth stage 9) for optimum results. For early season control of Septoria leaf and glume blotch, spot blotch, and tan spot when conditions favor disease development, apply 2 to 4 fl ozs per acre of Priaxor either alone or in combination with a herbicide application. If the early season application rate is used a second application may be required to protect the emerged flag leaf. Maximum of two applications. Do not harvest wheat hay or feed green-chopped wheat until 14 days after last application. Do not apply more than two sequential applications without alternating with another fungicide chemistry. Apply no later than the beginning of flowering (Feekes growth stage 10.5) but no less than 21 days before harvest. Do not apply more than 16 fl oz/A per year.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "powdery mildew",
+        "Septoria leaf",
+        "glume blotch",
+        "black point",
+        "spot blotch"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.5",
+        "Feekes growth stage 9"
+      ]
+    },
+    {
+      "id": "proline-480-sc",
+      "trade_names": [
+        "Proline 480 SC"
+      ],
+      "active_ingredient": "prothioconazole",
+      "frac_group": [
+        "3"
+      ],
+      "frac_group_abbr": "DMI",
+      "application_rates": [
+        "4.3-5.0 fl oz/A",
+        "for suppression of Fusarium Head Blight: 5-5.7 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blotch, glume blotch, Stagonospora blotch, and powdery mildew. Suppression only: Fusarium head blight (scab)",
+      "resistance_management": "",
+      "restrictions": "Start applications at disease onset and repeat at a 14-day interval if conditions remain favorable for disease development. Apply up to 2 applications per year. Do not apply more than 9.37 fl oz/A/year. Do not apply within 30 days of harvest. For optimum disease control, use a spray surfactant at the lowest specified rate. Proline may be applied by ground, air or chemigation. Apply a minimum of 2 gal/A by air if applied prior to early flowering or 5 gal/A by air if applied at the early flower growth stage (Feekes growth stage 10.51) or 10 gal/A ground. Chemigation is only allowed when applications are made prior to early flower.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blotch",
+        "glume blotch",
+        "Stagonospora blotch",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [
+        "Fusarium head blight (scab)"
+      ],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.51"
+      ]
+    },
+    {
+      "id": "prosaro-421-sc",
+      "trade_names": [
+        "Prosaro 421 SC"
+      ],
+      "active_ingredient": "prothioconazole + tebuconazole",
+      "frac_group": [
+        "3"
+      ],
+      "frac_group_abbr": "DMI",
+      "application_rates": [
+        "6.5-8.2 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Fusarium head blight (scab), leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blotch, Stagonospora blotch, and powdery mildew",
+      "resistance_management": "",
+      "restrictions": "Start applications at disease onset development. Do not apply more than 8.2 fl oz/A/year. Do not allow livestock to graze or feed green forage to livestock until 6 days after treatment. Do not apply within 30 days of harvest. Prosaro 421 SC may be applied by ground, air or chemigation. Apply a minimum of 2 gal/A by air or 10 gal/A ground. For optimum disease control, use a spray surfactant at the lowest specified rate.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Fusarium head blight (scab)",
+        "leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blotch",
+        "Stagonospora blotch",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "serenade-aso",
+      "trade_names": [
+        "Serenade ASO",
+        "Serenade Max"
+      ],
+      "active_ingredient": "Bacillus subtilis strain QST 713",
+      "frac_group": [
+        "44"
+      ],
+      "frac_group_abbr": "inducing host resistance",
+      "application_rates": [
+        "Serenade ASO: 0.5-2 quarts/A",
+        "Serenade MAX: 1-3 lbs/A"
+      ],
+      "rei": "4 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, powdery mildew, and bacterial blight and streak",
+      "resistance_management": "",
+      "restrictions": "Begin applications when conditions favor disease development and repeat at a 7-10 day interval if conditions remain favorable for disease development. Use the higher rates and shorter intervals when disease pressure is high. Serenade ASO, Serenade MAX have a 0-day preharvest interval. Serenade ASO, Serenade MAX may be applied by ground, air or chemigation.",
+      "other_notes": {},
+      "intro_note": "Serenade ASO",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "powdery mildew",
+        "bacterial blight",
+        "streak"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "sonata",
+      "trade_names": [
+        "Sonata"
+      ],
+      "active_ingredient": "Bacillus pumilus strain QST 2808",
+      "frac_group": [
+        "44"
+      ],
+      "frac_group_abbr": "inducing host resistance",
+      "application_rates": [
+        "1-4 qt/A"
+      ],
+      "rei": "4 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, and powdery mildew",
+      "resistance_management": "",
+      "restrictions": "Begin applications when conditions favor disease development and repeat at 7\u201314 day interval as needed. Use the higher rates and shorter intervals when disease pressure is high. Sonata has a 0-day pre-harvest interval. Sonata may be applied by ground, air (3-20 ga diluent) or chemigation.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "sphaerex",
+      "trade_names": [
+        "Sphaerex"
+      ],
+      "active_ingredient": "prothiconazole +meticonazole",
+      "frac_group": [
+        "3"
+      ],
+      "frac_group_abbr": "DMI",
+      "application_rates": [
+        "4-5 fl oz/A for early season application",
+        "5.5-7.3 fl oz/A for flag leaf application",
+        "7.3 fl oz/A for Head scab (Fusarium head blight)"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria blotch, Spot blotch, Stagonospora blotch, powdery mildew, black point, and Fusarium head blight",
+      "resistance_management": "",
+      "restrictions": "When conditions favor disease or disease pressure is high, use the higher specified rate. For aerial applications, apply in a minimum of 2 gallons per acre (gpa) total spray volume. For ground applications, apply a minimum of 5 gpa. For scab management best results, apply at the beginning of flowering using forward and reverse facing nozzles at higher water volumes to ensure thorough coverage of the heads. For aerial applications, apply in a minimum of 2 gpa total spray volume. For ground applications, apply a minimum of 10 gpa.\n\nDo not apply Sphaerex if the final spray solution contains fertilizer at a concentration more than 20% on a volume- to-volume (v/v) basis. Do not apply more than 7.3 fl ozs (0.054 lb metconazole plus 0.089 lb prothioconazole) per application per acre. Do not make more than 2 applications of Sphaerex or other Group 3 fungicides per acre per year. Do not apply more than 14.6 fl ozs (0.107 lb metconazole plus 0.179 lb prothioconazole) per acre per year. Sphaerex may be applied by ground, air, or chemigation.",
+      "other_notes": {
+        "Early Season": "Apply when conditions favor disease development or disease pressure is high prior to flag leaf emergence. When an early season application is used, a second application may be required to protect the flag leaf. Early season applications will not suppress or control head scab."
+      },
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria blotch",
+        "Spot blotch",
+        "Stagonospora blotch",
+        "powdery mildew",
+        "black point",
+        "Fusarium head blight"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "stratego",
+      "trade_names": [
+        "Stratego"
+      ],
+      "active_ingredient": "propiconazole + trifloxystrobin",
+      "frac_group": [
+        "3",
+        "11"
+      ],
+      "frac_group_abbr": "DMI, QoI",
+      "application_rates": [
+        "4-8 fl oz/A for early season disease suppression of rusts",
+        "10 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria blight, Stagonospora glume blotch, and powdery mildew",
+      "resistance_management": "",
+      "restrictions": "Begin preventative applications when conditions favor disease development. Reapply in 14 days if disease persists or if weather conditions favor continued disease. Apply 4 to 8 fl oz/A of Stratego for early season control of tan spot, Septoria, and powdery mildew and suppression of rust. A second application may be made if needed. Do not apply after full head emergence (Feekes growth stage 10.5 If 20 fl oz/A are applied (two applications), do not graze and do not cut for forage or hay. If one application (10 fl oz/A), do not graze or feed livestock treated forage for 30 days or harvest for hay 45 days after application. Do not apply more than two applications of strobilurin fungicides in one year. Stratego may be applied by ground, air or chemigation. Apply a minimum of 2 gal/A by air or 10 gal/A ground. Do not apply within 35 days of harvest. Do not apply more than 20 fl oz of product per acre.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria blight",
+        "Stagonospora glume blotch",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.5"
+      ]
+    },
+    {
+      "id": "stratego-yld",
+      "trade_names": [
+        "Stratego YLD"
+      ],
+      "active_ingredient": "prothioconazole + trifloxystrobin",
+      "frac_group": [
+        "3",
+        "11"
+      ],
+      "frac_group_abbr": "DMI, QoI",
+      "application_rates": [
+        "(Early Season): 2-4 fl oz/A",
+        "4 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria blotch, Stagonospora glume blotch, and powdery mildew",
+      "resistance_management": "",
+      "restrictions": "Begin preventative applications when conditions favor disease development. Reapply after 14 days if disease persists or if weather conditions favor continued disease. For early season disease control of tan spot, Septoria, Stagonospora, powdery mildew, and suppression of rusts use 2-4 fl oz/A. If up to 4 fl oz/A are used, do not graze or feed livestock treated forage for 30 days or harvest for hay within 45 days after application. If greater than 4 fl oz/A are applied per year do not allow livestock to graze within the treated area and do not harvest for forage or hay. Do not apply after full head emergence (Feekes growth stage 10.5). Stratego YLD may be applied by ground, air or chemigation. Apply a minimum of 2 gal/A by air or 10 gal/A ground. Do not apply within 35 days of harvest. Maximum of two applications. Stratego YLD may be applied by ground, air, or chemigation.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria blotch",
+        "Stagonospora glume blotch",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.5"
+      ]
+    },
+    {
+      "id": "topguard",
+      "trade_names": [
+        "Topguard"
+      ],
+      "active_ingredient": "flutrialfol",
+      "frac_group": [
+        "3"
+      ],
+      "frac_group_abbr": "DMI",
+      "application_rates": [
+        "10-14 fl oz/A",
+        "(suppression): 10-14 fl oz/A Fusarium Head Blight"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, Septoria leaf and glume blotch, and powdery mildew. Suppression only: Fusarium head blight",
+      "resistance_management": "",
+      "restrictions": "Apply preventively or when conditions are favorable for disease development. Repeat as necessary if conditions are favorable for disease development. For Fusarium head blight suppression, apply at anthesis (10.5.1). For aerial application, sse a minimum of 2 gallons of spray solution per acre. Do not apply more than 28 fl oz/A per year. Do not apply more than two times a year. Do not apply within 30 days of harvest when wheat is for grain, 15 days for hay.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "Septoria leaf",
+        "glume blotch",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [
+        "Fusarium head blight"
+      ],
+      "feekes_stage_mentions": []
+    },
+    {
+      "id": "topguard-eq",
+      "trade_names": [
+        "Topguard EQ"
+      ],
+      "active_ingredient": "flutrialfol + azoxystrobin",
+      "frac_group": [
+        "3",
+        "11"
+      ],
+      "frac_group_abbr": "DMI, QoI",
+      "application_rates": [
+        "general rate of 4-7 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, Septoria leaf and glume blotch, powdery mildew, and tan spot",
+      "resistance_management": "",
+      "restrictions": "Apply preventively or when conditions are favorable for disease development. Repeat as necessary if conditions are favorable for disease development. Do not apply past Feekes 10.54. Do not apply more than 7fl oz/A per application. Do not apply more than two times a year. Do not apply within 30 days of harvest when wheat is for grain, 15 days for hay, or 7 days for forage. For aerial application use a minimum of 2 gallons of spray solution per acre. For ground application use a minimum of 10 gallons of spray solution per acre. Topguard Eq may only be applied by ground or air.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "Septoria leaf",
+        "glume blotch",
+        "powdery mildew",
+        "tan spot"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes 10.54"
+      ]
+    },
+    {
+      "id": "trivapro",
+      "trade_names": [
+        "Trivapro"
+      ],
+      "active_ingredient": "benzovindiflupyr + azoxystrobin + propiconazole",
+      "frac_group": [
+        "7",
+        "11",
+        "3"
+      ],
+      "frac_group_abbr": "SDHI, QoI, DMI",
+      "application_rates": [
+        "9.4-13.7 fl oz/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf blight, glume blotch,Helminthosporium leaf blight, powdery mildew, black point, and spot blotch",
+      "resistance_management": "",
+      "restrictions": "Begin application prior to disease onset when conditions are conducive for disease. Apply Trivapro no closer than a 14-day schedule. Apply 9.4 oz/A in a tank mix with a labeled rate of a registered fungicide containing FRAC groups 3 and 11. Do not apply more than 13.7 fl oz/year. Do not exceed 2 applications per year. Do not apply after Feekes 10.5.4 (watery ripe). Do not apply within 7 days of harvest for forage and hay.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf blight",
+        "glume blotch",
+        "Helminthosporium leaf blight",
+        "powdery mildew",
+        "black point",
+        "spot blotch"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes 10.5.4 (watery ripe)"
+      ]
+    },
+    {
+      "id": "twinline",
+      "trade_names": [
+        "Twinline"
+      ],
+      "active_ingredient": "pyraclostrobin + metconazole",
+      "frac_group": [
+        "3",
+        "11"
+      ],
+      "frac_group_abbr": "DMI, Qol",
+      "application_rates": [
+        "7-9 fl oz/A- Diseases controlled: blight kernel, net blotch, Septoria glume blotch, rust, scald, kernal smudge",
+        "6-9 fl oz/A- Disease controlled: leaf blotch, Septoria leaf blotch, spot blotch, powdery mildew, stripe rust, tan spot, yellow leaf spot"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf and glume blotch, spot blotch, black point, and powdery mildew",
+      "resistance_management": "",
+      "restrictions": "For early season disease control of Septoria leaf, spot blotch and tan spot and suppression of leaf blotch, powdery mildew, and stripe rust use 6-9 fl oz/A along with an herbicide or when conditions favor disease development. A second application may be required to protect the emerged flag leaf. Use the higher rate and shorter interval when disease pressure is high. Maximum of twoapplications. The minimum retreatment interval is 6 days after\n\nthe first application. Apply no later than the beginning of flowering (Feekes 10.5). Do not apply more than 18 fl oz/A per season. Apply Twinline by air in a minimum of 5 gpa total spray volume. If applied by ground, apply a minimum of 10 gpa. Do not apply Twinline if the final spray solution contains fertilizer at a concentration greater than 20% on a v/v basis. Do not use adjuvants that contain methylated seed oil, crop oil concentrate or crop oil with emulsifier properties.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf",
+        "glume blotch",
+        "spot blotch",
+        "black point",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [],
+      "feekes_stage_mentions": [
+        "Feekes 10.5"
+      ]
+    },
+    {
+      "id": "vertisan",
+      "trade_names": [
+        "Vertisan"
+      ],
+      "active_ingredient": "penthiopyrad",
+      "frac_group": [
+        "7"
+      ],
+      "frac_group_abbr": "SDHI",
+      "application_rates": [
+        "10-24 fl oz/A",
+        "16-24 fl oz/A Tan spot only",
+        "10-24 fl oz/A suppression only for Powdery Mildew and Fusarium Head Blight"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf and glume blotch, and spot blotch. Suppression only: Fusarium head blight (scab), and powdery mildew",
+      "resistance_management": "",
+      "restrictions": "Apply prior to disease and repeat at a 7-14 day interval. Apply immediately after flag leaf emergence (Feekes growth stage 9) for optimum results. Use the higher rate and shorter interval when disease pressure is high. Do not apply after flowering (Feekes growth stage 10.51). Do not apply more than two sequential applications without alternating with another fungicide chemistry. There is no pre-harvest interval for the harvest of forage and hay or grazing. Apply a minimum of 2 gal/A by air or 15 gal/A by conventional ground sprayer or 10 gal/A by air-assisted ground sprayer. Do not apply more than 48 fl oz/A per season.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf",
+        "glume blotch",
+        "spot blotch"
+      ],
+      "suppression_only_diseases": [
+        "Fusarium head blight (scab)",
+        "powdery mildew"
+      ],
+      "feekes_stage_mentions": [
+        "Feekes growth stage 10.51",
+        "Feekes growth stage 9"
+      ]
+    },
+    {
+      "id": "viathon",
+      "trade_names": [
+        "Viathon"
+      ],
+      "active_ingredient": "tebuconazole + potassium phosphite",
+      "frac_group": [
+        "3",
+        "not classified"
+      ],
+      "frac_group_abbr": "DMI, unknown",
+      "application_rates": [
+        "2 pts/A"
+      ],
+      "rei": "12 hours",
+      "target_diseases_text": "Leaf rust, stem rust, stripe rust, tan spot, Septoria leaf and glume blotch, and powdery mildew. Suppression only: Fusarium head blight",
+      "resistance_management": "",
+      "restrictions": "Start applications at disease onset. For glume blotch applye when 50% of the heads on the main stem are in flower. Do not apply more than 2 pts/A/season. Do not apply within 30 days of harvest. Straw may be used for bedding. Do not allow livestock to graze or feed green forage until 6 days after treatment. Apply a minimum of 2 gal/A by air or 10 gal/A by air-assisted ground sprayer.",
+      "other_notes": {},
+      "intro_note": "",
+      "target_diseases": [
+        "Leaf rust",
+        "stem rust",
+        "stripe rust",
+        "tan spot",
+        "Septoria leaf",
+        "glume blotch",
+        "powdery mildew"
+      ],
+      "suppression_only_diseases": [
+        "Fusarium head blight"
+      ],
+      "feekes_stage_mentions": []
+    }
+  ]
+}

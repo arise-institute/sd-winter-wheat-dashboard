@@ -1,0 +1,1728 @@
+{
+  "source": "2026 South Dakota Pest Management Guide - Wheat, SDSU Extension, S-0041-04-26",
+  "source_url": "https://extension.sdstate.edu/sites/default/files/2026-01/S-0041-04-26.pdf",
+  "disclaimer": "Information is based on South Dakota Agricultural Experiment Station research and other research or observations; insecticides are included only after EPA registration. This is a summary and does not imply a guarantee -- the product label is the legal source of information and always takes precedence. Insecticides covered here are restricted use and require a South Dakota pesticide applicator license. Always read and follow the label. This guide does not include per-pest scouting thresholds or biology/life-cycle detail -- for scouting guidance, consult SDSU Extension's iGrow pest alerts and your local Extension Field Specialist.",
+  "data_gap_note": "The source guide (Foliar Insecticides in Wheat; Fungicide and Insecticide Seed Treatments in Wheat chapters) is organized as a product label reference, not a scouting guide: it does not provide per-pest biology, scouting procedures, or economic thresholds. The 'biology_scouting_thresholds' field below is intentionally left null rather than fabricated; it should be populated from a dedicated SDSU Extension scouting resource if one becomes available.",
+  "insecticide_mode_of_action_groups": [
+    {
+      "group_number": "1A",
+      "insecticide_class": "Carbamate"
+    },
+    {
+      "group_number": "1B",
+      "insecticide_class": "Organophosphate"
+    },
+    {
+      "group_number": "3A",
+      "insecticide_class": "Pyrethroid, Pyrethrin"
+    },
+    {
+      "group_number": "4A",
+      "insecticide_class": "Neonicotinoid"
+    },
+    {
+      "group_number": "4D",
+      "insecticide_class": "Butenolides"
+    },
+    {
+      "group_number": "5",
+      "insecticide_class": "Spinosyns"
+    },
+    {
+      "group_number": "8D",
+      "insecticide_class": "Borates"
+    },
+    {
+      "group_number": "15",
+      "insecticide_class": "Benzoylureas"
+    },
+    {
+      "group_number": "28",
+      "insecticide_class": "Diamides"
+    },
+    {
+      "group_number": "30",
+      "insecticide_class": "GABA-gated chloride channel allosteric modulators (GABA)"
+    },
+    {
+      "group_number": "NONE",
+      "insecticide_class": "No mode of action code assigned by IRAC"
+    }
+  ],
+  "pest_response_table": {
+    "legend": {
+      "rating": {
+        "+": "labeled for management in wheat",
+        "-": "not labeled for management in wheat"
+      },
+      "column_order_note": "Column order verified 2026-12-11 by rendering source PDF page 43 (220dpi) and visually reading the table, then cross-checking three full data rows (Methomyl, Chlorpyrifos, Alpha-cypermethrin) against the pdftotext-extracted values positionally -- all matched exactly. Canonical column order: Army cutworm, Pale western cutworm, Fall armyworm, True armyworm, Bird cherry oat aphid, English grain aphid, Greenbug, Russian wheat aphid, Grasshopper, Hessian fly, Brown wheat mite, Stink bug.",
+      "source_page": 43,
+      "title": "Check list of insects managed by each foliar insecticide for wheat"
+    },
+    "rows": [
+      {
+        "mode_of_action_group": "1A",
+        "active_ingredient": "Methomyl",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "-",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "1B",
+        "active_ingredient": "Chlorpyrifos",
+        "Army cutworm": "+",
+        "Pale western cutworm": "+",
+        "Fall armyworm": "-",
+        "True armyworm": "-",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "+",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "1B",
+        "active_ingredient": "Dimethoate",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "-",
+        "True armyworm": "-",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "+",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "1B",
+        "active_ingredient": "Malathion",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "-",
+        "True armyworm": "-",
+        "Bird cherry oat aphid": "-",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "-",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "1B + 3A",
+        "active_ingredient": "Chlorpyrifos + Lambda-cyhalothrin",
+        "Army cutworm": "+",
+        "Pale western cutworm": "+",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "+",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "3A",
+        "active_ingredient": "Alpha-cypermethrin",
+        "Army cutworm": "+",
+        "Pale western cutworm": "+",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "+",
+        "Brown wheat mite": "-",
+        "Stink bug": "+"
+      },
+      {
+        "mode_of_action_group": "3A",
+        "active_ingredient": "Beta-cyfluthrin",
+        "Army cutworm": "+",
+        "Pale western cutworm": "+",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "-",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "+"
+      },
+      {
+        "mode_of_action_group": "3A",
+        "active_ingredient": "Cyfluthrin",
+        "Army cutworm": "+",
+        "Pale western cutworm": "+",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "-",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "3A",
+        "active_ingredient": "Gamma-cyhalothrin",
+        "Army cutworm": "+",
+        "Pale western cutworm": "+",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "+",
+        "Brown wheat mite": "+",
+        "Stink bug": "+"
+      },
+      {
+        "mode_of_action_group": "3A",
+        "active_ingredient": "Lambda-cyhalothrin",
+        "Army cutworm": "+",
+        "Pale western cutworm": "+",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "+",
+        "Brown wheat mite": "+",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "3A",
+        "active_ingredient": "Zeta-cypermethrin",
+        "Army cutworm": "+",
+        "Pale western cutworm": "+",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "3A + 28",
+        "active_ingredient": "Lambda-cyhalothrin + Chlorantraniliprole",
+        "Army cutworm": "+",
+        "Pale western cutworm": "+",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "-",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "+",
+        "Hessian fly": "+",
+        "Brown wheat mite": "+",
+        "Stink bug": "+"
+      },
+      {
+        "mode_of_action_group": "4D",
+        "active_ingredient": "Flupyradifurone",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "-",
+        "True armyworm": "-",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "-",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "5",
+        "active_ingredient": "Spinetoram",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "-",
+        "English grain aphid": "-",
+        "Greenbug": "-",
+        "Russian wheat aphid": "-",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "5",
+        "active_ingredient": "Spinosad",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "-",
+        "English grain aphid": "-",
+        "Greenbug": "-",
+        "Russian wheat aphid": "-",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "8D",
+        "active_ingredient": "Sodium Tetraborohydrate Decahydrate",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "-",
+        "Hessian fly": "-",
+        "Brown wheat mite": "+",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "15",
+        "active_ingredient": "Diflubenzuron",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "-",
+        "True armyworm": "-",
+        "Bird cherry oat aphid": "-",
+        "English grain aphid": "-",
+        "Greenbug": "-",
+        "Russian wheat aphid": "-",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "28",
+        "active_ingredient": "Chlorantraniliprole",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "-",
+        "English grain aphid": "-",
+        "Greenbug": "-",
+        "Russian wheat aphid": "-",
+        "Grasshopper": "+",
+        "Hessian fly": "-",
+        "Brown wheat mite": "-",
+        "Stink bug": "-"
+      },
+      {
+        "mode_of_action_group": "NONE",
+        "active_ingredient": "Cinnamaldehyde",
+        "Army cutworm": "-",
+        "Pale western cutworm": "-",
+        "Fall armyworm": "+",
+        "True armyworm": "+",
+        "Bird cherry oat aphid": "+",
+        "English grain aphid": "+",
+        "Greenbug": "+",
+        "Russian wheat aphid": "+",
+        "Grasshopper": "-",
+        "Hessian fly": "-",
+        "Brown wheat mite": "+",
+        "Stink bug": "-"
+      }
+    ]
+  },
+  "pests": [
+    {
+      "id": "army-cutworm",
+      "common_name": "Army cutworm",
+      "group": "Cutworm (caterpillar)",
+      "status": "Sporadic pest of South Dakota wheat.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "chlorpyrifos",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "alpha_cypermethrin",
+        "beta_cyfluthrin",
+        "cyfluthrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "zeta_cypermethrin",
+        "lambda_cyhalothrin_chlorantraniliprole"
+      ],
+      "seed_treatment_products": []
+    },
+    {
+      "id": "pale-western-cutworm",
+      "common_name": "Pale western cutworm",
+      "group": "Cutworm (caterpillar)",
+      "status": "Sporadic pest of South Dakota wheat.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "chlorpyrifos",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "alpha_cypermethrin",
+        "beta_cyfluthrin",
+        "cyfluthrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "zeta_cypermethrin",
+        "lambda_cyhalothrin_chlorantraniliprole"
+      ],
+      "seed_treatment_products": []
+    },
+    {
+      "id": "fall-armyworm",
+      "common_name": "Fall armyworm",
+      "group": "Armyworm (caterpillar)",
+      "status": "Sporadic pest of South Dakota wheat.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "methomyl",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "alpha_cypermethrin",
+        "beta_cyfluthrin",
+        "cyfluthrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "zeta_cypermethrin",
+        "lambda_cyhalothrin_chlorantraniliprole",
+        "spinetoram",
+        "spinosad",
+        "sodium_tetraborohydrate_decahydrate",
+        "chlorantraniliprole",
+        "cinnamaldehyde"
+      ],
+      "seed_treatment_products": [
+        "lumivia_cpl"
+      ]
+    },
+    {
+      "id": "true-armyworm",
+      "common_name": "True armyworm",
+      "group": "Armyworm (caterpillar)",
+      "status": "Sporadic pest of South Dakota wheat.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "methomyl",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "alpha_cypermethrin",
+        "beta_cyfluthrin",
+        "cyfluthrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "zeta_cypermethrin",
+        "lambda_cyhalothrin_chlorantraniliprole",
+        "spinetoram",
+        "spinosad",
+        "sodium_tetraborohydrate_decahydrate",
+        "chlorantraniliprole",
+        "cinnamaldehyde"
+      ],
+      "seed_treatment_products": [
+        "lumivia_cpl"
+      ]
+    },
+    {
+      "id": "bird-cherry-oat-aphid",
+      "common_name": "Bird cherry-oat aphid",
+      "group": "Aphid",
+      "status": "One of the most common insect pests of wheat in South Dakota.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "methomyl",
+        "chlorpyrifos",
+        "dimethoate",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "alpha_cypermethrin",
+        "beta_cyfluthrin",
+        "cyfluthrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "zeta_cypermethrin",
+        "lambda_cyhalothrin_chlorantraniliprole",
+        "flupyradifurone",
+        "sodium_tetraborohydrate_decahydrate",
+        "cinnamaldehyde"
+      ],
+      "seed_treatment_products": [
+        "cruisermaxx_vibrance_cereals",
+        "cruiser_vibrance_quattro_warden_wr_ii_seed_shield_max",
+        "dyna_shield_foothold_extra_gaucho_xt_sativa_im_tebustar_im",
+        "dyna_shield_foothold_virock_sativa_imf",
+        "rancona_crest_warden_cereals_hr",
+        "raxil_pro_shield",
+        "salient_tmi",
+        "imidacloprid_group",
+        "thiamethoxam_group",
+        "clothianidin_group"
+      ]
+    },
+    {
+      "id": "english-grain-aphid",
+      "common_name": "English grain aphid",
+      "group": "Aphid",
+      "status": "One of the most common insect pests of wheat in South Dakota.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "methomyl",
+        "chlorpyrifos",
+        "dimethoate",
+        "malathion",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "alpha_cypermethrin",
+        "beta_cyfluthrin",
+        "cyfluthrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "zeta_cypermethrin",
+        "lambda_cyhalothrin_chlorantraniliprole",
+        "flupyradifurone",
+        "sodium_tetraborohydrate_decahydrate",
+        "cinnamaldehyde"
+      ],
+      "seed_treatment_products": [
+        "cruisermaxx_vibrance_cereals",
+        "cruiser_vibrance_quattro_warden_wr_ii_seed_shield_max",
+        "dyna_shield_foothold_extra_gaucho_xt_sativa_im_tebustar_im",
+        "dyna_shield_foothold_virock_sativa_imf",
+        "rancona_crest_warden_cereals_hr",
+        "raxil_pro_shield",
+        "salient_tmi",
+        "imidacloprid_group",
+        "thiamethoxam_group",
+        "clothianidin_group"
+      ]
+    },
+    {
+      "id": "greenbug",
+      "common_name": "Greenbug",
+      "group": "Aphid",
+      "status": "One of the most common insect pests of wheat in South Dakota.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "methomyl",
+        "chlorpyrifos",
+        "dimethoate",
+        "malathion",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "alpha_cypermethrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "zeta_cypermethrin",
+        "flupyradifurone",
+        "sodium_tetraborohydrate_decahydrate",
+        "cinnamaldehyde"
+      ],
+      "seed_treatment_products": [
+        "cruisermaxx_vibrance_cereals",
+        "cruiser_vibrance_quattro_warden_wr_ii_seed_shield_max",
+        "dyna_shield_foothold_extra_gaucho_xt_sativa_im_tebustar_im",
+        "dyna_shield_foothold_virock_sativa_imf",
+        "rancona_crest_warden_cereals_hr",
+        "raxil_pro_shield",
+        "salient_tmi",
+        "imidacloprid_group",
+        "thiamethoxam_group",
+        "clothianidin_group"
+      ]
+    },
+    {
+      "id": "russian-wheat-aphid",
+      "common_name": "Russian wheat aphid",
+      "group": "Aphid",
+      "status": "Common aphid pest of wheat in South Dakota.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "methomyl",
+        "chlorpyrifos",
+        "dimethoate",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "alpha_cypermethrin",
+        "beta_cyfluthrin",
+        "cyfluthrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "zeta_cypermethrin",
+        "lambda_cyhalothrin_chlorantraniliprole",
+        "flupyradifurone",
+        "sodium_tetraborohydrate_decahydrate",
+        "cinnamaldehyde"
+      ],
+      "seed_treatment_products": [
+        "cruisermaxx_vibrance_cereals",
+        "cruiser_vibrance_quattro_warden_wr_ii_seed_shield_max",
+        "dyna_shield_foothold_extra_gaucho_xt_sativa_im_tebustar_im",
+        "dyna_shield_foothold_virock_sativa_imf",
+        "rancona_crest_warden_cereals_hr",
+        "raxil_pro_shield",
+        "salient_tmi",
+        "imidacloprid_group",
+        "thiamethoxam_group",
+        "clothianidin_group"
+      ]
+    },
+    {
+      "id": "grasshopper",
+      "common_name": "Grasshopper",
+      "group": "Grasshopper",
+      "status": "Sporadic pest of South Dakota wheat.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "chlorpyrifos",
+        "dimethoate",
+        "malathion",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "alpha_cypermethrin",
+        "beta_cyfluthrin",
+        "cyfluthrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "zeta_cypermethrin",
+        "lambda_cyhalothrin_chlorantraniliprole",
+        "spinetoram",
+        "spinosad",
+        "diflubenzuron",
+        "chlorantraniliprole"
+      ],
+      "seed_treatment_products": [
+        "cruisermaxx_vibrance_cereals",
+        "cruiser_vibrance_quattro_warden_wr_ii_seed_shield_max",
+        "imidacloprid_group",
+        "lumivia_cpl",
+        "clothianidin_group"
+      ]
+    },
+    {
+      "id": "hessian-fly",
+      "common_name": "Hessian fly",
+      "group": "Fly",
+      "status": "Larvae attack at the base of the plant; several products target emerging adults or larvae.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "alpha_cypermethrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "lambda_cyhalothrin_chlorantraniliprole"
+      ],
+      "seed_treatment_products": [
+        "cruisermaxx_vibrance_cereals",
+        "cruiser_vibrance_quattro_warden_wr_ii_seed_shield_max",
+        "dyna_shield_foothold_extra_gaucho_xt_sativa_im_tebustar_im",
+        "rancona_crest_warden_cereals_hr",
+        "raxil_pro_shield",
+        "salient_tmi",
+        "imidacloprid_group",
+        "thiamethoxam_group",
+        "clothianidin_group"
+      ]
+    },
+    {
+      "id": "brown-wheat-mite",
+      "common_name": "Brown wheat mite",
+      "group": "Mite",
+      "status": "Occasional pest of South Dakota wheat.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "chlorpyrifos",
+        "dimethoate",
+        "chlorpyrifos_lambda_cyhalothrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin",
+        "lambda_cyhalothrin_chlorantraniliprole",
+        "sodium_tetraborohydrate_decahydrate",
+        "cinnamaldehyde"
+      ],
+      "seed_treatment_products": []
+    },
+    {
+      "id": "stink-bug",
+      "common_name": "Stink bug",
+      "group": "True bug",
+      "status": "Sporadic pest of South Dakota wheat; fewer labeled foliar options than aphids or caterpillars.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [
+        "alpha_cypermethrin",
+        "beta_cyfluthrin",
+        "gamma_cyhalothrin",
+        "lambda_cyhalothrin_chlorantraniliprole"
+      ],
+      "seed_treatment_products": []
+    },
+    {
+      "id": "wireworm",
+      "common_name": "Wireworm",
+      "group": "Beetle larva (soil-dwelling)",
+      "status": "Soil pest managed only at planting; not targeted by any foliar insecticide in this guide, only by seed treatments.",
+      "biology_scouting_thresholds": null,
+      "foliar_products": [],
+      "seed_treatment_products": [
+        "apprise_fi_lancaster_fnl_nipsit_suite",
+        "cruisermaxx_vibrance_cereals",
+        "cruiser_vibrance_quattro_warden_wr_ii_seed_shield_max",
+        "dyna_shield_foothold_extra_gaucho_xt_sativa_im_tebustar_im",
+        "dyna_shield_foothold_virock_sativa_imf",
+        "intego_suite_cereals_of",
+        "rancona_crest_warden_cereals_hr",
+        "raxil_pro_shield",
+        "salient_tmi",
+        "teraxxa_f4",
+        "imidacloprid_group",
+        "thiamethoxam_group",
+        "lumivia_cpl",
+        "clothianidin_group",
+        "teraxxa_broflanilide"
+      ]
+    }
+  ],
+  "products": [
+    {
+      "id": "methomyl",
+      "trade_names": [
+        "Lannate LV",
+        "Lannate SP",
+        "Nudrin LV",
+        "Nudrin SP"
+      ],
+      "active_ingredients": [
+        "Methomyl"
+      ],
+      "mode_of_action_group": "1A",
+      "insecticide_class": "Carbamate",
+      "restricted_use": true,
+      "rei": "48 hours",
+      "phi": "14 days",
+      "targeted_insects_label_text": "Fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphids, English grain aphids, greenbugs, and Russian wheat aphids.",
+      "targeted_insects": [
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid"
+      ],
+      "restrictions": "Do not apply more than 6 pts/A per crop. Do not make more than 4 applications in a single season.",
+      "source_page": 43,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "chlorpyrifos",
+      "trade_names": [
+        "Chlorpyrifos 4E",
+        "Chlorpyrifos 4E AG",
+        "Lorsban 75 WG",
+        "Pilot 4E",
+        "Vulcan",
+        "Warhawk",
+        "Warhawk ClearForm",
+        "Yuma 4E"
+      ],
+      "active_ingredients": [
+        "Chlorpyrifos"
+      ],
+      "mode_of_action_group": "1B",
+      "insecticide_class": "Organophosphate",
+      "restricted_use": true,
+      "rei": "24 hours",
+      "phi": "28 days for harvest",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, greenbug nymphs and adults, Russian wheat aphid nymphs and adults, wheat mite nymphs and adults, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Army cutworm",
+        "Pale western cutworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Brown wheat mite"
+      ],
+      "restrictions": "Do not apply more than 0.5 lb ai/A in a single application. Do not make more than 2 applications of products containing chlorpyrifos in a single season. Do not apply more than 1.0 lb ai/A of chlorpyrifos in a single season.",
+      "source_page": 44,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "dimethoate",
+      "trade_names": [
+        "Dimate 4E",
+        "Dimethoate 400",
+        "Dimethoate 400 EC",
+        "Dimethoate 4EC"
+      ],
+      "active_ingredients": [
+        "Dimethoate"
+      ],
+      "mode_of_action_group": "1B",
+      "insecticide_class": "Organophosphate",
+      "restricted_use": true,
+      "rei": "48 hours (grain)",
+      "phi": "35 days grain; 14 days grazing",
+      "targeted_insects_label_text": "Bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, greenbug nymphs and adults, Russian wheat aphid nymphs and adults, brown wheat mite nymphs and adults, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Brown wheat mite"
+      ],
+      "restrictions": "Do not apply more than 0.5 lb ai/A in a single application or 0.5 lb ai/A in a single season.",
+      "source_page": 44,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "malathion",
+      "trade_names": [
+        "Fyfanon",
+        "Fyfanon 57% EC",
+        "Fyfanon EW",
+        "Fyfanon ULV AG",
+        "Malathion 5",
+        "Malathion 5EC",
+        "Malathion 57 EC",
+        "Malathion 57%",
+        "Malathion 8 Aquamul",
+        "Malathion ULV"
+      ],
+      "active_ingredients": [
+        "Malathion"
+      ],
+      "mode_of_action_group": "1B",
+      "insecticide_class": "Organophosphate",
+      "restricted_use": true,
+      "rei": "12 hours",
+      "phi": "7 days",
+      "targeted_insects_label_text": "English grain aphid nymphs, greenbug nymphs and adults, and grasshopper nymphs.",
+      "targeted_insects": [
+        "English grain aphid",
+        "Greenbug",
+        "Grasshopper"
+      ],
+      "restrictions": null,
+      "source_page": 44,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "chlorpyrifos_lambda_cyhalothrin",
+      "trade_names": [
+        "Lambdafos"
+      ],
+      "active_ingredients": [
+        "Chlorpyrifos",
+        "Lambda-cyhalothrin"
+      ],
+      "mode_of_action_group": "1B + 3A",
+      "insecticide_class": "Organophosphate + Pyrethroid",
+      "restricted_use": true,
+      "rei": "24 hours",
+      "phi": "14 days forage/hay; 30 days grain/straw",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, greenbug nymphs and adults, Russian wheat aphid nymphs and adults, brown wheat mite nymphs and adults, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Army cutworm",
+        "Pale western cutworm",
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Brown wheat mite"
+      ],
+      "restrictions": "Maximum single application rate is 25 fl oz/A. Do not apply more than a total of 50 fl oz/A per year. Do not make more than 2 applications per acre per year. Do not allow meat or dairy animals to graze or otherwise feed on treated forage within 7 days of last treatment. Do not exceed the allowed maximum application rate of lambda-cyhalothrin (0.12 lb a.i./acre/season).",
+      "source_page": 44,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "alpha_cypermethrin",
+      "trade_names": [
+        "Fastac CS"
+      ],
+      "active_ingredients": [
+        "Alpha-cypermethrin"
+      ],
+      "mode_of_action_group": "3A",
+      "insecticide_class": "Pyrethroid, Pyrethrin",
+      "restricted_use": true,
+      "rei": "12 hours",
+      "phi": "14 days",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, Russian wheat aphid nymphs and adults, grasshopper nymphs and adults, and stink bug nymphs and adults.",
+      "targeted_insects": [
+        "Army cutworm",
+        "Pale western cutworm",
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Hessian fly",
+        "Stink bug"
+      ],
+      "restrictions": "Do not reapply within 14 days. Do not apply more than 11.4 fl oz/A per season. Do not exceed the maximum allowable rate.",
+      "source_page": 44,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "beta_cyfluthrin",
+      "trade_names": [
+        "Baythroid XL",
+        "Cryptoid XL",
+        "Sultrus"
+      ],
+      "active_ingredients": [
+        "Beta-cyfluthrin"
+      ],
+      "mode_of_action_group": "3A",
+      "insecticide_class": "Pyrethroid, Pyrethrin",
+      "restricted_use": true,
+      "rei": "12 hours",
+      "phi": "30 days",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, Russian wheat aphid nymphs and adults, stink bug nymphs and adults, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Army cutworm",
+        "Pale western cutworm",
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Stink bug"
+      ],
+      "restrictions": "Do not apply more than 0.019 lb ai/A in a single application. Do not reapply within 3 days. Do not apply more than 0.038 lb ai/A in a single season. Do not graze or feed as forage within 3 days of application.",
+      "source_page": 45,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "cyfluthrin",
+      "trade_names": [
+        "Tombstone",
+        "Tombstone Helios"
+      ],
+      "active_ingredients": [
+        "Cyfluthrin"
+      ],
+      "mode_of_action_group": "3A",
+      "insecticide_class": "Pyrethroid, Pyrethrin",
+      "restricted_use": true,
+      "rei": "12 hours",
+      "phi": "30 days",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, Russian wheat aphid nymphs and adults, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Army cutworm",
+        "Pale western cutworm",
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Russian wheat aphid",
+        "Grasshopper"
+      ],
+      "restrictions": "Do not apply more than 0.038 lb ai/A in a single application. Do not reapply within 3 days. Do not apply more than 0.076 lb ai/A in a single season.",
+      "source_page": 45,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "gamma_cyhalothrin",
+      "trade_names": [
+        "Declare",
+        "Proaxis"
+      ],
+      "active_ingredients": [
+        "Gamma-cyhalothrin"
+      ],
+      "mode_of_action_group": "3A",
+      "insecticide_class": "Pyrethroid, Pyrethrin",
+      "restricted_use": true,
+      "rei": "24 hours",
+      "phi": "30 days",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, greenbug nymphs and adults, Russian wheat aphid nymphs and adults, Hessian fly adults, brown wheat mite nymphs and adults, stink bug nymphs and adults, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Army cutworm",
+        "Pale western cutworm",
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Hessian fly",
+        "Brown wheat mite",
+        "Stink bug"
+      ],
+      "restrictions": "Do not apply more than 0.015 lb ai/A in a single application. Do not reapply within 5 days. Do not apply more than 0.03 lb ai/A in a single season.",
+      "source_page": 45,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "lambda_cyhalothrin",
+      "trade_names": [
+        "Cavalry II",
+        "Crossover Pro",
+        "Crusader 1EC",
+        "Crusader 2ME",
+        "Drexel L-C",
+        "Grizzly Too",
+        "Kendo",
+        "Kendo 22.8 CS",
+        "Labamba",
+        "Lambda 1EC",
+        "Lambda Select",
+        "Lambda T",
+        "Lambda T-2",
+        "Lambda-Cy",
+        "Lambda-Cy Ag",
+        "Lambda-Cyhalothrin 1 EC",
+        "LambdaStar",
+        "LambdaStar 1 CS",
+        "LambdaStar Plus",
+        "Lamcap II",
+        "Paradigm VC",
+        "Province II",
+        "Ravage",
+        "Ravage II",
+        "Roundhouse 1 EC",
+        "Serpent 1 EC",
+        "Silencer",
+        "Silencer VXN",
+        "Warrior II"
+      ],
+      "active_ingredients": [
+        "Lambda-cyhalothrin"
+      ],
+      "mode_of_action_group": "3A",
+      "insecticide_class": "Pyrethroid, Pyrethrin",
+      "restricted_use": true,
+      "rei": "24 hours",
+      "phi": "30 days",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, Russian wheat aphid nymphs and adults, emerging Hessian fly adults, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Army cutworm",
+        "Pale western cutworm",
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Hessian fly",
+        "Brown wheat mite"
+      ],
+      "restrictions": "Do not apply more than 0.03 lb ai/A in a single application. Do not reapply within 5 days. Do not apply more than 0.06 lb ai/A in a single season. Do not allow livestock to graze in treated areas or feed treated wheat forage to meat or dairy animals within 7 days of treatment. Do not feed treated wheat straw to meat or dairy animals within 30 days of last application.",
+      "source_page": 45,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "zeta_cypermethrin",
+      "trade_names": [
+        "Cortes Maxx",
+        "Datsun",
+        "Mustang",
+        "Mustang Maxx"
+      ],
+      "active_ingredients": [
+        "Zeta-cypermethrin"
+      ],
+      "mode_of_action_group": "3A",
+      "insecticide_class": "Pyrethroid, Pyrethrin",
+      "restricted_use": true,
+      "rei": "12 hours",
+      "phi": "14 days",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, greenbug nymphs and adults, Russian wheat aphid nymphs and adults, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Army cutworm",
+        "Pale western cutworm",
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper"
+      ],
+      "restrictions": "Do not apply more than 0.025 lb ai/A of Cortes Maxx, 0.05 lb ai/A of Mustang, or 0.025 lb ai/A of Mustang Maxx in a single application. Do not reapply within 14 days. Do not apply more than 0.125 lb ai/A of Cortes Maxx, 0.25 lb ai/A of Mustang, or 0.125 lb ai/A of Mustang Maxx in a single season.",
+      "source_page": 45,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "lambda_cyhalothrin_chlorantraniliprole",
+      "trade_names": [
+        "Besiege"
+      ],
+      "active_ingredients": [
+        "Lambda-cyhalothrin",
+        "Chlorantraniliprole"
+      ],
+      "mode_of_action_group": "3A + 28",
+      "insecticide_class": "Pyrethroid + Diamide",
+      "restricted_use": true,
+      "rei": "24 hours",
+      "phi": "30 days",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, Russian wheat aphid nymphs and adults, stink bug nymphs and adults, grasshopper nymphs and adults, and emerging Hessian fly adults.",
+      "targeted_insects": [
+        "Army cutworm",
+        "Pale western cutworm",
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Hessian fly",
+        "Brown wheat mite",
+        "Stink bug"
+      ],
+      "restrictions": "Do not apply more than 10.0 fl oz/A of Besiege in a single application, and do not reapply within 7 days. Do not apply more than 18.0 fl oz/A of Besiege in a season. Do not graze livestock in treated areas or harvest and feed treated forage to meat or dairy animals. Do not feed treated straw to meat or dairy animals within 30 days of last Besiege application.",
+      "source_page": 46,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "flupyradifurone",
+      "trade_names": [
+        "Sivanto HL",
+        "Sivanto 200 SL",
+        "Sivanto Prime"
+      ],
+      "active_ingredients": [
+        "Flupyradifurone"
+      ],
+      "mode_of_action_group": "4D",
+      "insecticide_class": "Butenolides",
+      "restricted_use": true,
+      "rei": "4 hours grain/straw",
+      "phi": "21 days grain/straw; 7 days forage",
+      "targeted_insects_label_text": "Bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, greenbug nymphs and adults, and Russian wheat aphid nymphs and adults.",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid"
+      ],
+      "restrictions": "Do not apply more than 11.75 fl oz/A in a single application. Do not reapply within 7 days. Do not apply more than 28 fl oz/A in a single season.",
+      "source_page": 46,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "spinetoram",
+      "trade_names": [
+        "Radiant SC"
+      ],
+      "active_ingredients": [
+        "Spinetoram"
+      ],
+      "mode_of_action_group": "5",
+      "insecticide_class": "Spinosyns",
+      "restricted_use": true,
+      "rei": "4 hours grain/straw",
+      "phi": "21 days grain/straw; 3 days forage/hay",
+      "targeted_insects_label_text": "Fall armyworm caterpillars, true armyworm caterpillars, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Fall armyworm",
+        "True armyworm",
+        "Grasshopper"
+      ],
+      "restrictions": "Do not reapply within four days. Do not make more than three applications in a single season. Do not apply more than 18 fl oz/A in a single season.",
+      "source_page": 46,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "spinosad",
+      "trade_names": [
+        "Blackhawk",
+        "Entrust",
+        "Entrust SC",
+        "SpinTor 2SC"
+      ],
+      "active_ingredients": [
+        "Spinosad"
+      ],
+      "mode_of_action_group": "5",
+      "insecticide_class": "Spinosyns",
+      "restricted_use": true,
+      "rei": "4 hours grain/straw",
+      "phi": "1 day (Entrust only); 21 days grain/straw (Blackhawk, Entrust SC, SpinTor); 3 days forage/hay (Entrust SC); 14 days forage/hay (Blackhawk, SpinTor)",
+      "targeted_insects_label_text": "Fall armyworm caterpillars, true armyworm caterpillars, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Fall armyworm",
+        "True armyworm",
+        "Grasshopper"
+      ],
+      "restrictions": "Do not make applications less than 7 days apart for Blackhawk and 4 days apart for Entrust and Entrust SC. Do not make more than 3 applications in a single season. Do not apply more than 9 oz of Entrust, 12.4 oz of Blackhawk, and 19 fl oz of Entrust SC/SpinTor 2SC per acre per year.",
+      "source_page": 46,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "sodium_tetraborohydrate_decahydrate",
+      "trade_names": [
+        "Prev-Am"
+      ],
+      "active_ingredients": [
+        "Sodium Tetraborohydrate Decahydrate"
+      ],
+      "mode_of_action_group": "8D",
+      "insecticide_class": "Borates",
+      "restricted_use": true,
+      "rei": "24 hours",
+      "phi": "None",
+      "targeted_insects_label_text": "Fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, greenbug nymphs and adults, Russian wheat aphid nymphs and adults, and brown wheat mites.",
+      "targeted_insects": [
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Brown wheat mite"
+      ],
+      "restrictions": "Apply Prev-Am every 7-10 days for best results. The minimum retreatment interval is 7 days.",
+      "source_page": 46,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "diflubenzuron",
+      "trade_names": [
+        "Cavalier 2L",
+        "Diflunate",
+        "Dimilin 2L",
+        "Durant 2 L IGR",
+        "Micromite 2L",
+        "Unforgiven"
+      ],
+      "active_ingredients": [
+        "Diflubenzuron"
+      ],
+      "mode_of_action_group": "15",
+      "insecticide_class": "Benzoylureas",
+      "restricted_use": true,
+      "rei": "48 hours grain/straw",
+      "phi": "50 days grain/straw; 3 days forage; 15 days hay",
+      "targeted_insects_label_text": "Grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Grasshopper"
+      ],
+      "restrictions": "Do not apply more than 4 fl oz/A or more than 1 application in a single season. Do not apply after the boot growth stage.",
+      "source_page": 47,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "chlorantraniliprole",
+      "trade_names": [
+        "Coragen",
+        "Prevathon",
+        "Shenzi 400SC",
+        "Vantacor"
+      ],
+      "active_ingredients": [
+        "Chlorantraniliprole"
+      ],
+      "mode_of_action_group": "28",
+      "insecticide_class": "Diamide",
+      "restricted_use": true,
+      "rei": "4 hours",
+      "phi": "1 day",
+      "targeted_insects_label_text": "Army cutworm caterpillars, pale western cutworm caterpillars, fall armyworm caterpillars, true armyworm caterpillars, and grasshopper nymphs and adults.",
+      "targeted_insects": [
+        "Fall armyworm",
+        "True armyworm",
+        "Grasshopper"
+      ],
+      "restrictions": "Do not apply more than four applications during a season. Do not apply more than 15.4 fl oz/A of Coragen, 60 fl oz/A of Prevathon, 7.7 fl oz/A of Shenzi 400SC, or 5.1 fl oz/A of Vantacor in a single season.",
+      "source_page": 47,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "cinnamaldehyde",
+      "trade_names": [
+        "Seican"
+      ],
+      "active_ingredients": [
+        "Cinnamaldehyde"
+      ],
+      "mode_of_action_group": "NONE",
+      "insecticide_class": "No class assigned (no IRAC code)",
+      "restricted_use": false,
+      "rei": "4 hours",
+      "phi": "None",
+      "targeted_insects_label_text": "Fall armyworm caterpillars, true armyworm caterpillars, bird cherry oat aphid nymphs and adults, English grain aphid nymphs and adults, greenbug nymphs and adults, Russian wheat aphid nymphs and adults, and brown wheat mites.",
+      "targeted_insects": [
+        "Fall armyworm",
+        "True armyworm",
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Brown wheat mite"
+      ],
+      "restrictions": "Apply Seican every 5-10 days for best results. The minimum retreatment interval is 5 days.",
+      "source_page": 47,
+      "treatment_type": "foliar"
+    },
+    {
+      "id": "apprise_fi_lancaster_fnl_nipsit_suite",
+      "trade_names": [
+        "Apprise FI",
+        "Lancaster FnI",
+        "NipsIt SUITE Cereals OF Seed Protectant"
+      ],
+      "active_ingredients": [
+        "Metconazole",
+        "Metalaxyl",
+        "Clothianidin"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "3, 4 (DMI, PA)",
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "5.0-7.5 fl oz/cwt",
+      "rei": "24 hours",
+      "targeted_insects": [
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls common bunt/covered smut, loose smut, seed and seedling rots, common root rot, Fusarium root diseases and Rhizoctonia root diseases (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Do not apply more than a total of 3.2 oz of clothianidin per acre per year, regardless of type of application. Max application rate per season: (Apprise FI) 200 fl oz/acre; (Lancaster FnI) 1.56 gal/acre.",
+      "source_page": 51,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "cruisermaxx_vibrance_cereals",
+      "trade_names": [
+        "CruiserMaxx Vibrance Cereals"
+      ],
+      "active_ingredients": [
+        "Sedaxane",
+        "Difenoconazole",
+        "Mefenoxam",
+        "Thiamethoxam"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "7, 3, 4 (SDHI, DMI, PA)",
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "5-10 fl oz/cwt",
+      "rei": "48 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Hessian fly",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls common bunt/covered smut, loose smut, seed and seedling rots, Fusarium root diseases and Rhizoctonia root diseases; suppression only of common root rot, take-all, Fusarium crown and foot rot (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Do not graze or feed livestock on treated areas for 45 days after planting. Maximum of 2 applications/year.",
+      "source_page": 51,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "cruiser_vibrance_quattro_warden_wr_ii_seed_shield_max",
+      "trade_names": [
+        "Cruiser Vibrance Quattro",
+        "Warden Cereals WR II",
+        "Seed Shield Max Cereals"
+      ],
+      "active_ingredients": [
+        "Difenoconazole",
+        "Mefenoxam",
+        "Fludioxonil",
+        "Sedaxane",
+        "Thiamethoxam"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "3, 4, 12, 7 (DMI, PA, PP, SDHI)",
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "5 fl oz/cwt",
+      "rei": "48 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Hessian fly",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls common bunt/covered smut, loose smut, seed and seedling rots, Fusarium root diseases and Rhizoctonia root diseases; suppression only of common root rot, take-all, Fusarium crown and foot rot (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Do not graze or feed livestock on treated areas for 45 days after planting.",
+      "source_page": 51,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "dyna_shield_foothold_extra_gaucho_xt_sativa_im_tebustar_im",
+      "trade_names": [
+        "Dyna-Shield Foothold Extra",
+        "Gaucho XT Flowable",
+        "Sativa IM RTU",
+        "Tebustar IM ST",
+        "Tebustar IM Extra ST"
+      ],
+      "active_ingredients": [
+        "Tebuconazole",
+        "Metalaxyl",
+        "Imidacloprid"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "3, 4 (DMI, PA)",
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "3.4-5 fl oz/cwt (Dyna-Shield Foothold Extra, Tebustar IM Extra ST); 3.4-4.5 fl oz/cwt (Gaucho XT Flowable); 5 fl oz/cwt (Sativa IM RTU, Tebustar IM ST)",
+      "rei": "48 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Hessian fly",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls common bunt/covered smut, loose smut, seed and seedling rots, common root rot, Fusarium root diseases and Rhizoctonia root diseases (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Do not graze or feed livestock on treated areas for 45 days after planting. Do not apply more than 0.5 lbs/A per year of imidacloprid, regardless of application method.",
+      "source_page": 51,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "dyna_shield_foothold_virock_sativa_imf",
+      "trade_names": [
+        "Dyna-Shield Foothold Virock",
+        "Sativa IMF Max",
+        "Sativa IMF Sembolite MAX"
+      ],
+      "active_ingredients": [
+        "Metalaxyl",
+        "Tebuconazole",
+        "Fludioxonil",
+        "Imidacloprid"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "4, 3, 7 (PA, DMI, SDHI)",
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "3.4-5.0 fl oz/cwt",
+      "rei": "24 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls loose smut, seed and seedling rots, common root rot, Fusarium root diseases and Rhizoctonia root diseases (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Do not graze or feed livestock on treated areas for 45 days after planting. Do not apply more than 0.5 lbs/A per year of imidacloprid, regardless of application method.",
+      "source_page": 52,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "intego_suite_cereals_of",
+      "trade_names": [
+        "Intego Suite Cereals OF"
+      ],
+      "active_ingredients": [
+        "Metconazole",
+        "Metalaxyl",
+        "Ethaboxam",
+        "Clothianidin"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "3, 4, 22 (DMI, PA, TC)",
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "5.2 fl oz/cwt",
+      "rei": "24 hours",
+      "targeted_insects": [
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls common bunt/covered smut, common root rot, loose smut, seed and seedling rots, Fusarium root diseases, and Rhizoctonia root diseases (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Do not apply more than a total of 3.2 oz of clothianidin per acre per year, regardless of type of application. Max rate is 104 fl oz/acre.",
+      "source_page": 52,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "rancona_crest_warden_cereals_hr",
+      "trade_names": [
+        "Rancona Crest",
+        "Warden Cereals HR"
+      ],
+      "active_ingredients": [
+        "Ipconazole",
+        "Metalaxyl",
+        "Imidacloprid"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "3, 4 (DMI, PA)",
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "5-8.33 fl oz/cwt",
+      "rei": "24 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Hessian fly",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls common bunt/covered smut, loose smut, seed and seedling rots, Fusarium root diseases and Rhizoctonia root diseases; suppression only of common root rot, crown and foot rot (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Do not apply more than 0.5 lbs/A per year of imidacloprid, regardless of application method. Pre-harvest interval of 45 days (Warden Cereals HR).",
+      "source_page": 52,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "raxil_pro_shield",
+      "trade_names": [
+        "Raxil PRO Shield"
+      ],
+      "active_ingredients": [
+        "Tebuconazole",
+        "Prothioconazole",
+        "Metalaxyl",
+        "Imidacloprid"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "3, 4 (DMI, PA)",
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "5.0 fl oz/cwt",
+      "rei": "12 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Hessian fly",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls common bunt/covered smut, loose smut, seed and seedling rots, common root rot, Fusarium root diseases and Rhizoctonia root diseases (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Applications must be made using standard slurry or mist-type seed treatment equipment. Do not graze or feed livestock or harvest for hay within 45 days of seeding. Do not apply more than 0.5 lbs/A per year of imidacloprid, regardless of application method.",
+      "source_page": 52,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "salient_tmi",
+      "trade_names": [
+        "Salient TMI"
+      ],
+      "active_ingredients": [
+        "Difenoconazole",
+        "Tebuconazole",
+        "Metalaxyl",
+        "Imidacloprid"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "3, 4 (DMI, PA)",
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "5.0-7.5 fl oz/cwt",
+      "rei": "0 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Hessian fly",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls common bunt/covered smut, loose smut, seed and seedling rots, common root rot, Fusarium root diseases and Rhizoctonia root diseases (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Do not apply more than 0.5 lbs/A per year of imidacloprid, regardless of application method. Do not graze or feed livestock on green wheat for 55 days after planting.",
+      "source_page": 52,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "teraxxa_f4",
+      "trade_names": [
+        "Teraxxa F4"
+      ],
+      "active_ingredients": [
+        "Metalaxyl",
+        "Triticonazole",
+        "Fluxapyroxad",
+        "Pyraclostrobin",
+        "Broflanilide"
+      ],
+      "component_type": "fungicide + insecticide",
+      "fungicide_mode_of_action_group": "4, 3, 7, 11 (PA, DMI, SDHI, QoI)",
+      "insecticide_mode_of_action_group": "30 (GABA)",
+      "application_rate": "4.6 fl oz/cwt",
+      "rei": "24 hours",
+      "targeted_insects": [
+        "Wireworm"
+      ],
+      "targeted_diseases_note": "Also controls common root rot, loose smut, common bunt, seed and seedling rots, Fusarium seed rot and Rhizoctonia root rot; suppression of Fusarium crown rot and Fusarium root rot (fungicide component -- see Fungicide guide for detail).",
+      "restrictions": "Do not plant crops within 12 months after planting Teraxxa F4-treated seed unless permitted according to the label. Do not apply more than 0.0445 lb/A/year.",
+      "source_page": 53,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "imidacloprid_group",
+      "trade_names": [
+        "Attendant 480 FS",
+        "Attendant 600 FS",
+        "Axcess",
+        "Dyna-Shield Imidacloprid 5",
+        "Gaucho 480",
+        "Gaucho 600",
+        "Nitro Shield IV",
+        "Resonate 480 ST",
+        "Resonate 600 ST",
+        "Revize IMIDA ST",
+        "Senator 600 FS",
+        "Sharda Imidacloprid 5SC",
+        "StartUP IMIDA"
+      ],
+      "active_ingredients": [
+        "Imidacloprid"
+      ],
+      "component_type": "insecticide only",
+      "fungicide_mode_of_action_group": null,
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "0.16-3 fl oz/cwt or 0.8-2.4 fl oz/cwt depending on product (see label)",
+      "rei": "12 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Grasshopper",
+        "Hessian fly",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": null,
+      "restrictions": "Do not graze or feed livestock on treated areas for 45 days after planting.",
+      "source_page": 59,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "thiamethoxam_group",
+      "trade_names": [
+        "Adage",
+        "Cruiser 5FS",
+        "Elliptica",
+        "Legend 5L ST",
+        "Phalanx"
+      ],
+      "active_ingredients": [
+        "Thiamethoxam"
+      ],
+      "component_type": "insecticide only",
+      "fungicide_mode_of_action_group": null,
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "0.75-1.33 fl oz/cwt",
+      "rei": "12 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Hessian fly",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": null,
+      "restrictions": null,
+      "source_page": 59,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "lumivia_cpl",
+      "trade_names": [
+        "Lumivia CPL"
+      ],
+      "active_ingredients": [
+        "Chlorantraniliprole"
+      ],
+      "component_type": "insecticide only",
+      "fungicide_mode_of_action_group": null,
+      "insecticide_mode_of_action_group": "28 (diamides)",
+      "application_rate": "0.5-0.75 fl oz/cwt",
+      "rei": "4 hours",
+      "targeted_insects": [
+        "Armyworms",
+        "Cutworms",
+        "Grasshopper",
+        "Seedcorn maggot",
+        "Wireworm"
+      ],
+      "targeted_diseases_note": null,
+      "restrictions": "Do not exceed a maximum of 0.054 lb chlorantraniliprole per acre (25 grams ai/acre) regardless of seeding density. Do not plant more than 0.2 lb ai of chlorantraniliprole-containing products per acre per calendar year.",
+      "source_page": 59,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "clothianidin_group",
+      "trade_names": [
+        "NipsIt Inside",
+        "Poncho 600",
+        "Poncho XC"
+      ],
+      "active_ingredients": [
+        "Clothianidin"
+      ],
+      "component_type": "insecticide only",
+      "fungicide_mode_of_action_group": null,
+      "insecticide_mode_of_action_group": "4A (neonicotinoid)",
+      "application_rate": "0.25-1.79 fl oz/cwt",
+      "rei": "12 hours",
+      "targeted_insects": [
+        "Bird cherry oat aphid",
+        "English grain aphid",
+        "Greenbug",
+        "Russian wheat aphid",
+        "Hessian fly",
+        "Wireworm",
+        "Grasshopper (suppression only)"
+      ],
+      "targeted_diseases_note": null,
+      "restrictions": null,
+      "source_page": 59,
+      "treatment_type": "seed_treatment"
+    },
+    {
+      "id": "teraxxa_broflanilide",
+      "trade_names": [
+        "Teraxxa"
+      ],
+      "active_ingredients": [
+        "Broflanilide"
+      ],
+      "component_type": "insecticide only",
+      "fungicide_mode_of_action_group": null,
+      "insecticide_mode_of_action_group": "30 (GABA)",
+      "application_rate": "0.26 fl oz/cwt",
+      "rei": "12 hours",
+      "targeted_insects": [
+        "Wireworm"
+      ],
+      "targeted_diseases_note": null,
+      "restrictions": "Do not use treated seed for food, feed, or oil processing. Do not plant crops within 30 days after planting Teraxxa-treated seed. Do not apply more than 0.0445 lb active ingredient per acre per application and/or per year total.",
+      "source_page": 59,
+      "treatment_type": "seed_treatment"
+    }
+  ]
+}

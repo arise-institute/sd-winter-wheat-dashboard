@@ -155,22 +155,53 @@ heading-date/maturity records) or after any change to
   so it only needs re-loading when SDCIA publishes a new directory.
 - **Management** &mdash; an interactive, mobile-first "one-stop shop" so a
   producer doesn't have to leave the dashboard or dig through PDFs in the
-  field. Sub-tabs: Planting, Fertility, Herbicide, Disease ID, Fungicides
-  (Planting/Fertility still "coming soon" -- no verified SDSU source for
-  either was found yet; see `etl/data/`).
+  field. Sub-tabs: Planting, Fertility, Herbicide, Disease ID, Fungicides,
+  Pest (Planting/Fertility still "coming soon" -- no verified SDSU source
+  for either was found yet; see `etl/data/`). Herbicide, Fungicides, and
+  Pest are sourced from the **2026** SDSU Pest Management Guide -- Wheat
+  (S-0041-04-26) -- the 2024 edition (S-0041-04-24) was used for the first
+  build and fully superseded once the 2026 edition was confirmed to exist;
+  no 2025 edition was ever published (checked three plausible URL patterns,
+  all 404).
   - **Herbicide**: tap a growth stage and/or one of the 11 weeds with their
     own column in the SDSU weed-response table, or type/speak a product,
     weed, or active-ingredient name. Shows the weed's herbicide-control +
     wheat-crop-response ratings (direct table lookup) plus matching
     winter-wheat-labeled products (rate, timing, restrictions, cost),
-    filtered to winter wheat only. Source: 2024 SDSU Pest Management
-    Guide -- Wheat (S-0041-04-24), extracted into
-    `etl/data/herbicide_guide_2024.json`. The source's weed-response table
-    had a column-header layout bug in the original text extraction (values
-    were correct, 5 of 15 column labels were rotated); this was caught and
-    fixed by visually cross-checking several rows against the rendered PDF
-    pages before shipping -- see that file's `weed_response_table.legend
-    .column_order_note`.
+    filtered to winter wheat only. Extracted into
+    `etl/data/herbicide_guide_2026.json`. The source's weed-response table
+    has a column-header layout bug in the original text extraction (values
+    are correct, but column labels get rotated) -- this was caught and
+    fixed on the first (2024) extraction by visually cross-checking rows
+    against the rendered PDF pages, and independently re-verified the same
+    way on the 2026 re-extraction (same bug present in this edition too,
+    same fix applied, same resulting column order) -- see that file's
+    `weed_response_table.legend.column_order_note`. Product count moved
+    89&rarr;90 vs. 2024 (added Irongate, Tolvera, Vios FX; dropped Fallow
+    Star, confirmed absent from the 2026 text); a new "CoAXium Wheat" Beyond
+    entry was added alongside the existing Clearfield-Wheat Beyond entry
+    (two different trait platforms, not a duplicate).
+  - **Fungicides**: tap one of the 11 diseases in the SDSU disease-efficacy
+    table, or type/speak a product/active-ingredient/disease name. Shows
+    which products protect against the selected disease (direct table
+    lookup, matched back to full product cards by trade name) plus a
+    static spray-timing guidance panel (Feekes-stage windows, including the
+    flowering-only application window for Fusarium head blight/scab) and a
+    link to the SD Mesonet Small Grains disease-forecasting tool. Extracted
+    into `etl/data/fungicide_guide_2026.json`; its disease-efficacy table
+    was visually verified against the rendered PDF the same way as the
+    herbicide table (no rotation bug found this time).
+  - **Pest** (insects): tap a pest or type/speak a pest/product name. Shows
+    which active ingredients are labeled for that pest (direct table
+    lookup) plus matching foliar and seed-treatment insecticide product
+    cards (rate, REI/PHI, restrictions). Extracted into
+    `etl/data/pest_guide_2026.json` from the Foliar Insecticides and
+    Insecticide Seed Treatments chapters. The source is a product-label
+    reference, not a scouting guide -- it has no per-pest biology,
+    scouting-threshold, or economic-threshold content, so that field is
+    left `null` rather than fabricated (see the file's own
+    `data_gap_note`); SDSU's iGrow pest alerts would be the right source
+    to fill that gap later.
   - **Disease ID**: tap the plant part showing symptoms (leaf / head /
     stem / root) or type/speak a disease name or symptom, for ID +
     management cards (pathogen, disease period, occurrence, yield impact,
@@ -180,14 +211,14 @@ heading-date/maturity records) or after any change to
     wheat-only diseases the 2026 guide doesn't cover: Tan Spot, root rots,
     Fusarium Head Blight, Loose Smut, Common Bunt, WSMV) -- into
     `etl/data/disease_id_guide.json`.
-  - Voice input: both tools' search boxes have a mic button (Web Speech
-    API) so a producer can speak a weed, symptom, or product name instead
-    of typing one-handed from a cab; silently disables itself in browsers
-    without speech-recognition support rather than erroring.
-  - Fungicides should reuse the 2024 Pest Management Guide's own fungicide
-    chapter (not yet built) rather than the 2018 NCERA-184 table bundled
-    in `disease_id_guide.json`'s `fungicide_efficacy_table_2018`, which is
-    explicitly marked `superseded_by_2024_guide`.
+  - Voice input: all four tools' search boxes have a mic button (Web Speech
+    API) so a producer can speak a weed, disease, pest, symptom, or product
+    name instead of typing one-handed from a cab; silently disables itself
+    in browsers without speech-recognition support rather than erroring.
+  - The 2018 NCERA-184 fungicide-efficacy table bundled in
+    `disease_id_guide.json`'s `fungicide_efficacy_table_2018` remains
+    unused by the UI (still marked `superseded_by_2024_guide`) now that
+    Fungicides has its own 2026-sourced disease-efficacy table.
 - **Market Wheat** &mdash; placeholder; content/scope not yet decided.
 - **Data Source** &mdash; a link to the SDSU Extension winter wheat variety
   trial results page.
