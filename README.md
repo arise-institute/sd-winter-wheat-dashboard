@@ -222,3 +222,18 @@ files (not a display limitation):
   data-entry errors, not map-rendering bugs. This is why the trial-network
   map used to show Winner sitting right on/near the Missouri River and
   looking implausibly close to Platte.
+- Seven germplasm display names corrected to match their official release
+  spelling (2026-12-10): the experimental code `SD22D122-5` is the variety
+  released as `SD Sundog` (not `SD Sunbird` -- an earlier pass here briefly
+  used the wrong name before this was corrected); `SDAndes`, `SDMidland`,
+  `SDPheasant`, `APSunbird`/`AP SUNBIRD`, and `AP TANGO` were run-together
+  or all-caps raw spellings, now shown as `SD Andes`, `SD Midland`,
+  `SD Pheasant`, `AP Sunbird`, and `AP Tango`; and `SD VIVIAN` is now
+  `SD Vivian`. Every historical raw spelling (including `SDVIVIAN`, which
+  only appears in the heading-date field-book files) is preserved in
+  `germplasm_aliases` so future CSV loads keep resolving to the same
+  germplasm record. This also fixed a real bug it surfaced: the Variety
+  tab's heading-date range slider had no `step` attribute, so the browser
+  silently clamped its default max to the nearest whole-number step from
+  the minimum -- hiding `SD Andes` (and any other variety at the extreme
+  late end of the heading-date range) from the table by default.

@@ -499,8 +499,8 @@ function renderVarieties(cell) {
         ${hasHeading ? `
         <div class="range-wrap">
           <span>Heading date</span>
-          <input type="range" id="maturityMin" aria-label="Minimum heading date" min="${Math.min(...headingVals)}" max="${Math.max(...headingVals)}" value="${state.maturityRange[0]}">
-          <input type="range" id="maturityMax" aria-label="Maximum heading date" min="${Math.min(...headingVals)}" max="${Math.max(...headingVals)}" value="${state.maturityRange[1]}">
+          <input type="range" id="maturityMin" aria-label="Minimum heading date" min="${Math.min(...headingVals)}" max="${Math.max(...headingVals)}" step="0.01" value="${state.maturityRange[0]}">
+          <input type="range" id="maturityMax" aria-label="Maximum heading date" min="${Math.min(...headingVals)}" max="${Math.max(...headingVals)}" step="0.01" value="${state.maturityRange[1]}">
           <span id="maturityLabel"></span>
         </div>` : `<span class="hint">No heading-date data for this selection.</span>`}
       </div>
