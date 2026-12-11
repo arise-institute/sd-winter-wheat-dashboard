@@ -35,6 +35,14 @@ const state = {
   compareList: [], // 2-5 variety names currently in the Compare view
   buySeedVariety: "", // variety preselected when jumping in from Recommend/Varieties, "" = all
   buySeedSearch: "", // free-text filter (county/town/grower) on the Buy Seed page
+  managementSubpage: "herbicide", // "planting" | "fertility" | "herbicide" | "fungicides" | "disease"
+  herbicideData: null, // lazy-loaded from herbicide_guide_2024.json
+  herbicideStage: "", // growth-stage bucket filter, "" = all
+  herbicideWeed: "", // weed name/search filter, "" = all
+  herbicideSearch: "", // free-text/voice search filter
+  diseaseData: null, // lazy-loaded from disease_id_guide.json
+  diseasePart: "", // plant-part filter, "" = all
+  diseaseSearch: "", // free-text/voice search filter
 };
 
 async function boot() {
@@ -262,7 +270,364 @@ function renderAll() {
   if (state.page === "compare") renderCompare(cell);
   if (state.page === "recommend") renderRecommend(cell);
   if (state.page === "buyseed") renderBuySeed();
+  if (state.page === "management") renderManagement();
+  if (state.page === "market") renderMarket();
   if (state.page === "sources") renderSources();
+}
+
+// --- Management (Planting / Fertility / Herbicide / Fungicides) --------
+
+const MANAGEMENT_SUBPAGES = [
+  { key: "planting", label: "Planting" },
+  { key: "fertility", label: "Fertility" },
+  { key: "herbicide", label: "Herbicide" },
+  { key: "disease", label: "Disease ID" },
+  { key: "fungicides", label: "Fungicides" },
+];
+
+function renderManagement() {
+  const el = document.getElementById("page-management");
+  el.innerHTML = `
+    <div class="card">
+      <h2>Wheat Management</h2>
+      <div class="hint">Interactive, in-field guidance from SDSU Extension -- find your answer here instead of digging through PDFs.</div>
+      <div class="seg mgmt-subnav" id="mgmtSubnav">
+        ${MANAGEMENT_SUBPAGES.map(s => `<button data-sub="${s.key}" class="${s.key === state.managementSubpage ? "active" : ""}">${s.label}</button>`).join("")}
+      </div>
+      <div id="mgmtSubpageHost"></div>
+    </div>
+  `;
+  document.querySelectorAll("#mgmtSubnav button").forEach(b => {
+    b.onclick = () => { state.managementSubpage = b.dataset.sub; renderManagement(); };
+  });
+  const host = document.getElementById("mgmtSubpageHost");
+  if (state.managementSubpage === "herbicide") renderHerbicideTool(host);
+  else if (state.managementSubpage === "disease") renderDiseaseTool(host);
+  else renderManagementComingSoon(host, state.managementSubpage);
+}
+
+/** Web Speech API mic button -- lets a producer speak a weed/symptom/product
+ * name instead of typing (e.g. one-handed from a harvester cabin). Silently
+ * disables itself where the browser doesn't support it (notably non-Chrome-
+ * based browsers), rather than erroring. */
+function wireVoiceButton(btn, onResult) {
+  if (!btn) return;
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) {
+    btn.disabled = true;
+    btn.title = "Voice search isn't supported in this browser";
+    return;
+  }
+  btn.onclick = () => {
+    const rec = new SR();
+    rec.lang = "en-US";
+    rec.interimResults = false;
+    rec.maxAlternatives = 1;
+    btn.classList.add("mic-listening");
+    rec.onresult = (e) => onResult(e.results[0][0].transcript);
+    rec.onerror = () => btn.classList.remove("mic-listening");
+    rec.onend = () => btn.classList.remove("mic-listening");
+    rec.start();
+  };
+}
+
+function ratingRank(code) {
+  const order = { E: 5, G: 4, F: 3, M: 2, P: 1 };
+  return order[(code || "").replace("+", "")] || 0;
+}
+
+function ratingBadge(code, kind) {
+  if (code == null || code === "--") return `<span class="rating-badge rating-na">&ndash;</span>`;
+  const base = code.replace("+", "");
+  const cls = kind === "weed"
+    ? { E: "rating-e", G: "rating-g", F: "rating-f", M: "rating-m", P: "rating-p" }[base]
+    : { N: "rating-e", VS: "rating-g", S: "rating-f", M: "rating-m", H: "rating-p" }[base];
+  return `<span class="rating-badge ${cls || ""}">${escapeHtml(code)}</span>`;
+}
+
+function renderManagementComingSoon(host, key) {
+  const label = MANAGEMENT_SUBPAGES.find(s => s.key === key)?.label || key;
+  host.innerHTML = `<div class="hint mgmt-coming-soon">${label} tool coming soon.</div>`;
+}
+
+// --- Herbicide Advisor --------------------------------------------------
+
+/** Growth-stage buckets a crop_section's free text gets classified into,
+ * by keyword match -- the source guide has no controlled vocabulary for
+ * timing, so this is a best-effort reading of its own prose. A section can
+ * match more than one bucket (e.g. "2-leaf through jointing"); that's
+ * intentional -- better to overinclude a relevant product than hide it. */
+const HERBICIDE_STAGES = [
+  { id: "preplant", label: "Preplant / Fallow / Burndown", keywords: ["preplant", "pre-plant", "fallow", "burndown"] },
+  { id: "preemergence", label: "Preemergence", keywords: ["preemergence", "pre-emergence"] },
+  { id: "early_post", label: "Early post (1–3 leaf, tillering)", keywords: ["1-leaf", "first leaf", "2-leaf", "2 leaf", "3-leaf", "3 leaf", "tillering", "4-6 leaf", "5-leaf"] },
+  { id: "jointing_boot", label: "Jointing to boot", keywords: ["jointing", "boot", "before flag leaf", "before jointing", "after jointing", "stem elongation"] },
+  { id: "flag_heading", label: "Flag leaf to heading", keywords: ["flag leaf", "heading", "spike"] },
+];
+
+// The 11 weeds with their own column in the source's weed-response table --
+// ratings for these are a direct table lookup, not a text-search guess.
+const HERBICIDE_WEEDS = [
+  "Green foxtail", "Yellow foxtail", "Wild oats", "General broadleaves", "Wild buckwheat",
+  "Prickly lettuce", "Kochia", "Common ragweed", "Mustard", "Canada thistle", "Field bindweed",
+];
+
+function classifyStages(text) {
+  const t = text.toLowerCase();
+  return HERBICIDE_STAGES.filter(s => s.keywords.some(k => t.includes(k))).map(s => s.id);
+}
+
+function renderHerbicideTool(host) {
+  if (!state.herbicideData) {
+    host.innerHTML = `<div class="hint mgmt-coming-soon">Loading herbicide guide&hellip;</div>`;
+    fetch("herbicide_guide_2024.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => { state.herbicideData = data; if (state.page === "management" && state.managementSubpage === "herbicide") renderHerbicideTool(document.getElementById("mgmtSubpageHost")); })
+      .catch(() => { host.innerHTML = `<div class="hint mgmt-coming-soon">Herbicide guide failed to load.</div>`; });
+    return;
+  }
+  const data = state.herbicideData;
+
+  host.innerHTML = `
+    <div class="advisor-disclaimer">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Full guide (PDF)</a></div>
+    <div class="advisor-controls">
+      <div class="advisor-field">
+        <label>Growth stage</label>
+        <div class="seg advisor-chips" id="stageChips">
+          <button data-stage="">Any</button>
+          ${HERBICIDE_STAGES.map(s => `<button data-stage="${s.id}">${s.label}</button>`).join("")}
+        </div>
+      </div>
+      <div class="advisor-field">
+        <label>Weed</label>
+        <div class="seg advisor-chips" id="weedChips">
+          <button data-weed="">Any</button>
+          ${HERBICIDE_WEEDS.map(w => `<button data-weed="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="advisor-field">
+        <label>Or search / speak (product, weed, active ingredient)</label>
+        <div class="advisor-search-row">
+          <input type="search" id="herbicideSearch" placeholder="e.g. kochia, dicamba, Huskie..." value="${escapeHtml(state.herbicideSearch)}">
+          <button type="button" id="herbicideMic" class="mic-btn" title="Speak" aria-label="Voice search">&#127908;</button>
+        </div>
+      </div>
+    </div>
+    <div id="herbicideWeedRatings"></div>
+    <div id="herbicideResults"></div>
+  `;
+
+  document.querySelectorAll("#stageChips button").forEach(b => {
+    b.classList.toggle("active", b.dataset.stage === state.herbicideStage);
+    b.onclick = () => { state.herbicideStage = b.dataset.stage; renderHerbicideTool(host); };
+  });
+  document.querySelectorAll("#weedChips button").forEach(b => {
+    b.classList.toggle("active", b.dataset.weed === state.herbicideWeed);
+    b.onclick = () => { state.herbicideWeed = b.dataset.weed; renderHerbicideTool(host); };
+  });
+  const searchInput = document.getElementById("herbicideSearch");
+  searchInput.oninput = (e) => { state.herbicideSearch = e.target.value; renderHerbicideWeedRatings(); renderHerbicideResults(); };
+  wireVoiceButton(document.getElementById("herbicideMic"), (text) => {
+    searchInput.value = text;
+    state.herbicideSearch = text;
+    renderHerbicideWeedRatings();
+    renderHerbicideResults();
+  });
+
+  renderHerbicideWeedRatings();
+  renderHerbicideResults();
+}
+
+function renderHerbicideWeedRatings() {
+  const el = document.getElementById("herbicideWeedRatings");
+  if (!el) return;
+  const weed = state.herbicideWeed;
+  if (!weed) { el.innerHTML = ""; return; }
+  const data = state.herbicideData;
+  const rows = data.weed_response_table.rows
+    .map(r => ({ herbicide: r.herbicide, rating: r.ratings[weed], wheat: r.ratings["Wheat"] }))
+    .filter(r => r.rating != null)
+    .sort((a, b) => ratingRank(b.rating) - ratingRank(a.rating));
+
+  el.innerHTML = `
+    <div class="card herb-ratings-card">
+      <h3>${escapeHtml(weed)} control ratings</h3>
+      <div class="hint">${escapeHtml(data.weed_response_table.legend.weed_response.note || "")} Wheat crop response: ${escapeHtml(data.weed_response_table.legend.crop_response.note || "")}</div>
+      <div class="table-wrap">
+        <table class="herb-ratings-table">
+          <thead><tr><th style="text-align:left">Herbicide</th><th>Weed control</th><th>Wheat crop response</th></tr></thead>
+          <tbody>
+            ${rows.map(r => `<tr><td style="text-align:left">${escapeHtml(r.herbicide)}</td><td>${ratingBadge(r.rating, "weed")}</td><td>${ratingBadge(r.wheat, "crop")}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderHerbicideResults() {
+  const el = document.getElementById("herbicideResults");
+  if (!el) return;
+  const data = state.herbicideData;
+  const stage = state.herbicideStage;
+  const weed = (state.herbicideWeed || "").toLowerCase();
+  const search = (state.herbicideSearch || "").trim().toLowerCase();
+
+  const matches = [];
+  data.products.forEach(p => {
+    const wheatSections = p.crop_sections.filter(cs => cs.applies_to_winter_wheat);
+    if (wheatSections.length === 0) return;
+    const relevantSections = stage ? wheatSections.filter(cs => classifyStages(cs.full_text).includes(stage)) : wheatSections;
+    if (stage && relevantSections.length === 0) return;
+
+    const haystack = [
+      ...p.trade_names, p.active_ingredient, ...(p.target_weeds || []),
+      ...wheatSections.map(cs => cs.full_text), ...(p.general_notes || []),
+    ].join(" ").toLowerCase();
+
+    if (weed && !haystack.includes(weed)) return;
+    if (search && !haystack.includes(search)) return;
+
+    matches.push({ product: p, sections: relevantSections });
+  });
+
+  if (!stage && !weed && !search) {
+    el.innerHTML = `<div class="hint advisor-empty">Pick a growth stage or weed above, or search/speak a product or weed name, to see matching labeled options for winter wheat.</div>`;
+    return;
+  }
+  if (matches.length === 0) {
+    el.innerHTML = `<div class="hint advisor-empty">No winter wheat-labeled products matched. Try a broader filter.</div>`;
+    return;
+  }
+
+  el.innerHTML = `<div class="hint advisor-count">${matches.length} winter wheat-labeled product${matches.length === 1 ? "" : "s"} matched.</div>`
+    + matches.map(({ product: p, sections }) => herbicideCard(p, sections)).join("");
+}
+
+function herbicideCard(p, sections) {
+  const restricted = p.restricted_use ? `<span class="rating-badge rating-p">Restricted use</span>` : "";
+  return `
+    <details class="herb-card">
+      <summary>
+        <span class="herb-card-name">${escapeHtml(p.trade_names.join(" / "))}</span>
+        <span class="herb-card-ai">${escapeHtml(p.active_ingredient)} &middot; Group ${escapeHtml(p.site_of_action_group)}</span>
+        ${restricted}
+      </summary>
+      ${p.trait_qualifier ? `<div class="hint">${escapeHtml(p.trait_qualifier)}</div>` : ""}
+      <div class="herb-card-rates">${p.rates.map(r => `<div>${escapeHtml(r)}</div>`).join("")}</div>
+      ${sections.map(cs => `<div class="herb-card-section"><strong>${escapeHtml(cs.crop_label)}:</strong> ${escapeHtml(cs.full_text)}</div>`).join("")}
+      ${p.key_restrictions && p.key_restrictions.length ? `<div class="herb-card-restrictions"><strong>Key restrictions:</strong><ul>${p.key_restrictions.map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul></div>` : ""}
+      <div class="hint">Cost: ${p.cost_range ? escapeHtml(p.cost_range) : "not listed"} &middot; Source: 2024 SDSU Pest Management Guide, p.${p.source_page}</div>
+    </details>
+  `;
+}
+
+// --- Disease ID ----------------------------------------------------------
+
+const DISEASE_PARTS = [
+  { id: "leaf", label: "Leaf" },
+  { id: "head", label: "Head / spike" },
+  { id: "stem", label: "Stem" },
+  { id: "root", label: "Root / crown" },
+];
+
+function renderDiseaseTool(host) {
+  if (!state.diseaseData) {
+    host.innerHTML = `<div class="hint mgmt-coming-soon">Loading disease guide&hellip;</div>`;
+    fetch("disease_id_guide.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => { state.diseaseData = data; if (state.page === "management" && state.managementSubpage === "disease") renderDiseaseTool(document.getElementById("mgmtSubpageHost")); })
+      .catch(() => { host.innerHTML = `<div class="hint mgmt-coming-soon">Disease guide failed to load.</div>`; });
+    return;
+  }
+
+  host.innerHTML = `
+    <div class="advisor-disclaimer">Decision-support summary of SDSU Extension disease-ID guides, not a diagnosis. When unsure, submit a sample to the SDSU Plant Diagnostic Clinic.</div>
+    <div class="advisor-controls">
+      <div class="advisor-field">
+        <label>Where do you see symptoms?</label>
+        <div class="seg advisor-chips" id="partChips">
+          <button data-part="">Any</button>
+          ${DISEASE_PARTS.map(p => `<button data-part="${p.id}">${p.label}</button>`).join("")}
+        </div>
+      </div>
+      <div class="advisor-field">
+        <label>Or search / speak (disease name or symptom)</label>
+        <div class="advisor-search-row">
+          <input type="search" id="diseaseSearch" placeholder="e.g. yellow stripes, rust, head blight..." value="${escapeHtml(state.diseaseSearch)}">
+          <button type="button" id="diseaseMic" class="mic-btn" title="Speak" aria-label="Voice search">&#127908;</button>
+        </div>
+      </div>
+    </div>
+    <div id="diseaseResults"></div>
+  `;
+
+  document.querySelectorAll("#partChips button").forEach(b => {
+    b.classList.toggle("active", b.dataset.part === state.diseasePart);
+    b.onclick = () => { state.diseasePart = b.dataset.part; renderDiseaseTool(host); };
+  });
+  const searchInput = document.getElementById("diseaseSearch");
+  searchInput.oninput = (e) => { state.diseaseSearch = e.target.value; renderDiseaseResults(); };
+  wireVoiceButton(document.getElementById("diseaseMic"), (text) => {
+    searchInput.value = text;
+    state.diseaseSearch = text;
+    renderDiseaseResults();
+  });
+
+  renderDiseaseResults();
+}
+
+function renderDiseaseResults() {
+  const el = document.getElementById("diseaseResults");
+  if (!el) return;
+  const data = state.diseaseData;
+  const part = state.diseasePart;
+  const search = (state.diseaseSearch || "").trim().toLowerCase();
+
+  const matches = data.diseases.filter(d => {
+    if (part && !d.plant_parts_affected.includes(part)) return false;
+    if (search) {
+      const haystack = [d.name, d.pathogen, d.symptoms, d.disease_type].join(" ").toLowerCase();
+      if (!haystack.includes(search)) return false;
+    }
+    return true;
+  });
+
+  if (!part && !search) {
+    el.innerHTML = `<div class="hint advisor-empty">Tap where you see symptoms, or search/speak what you're seeing, for likely matches.</div>`;
+    return;
+  }
+  if (matches.length === 0) {
+    el.innerHTML = `<div class="hint advisor-empty">No matches. Try a broader filter.</div>`;
+    return;
+  }
+
+  el.innerHTML = matches.map(diseaseCard).join("");
+}
+
+function diseaseCard(d) {
+  return `
+    <details class="herb-card">
+      <summary>
+        <span class="herb-card-name">${escapeHtml(d.name)}</span>
+        <span class="herb-card-ai">${escapeHtml(d.disease_type)}${d.pathogen ? " &middot; " + escapeHtml(d.pathogen) : ""}</span>
+      </summary>
+      <div class="herb-card-section"><strong>Disease period:</strong> ${escapeHtml(d.disease_period || "n/a")} &middot; <strong>Occurrence:</strong> ${escapeHtml(d.occurrence || "n/a")} &middot; <strong>Yield impact:</strong> ${escapeHtml(d.yield_impact || "n/a")}</div>
+      <div class="herb-card-section"><strong>Symptoms:</strong> ${escapeHtml(d.symptoms)}</div>
+      <div class="herb-card-restrictions"><strong>Management:</strong><ul>${d.management.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>
+      ${d.supplementary_note ? `<div class="hint">${escapeHtml(d.supplementary_note)}</div>` : ""}
+    </details>
+  `;
+}
+
+function renderMarket() {
+  const el = document.getElementById("page-market");
+  el.innerHTML = `
+    <div class="card">
+      <h2>Market Wheat</h2>
+      <div class="hint">Coming soon.</div>
+    </div>
+  `;
 }
 
 function renderOverview(cell) {

@@ -1,0 +1,677 @@
+{
+  "sources": [
+    {
+      "name": "Wheat Diseases Identification Pocket Guide",
+      "year": 2018,
+      "authors": "Emmanuel Byamukama, Connie Strunk, Connie Tande, Shaukat Ali",
+      "url": "https://extension.sdstate.edu/wheat-diseases-identification-pocket-guide"
+    },
+    {
+      "name": "Grass Diseases of South Dakota: An Identification Guide",
+      "year": 2026,
+      "authors": "Anna Lagerhausen, Connie Strunk, Connie Tande, Madalyn Shires",
+      "url": "https://extension.sdstate.edu/grass-diseases-south-dakota-identification-guide"
+    }
+  ],
+  "diseases": [
+    {
+      "id": "tan-spot",
+      "name": "Tan Spot",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "leaf",
+        "head"
+      ],
+      "pathogen": "Pyrenophora tritici-repentis",
+      "disease_period": "Throughout the growing season",
+      "occurrence": "Widespread",
+      "yield_impact": "Low to moderate",
+      "symptoms": "Tan to brown lens-shaped lesions on leaves (1/8-1/2 inch long, 1/16-1/18 inch wide), surrounded by a distinctive yellow halo with a small dark spot in the center. Lesions can coalesce into larger dead areas. In advanced cases, spikes may show bleaching and kernels turn dark red (\"red smudge\"), which develops under prolonged wet periods or high humidity during kernel development. Usually more severe on lower leaves, progressing upward. The pathogen survives on wheat stubble; inoculum can also come from wild grasses. Infects under a wide range of temperatures but requires at least 6 hours of leaf wetness.",
+      "management": [
+        "Select tolerant varieties.",
+        "Remove or reduce residues infested with tan spot through tillage (where practical) or bailing wheat straw.",
+        "Practice crop rotation to reduce inoculum within the field; rotate wheat with broadleaf crops.",
+        "Use clean, disease-free seed.",
+        "Apply a foliar fungicide when disease pressure is high."
+      ],
+      "primary_source": "pocket_guide",
+      "supplementary_note": null,
+      "source_page": 3
+    },
+    {
+      "id": "stripe-rust",
+      "name": "Stripe Rust",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "leaf"
+      ],
+      "pathogen": "Puccinia striiformis f. sp. tritici",
+      "disease_period": "Throughout the season",
+      "occurrence": "Widespread",
+      "yield_impact": "Low to moderate, severe if infection takes place early",
+      "symptoms": "Small, yellow-orange pustules arranged in rows (stripes) on the leaves, often resembling sewing-machine stitches. Cool, wet weather favors development; rapid disease development occurs between 50-60 F when moisture is available, while temperatures over 68 F for several days in a row inhibit development. Needs a green host (wheat, perennial grassy weeds) to survive, and has been known to overwinter under snow cover as dormant mycelium in the region; inoculum blowing in from southern states in spring also plays an important role.",
+      "management": [
+        "Plant resistant cultivars.",
+        "Apply a fungicide if weather promotes stripe rust development and wheat has not reached flowering. Scout often."
+      ],
+      "primary_source": "pocket_guide",
+      "supplementary_note": null,
+      "source_page": 6
+    },
+    {
+      "id": "common-root-rot",
+      "name": "Common Root Rot",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "root",
+        "crown"
+      ],
+      "pathogen": "Bipolaris sorokiniana (also called Cochliobolus sativus)",
+      "disease_period": "Early, but symptoms obvious after heading",
+      "occurrence": "Localized",
+      "yield_impact": "Low",
+      "symptoms": "Dark brown lesions on the subcrown that eventually spread to encompass the entire subcrown internode. Severe infection can cause pre-mature ripening of the wheat head, but most of the time the disease goes unnoticed when tillers are not prematurely killed. Mildly infected plants have few tillers and may be stunted. Favored by dry, droughty conditions. The pathogen survives in wheat residue and in soil.",
+      "management": [
+        "Crop rotation with a broadleaf crop such as sunflower, canola, or soybean.",
+        "Plant resistant varieties.",
+        "Use fungicide seed treatment where fields have a history of poor seedling emergence and root/crown rots."
+      ],
+      "primary_source": "pocket_guide",
+      "supplementary_note": null,
+      "source_page": 9
+    },
+    {
+      "id": "fusarium-crown-rot",
+      "name": "Fusarium Foot and Crown Rot",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "root",
+        "crown",
+        "stem"
+      ],
+      "pathogen": "Fusarium spp. (mainly F. graminearum)",
+      "disease_period": "Early, but symptoms obvious after heading",
+      "occurrence": "Localized",
+      "yield_impact": "Low",
+      "symptoms": "Develops from the roots and progresses up to the lower nodes. Roots are often brown, the subcrown internode is discolored, and a chocolate-brown or reddish-brown lesion often extends up the plant stem. A pink, cottony fungal growth may sometimes be found inside the lower stem when split open. Also produces sterile white heads and premature plant death. Severity is worsened by prolonged drought and dry conditions. Source of inoculum is infested residue.",
+      "management": [
+        "Crop rotation with a broadleaf crop such as sunflower or canola.",
+        "Plant tolerant varieties.",
+        "Use fungicide seed treatment where fields have a history of poor seedling emergence and root/crown rots."
+      ],
+      "primary_source": "pocket_guide",
+      "supplementary_note": null,
+      "source_page": 10
+    },
+    {
+      "id": "take-all",
+      "name": "Take-all Root and Crown Rot",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "root",
+        "crown"
+      ],
+      "pathogen": "Gaeumannomyces graminis f. sp. tritici",
+      "disease_period": "Early, but symptoms obvious after heading",
+      "occurrence": "Localized",
+      "yield_impact": "Low",
+      "symptoms": "Roots, crowns, and lower nodes show a shiny black discoloration. White heads are often observed on infected plants at or after heading. Under severe infection, plants are stunted and ripen prematurely, usually in low-lying areas of the field. The pathogen survives on infested residue and in soil.",
+      "management": [
+        "Crop rotation with a broadleaf crop such as sunflower, canola, or soybean.",
+        "Plant tolerant varieties.",
+        "Improve drainage."
+      ],
+      "primary_source": "pocket_guide",
+      "supplementary_note": null,
+      "source_page": 11
+    },
+    {
+      "id": "fusarium-head-blight",
+      "name": "Fusarium Head Blight (Scab)",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "head"
+      ],
+      "pathogen": "Mainly Fusarium graminearum",
+      "disease_period": "After heading",
+      "occurrence": "Widespread",
+      "yield_impact": "Moderate to high",
+      "symptoms": "Bleaching of spikelets on all or part of the head. Pink or orange-red spore masses sometimes visible at the base of the glumes, especially during long periods of high humidity. Kernels from infected spikelets are shriveled and discolored (pink to gray to light brown) and accumulate high levels of the mycotoxin deoxynivalenol (DON). Infection is favored by warm (75-85 F), wet weather two weeks before flowering and continuing through flowering. The fungus overwinters as fruiting structures (perithecia) on crop residue.",
+      "management": [
+        "Plant moderately resistant varieties.",
+        "Practice crop rotation -- corn and other small grains are also hosts for the FHB pathogen.",
+        "Apply a timely triazole fungicide. Consult an FHB risk-assessment tool (e.g. https://climate.sdstate.edu/tools/smallgrains/) to decide on the need for a fungicide."
+      ],
+      "primary_source": "pocket_guide",
+      "supplementary_note": null,
+      "source_page": 12
+    },
+    {
+      "id": "loose-smut",
+      "name": "Loose Smut",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "head"
+      ],
+      "pathogen": "Ustilago tritici",
+      "disease_period": "After heading",
+      "occurrence": "Widespread",
+      "yield_impact": "Very low",
+      "symptoms": "Masses of black spores replace the glumes and kernels on the head; often only the rachis remains after the spores are released. The fungus survives on the embryo of wheat seeds and grows inside the plant after germination. Spores from affected heads can blow onto non-affected heads and cause infection during flowering, letting the fungus grow into the developing seed.",
+      "management": [
+        "Plant resistant cultivars.",
+        "Use clean, disease-free seed.",
+        "Use a systemic fungicide seed treatment for seed harvested from infected fields."
+      ],
+      "primary_source": "pocket_guide",
+      "supplementary_note": null,
+      "source_page": 13
+    },
+    {
+      "id": "common-bunt",
+      "name": "Common Bunt (Stinking Smut)",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "head"
+      ],
+      "pathogen": "Tilletia tritici and T. laevis",
+      "disease_period": "After heading",
+      "occurrence": "Localized",
+      "yield_impact": "Moderate",
+      "symptoms": "Infected plants produce fewer and smaller heads; diseased heads are generally dark green and retain color longer than healthy heads, with a more open appearance from expanding smutted kernels spreading the glumes. The outer hull of kernels stays intact, but the inside is replaced with brown or black spores with a fishy odor. During harvest/handling the bunt balls break open and contaminate healthy seed with spores and odor. Normally seed-borne, but the pathogen can also survive in soil and infect otherwise healthy emerging seedlings.",
+      "management": [
+        "Plant disease-free seed, preferably certified seed.",
+        "Use fungicide seed treatments.",
+        "Planting winter wheat early (when soil temperatures are above 60 F) and spring wheat when soils have begun to warm may let seedlings outgrow the fungus and escape infection -- but planting winter wheat too early also raises the risk of virus diseases and excess growth that can cause moisture stress."
+      ],
+      "primary_source": "pocket_guide",
+      "supplementary_note": null,
+      "source_page": 14
+    },
+    {
+      "id": "wsmv",
+      "name": "Wheat Streak Mosaic Virus (WSMV)",
+      "disease_type": "viral",
+      "plant_parts_affected": [
+        "leaf"
+      ],
+      "pathogen": "Wheat Streak Mosaic Virus (WSMV)",
+      "disease_period": "Throughout the season",
+      "occurrence": "Widespread",
+      "yield_impact": "Low to severe",
+      "symptoms": "Stunted growth and yellowing; infected plants show yellow and green streaks parallel to the leaf veins. Leaves curl inward and young leaves get \"trapped\" from a high population of wheat curl mites (the vector, not visible to the naked eye -- under a microscope they resemble small white grains of rice with two pairs of legs near the head). Symptom severity varies with cultivar, timing of infection (fall vs. spring), and environment; warm fall and dry, warm spring increase severity. Mites move off volunteer wheat and grassy weeds onto emerging winter wheat in fall, and from winter wheat/volunteer wheat/grassy weeds to spring wheat in spring; they rely on wind for transport and overwinter near the growing point of winter wheat or in perennial grasses.",
+      "management": [
+        "Destroy volunteer wheat and grasses at least two weeks before planting a new crop.",
+        "Avoid early planting in areas with a history of WSMV -- delay winter wheat planting until after mid-to-late September for optimum control.",
+        "Plant wheat cultivars tolerant to WSMV."
+      ],
+      "primary_source": "pocket_guide",
+      "supplementary_note": null,
+      "source_page": 17
+    },
+    {
+      "id": "bacterial-leaf-streak",
+      "name": "Bacterial Leaf Streak / Black Chaff (Bacterial Blight)",
+      "disease_type": "bacterial",
+      "plant_parts_affected": [
+        "leaf",
+        "head"
+      ],
+      "pathogen": "Pseudomonas syringae and Xanthomonas campestris (broad grass-disease framing); in wheat specifically, Xanthomonas translucens pv. undulosa (pocket guide)",
+      "disease_period": "Flag leaf (wheat-specific, per pocket guide)",
+      "occurrence": "Widespread",
+      "yield_impact": "Low to moderate",
+      "symptoms": "Disease onset begins as small, oval, water-soaked lesions that turn necrotic with chlorotic margins and merge into large, linear brown patches; ooze may emerge from infected areas. Can present as leaf stripe, leaf streak, and eyespot. In wheat specifically: infection starts as water-soaked streaks/spots on upper leaves followed by a shiny glaze; olive-green translucent streaks develop into yellow-brown streaks, then brown dry spots (usually starting at the leaf tip or middle). In infected plants, \"black chaff\" can appear in the head and glume -- the bacteria invade the glumes during grain fill, causing dark purple/black streaks and spots. Spreads by moving water, wind, and insects; overwinters in residue, soil, and within seed; enters plants through stomata, hydathodes, or wounds; droplets of bacterial ooze during high humidity act as secondary inoculum. Wide temperature/humidity tolerance (59-86 F); enhanced by frequent rainfall and warm temperatures.",
+      "management": [
+        "Use certified, pathogen-free seed.",
+        "Plant resistant varieties.",
+        "Control volunteer cereal and grassy weeds around the field to reduce inoculum pressure.",
+        "Rotate with broadleaf crops for 2 years if the disease emerges.",
+        "Copper-based bactericides have shown some success at prevention; few chemical interventions are otherwise effective.",
+        "Controlled burns can reduce overwintering residue if necessary; cut/harvest infected crops early to reduce inoculum and spread."
+      ],
+      "primary_source": "grass_disease",
+      "supplementary_note": "Pocket guide (2018) names the wheat-specific pathogen as Xanthomonas translucens pv. undulosa and describes the \"black chaff\" glume symptom and flag-leaf timing specifically for wheat; the 2026 grass-disease guide frames this more broadly across multiple grass hosts with a different pathogen list (Pseudomonas syringae, Xanthomonas campestris). Both are kept here.",
+      "source_page": 4,
+      "needs_review": "Pathogen attribution differs between the two sources (see supplementary_note) -- likely because the 2026 source describes bacterial blight broadly across many grass species rather than the wheat-specific strain; verify against current literature before treating the pathogen name as authoritative."
+    },
+    {
+      "id": "barley-yellow-dwarf",
+      "name": "Barley Yellow Dwarf / Cereal Yellow Dwarf",
+      "disease_type": "viral",
+      "plant_parts_affected": [
+        "leaf"
+      ],
+      "pathogen": "Barley Yellow Dwarf Virus (BYDV), various strains",
+      "disease_period": "Symptoms typically begin at jointing stage; can occur throughout the season",
+      "occurrence": "Localized to widespread",
+      "yield_impact": "Low (can be severe with very early infection)",
+      "symptoms": "Distinct yellowing at leaf tips, beginning as general chlorosis and sometimes turning purple/red; most notably affects the flag leaf, which may die from the tip. Can be confused with WSMV, but BYDV lacks WSMV's yellow streaking and generally causes patches rather than whole-field symptoms. Other symptoms: upright/stiff leaves, serrated leaf borders, reduced tillering and flowering, small grain heads, poor grain fill; severe stunting and yield loss if infected very early. Spread by more than 20 aphid species (most commonly the oat bird-cherry aphid, English grain aphid, corn leaf aphid, and greenbug); not seed-borne. Infection favored by cool, moist conditions (50-65 F); survives between crop cycles in volunteer wheat/barley/oats and grass weed hosts, or in winter-sown cereals; aphids can overwinter and reappear the following spring.",
+      "management": [
+        "Plant winter wheat after the migration season of the bird cherry-oat aphid (generally after September 15) to reduce early infection risk.",
+        "Plant varieties with low susceptibility to BYDV.",
+        "Insecticide seed treatments (e.g. imidacloprid, thiamethoxam) may help when early planting is necessary.",
+        "Give adequate time between harvesting small grains and planting fall crops to avoid aphid carryover; destroy volunteer crops and alternate hosts.",
+        "Herbicide application and tillage can reduce volunteer-host infection and transmission."
+      ],
+      "primary_source": "grass_disease",
+      "supplementary_note": "Pocket guide (2018) adds that there are a few resistant varieties covering only some virus strains, and recommends following local planting-date guidelines by crop.",
+      "source_page": 5
+    },
+    {
+      "id": "ergot",
+      "name": "Ergot",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "head"
+      ],
+      "pathogen": "Claviceps purpurea (also Claviceps paspalli and Claviceps fusiformis, per pocket guide)",
+      "disease_period": "Infects only at the flowering stage",
+      "occurrence": "Localized",
+      "yield_impact": "Low",
+      "symptoms": "Dark, melanized, horn-like sclerotia (ergot bodies) replace one or more seeds in the head; infected florets exude a sugary slime in sticky yellow droplets (honeydew), which attracts insects and contains the asexual conidia spore that spreads the fungus to other flowering grasses. Sclerotia overwinter in or on the soil and, in spring under moist, moderate temperatures (60-80 F), germinate and release ascospores that infect individual florets; sclerotia can survive up to three years in soil (several years in dry storage). Ergot produces alkaloids toxic to humans and livestock (ergotism -- reduced blood flow, gangrene/tissue death in animals; hallucinations, gastric issues, loss of appendages in humans). Rye is the most susceptible grain. No identifiable symptoms besides yield reduction if heading/flowering does not coincide with infection conditions.",
+      "management": [
+        "Plant seed free of sclerotia -- certified seed limits are no more than 2% ergot sclerotia for the registered class and no more than 3% for the certified seed class.",
+        "Use partially resistant varieties.",
+        "Crop rotation with non-susceptible hosts for several years.",
+        "Planting ergot-free seed is a major priority for limiting spring germination.",
+        "Controlled burning can kill exposed sclerotia.",
+        "A triazole fungicide seed treatment may inhibit germination; group 11 and/or group 3 foliar fungicide can also be used -- consult local fungicide recommendations.",
+        "If grasses are grazed/fed, scout for ergot before cutting; if not grown for grain, harvest before heading to avoid ergotism risk."
+      ],
+      "primary_source": "grass_disease",
+      "supplementary_note": "Pocket guide's certified-seed sclerotia percentage limits are wheat-specific regulatory detail not in the 2026 source and are kept here.",
+      "source_page": 6
+    },
+    {
+      "id": "powdery-mildew",
+      "name": "Powdery Mildew",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "leaf",
+        "stem",
+        "crown"
+      ],
+      "pathogen": "Blumeria graminis (f. sp. tritici, per pocket guide)",
+      "disease_period": "Throughout the growing season",
+      "occurrence": "Widespread",
+      "yield_impact": "Low to moderate (can reduce yield by up to 1/4 in severe cases)",
+      "symptoms": "Raised, white, powdery spots starting on the lower leaves, also found on the stem and crown of plants. Onset is small chlorotic patches that form the white fluffy growth (mycelium), followed by small black overwintering structures. Severe symptoms delay growth/development, stunt plants, and reduce yield; once the flag leaf in cereals is compromised, yield loss should be expected. The pathogen overwinters in plant debris/residue. Secondary infection spreads by wind-blown conidia. Favored by 60-70 F with damp weather; development slows above 77 F, so spring is often when incidence peaks before warming. High planting rate and high fertility increase humidity in the lower canopy, favoring development.",
+      "management": [
+        "Plant wheat varieties with resistance/tolerance to powdery mildew.",
+        "Practice crop rotation to reduce infection risk.",
+        "Avoid over-fertilization with nitrogen; use a balanced soil fertility program.",
+        "Reduce population/seeding rate where practical to lower humidity and disease transmission.",
+        "Control volunteer plants and alternate hosts with herbicides.",
+        "Apply a timely fungicide (e.g. a prothioconazole-containing product) if disease pressure warrants it."
+      ],
+      "primary_source": "grass_disease",
+      "supplementary_note": null,
+      "source_page": 9
+    },
+    {
+      "id": "leaf-rust",
+      "name": "Leaf Rust",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "leaf"
+      ],
+      "pathogen": "Puccinia triticina (wheat-specific strain; other cereals have their own non-cross-infecting strains, e.g. barley leaf rust is Puccinia hordei)",
+      "disease_period": "Mid to late season",
+      "occurrence": "Widespread",
+      "yield_impact": "Low to moderate (up to ~20% yield loss in severe cases)",
+      "symptoms": "Orange to dark reddish-brown, raised pustules, usually 1 mm or less, often on the upper leaf surface; rubbing a finger on the leaf leaves a brownish/orange smear, distinguishing rust from other leaf-spot diseases. Pustules may scatter, cluster, and merge, turning from bright orange to black (teliospores) later in the season, typically on the underside of the leaf. Distinct from stripe rust, which develops pustules in lines/stripes rather than scattered. An obligate pathogen with no overwintering ability in northern states -- new inoculum must blow in from southern states each year on the wind (urediniospores) and continues spreading plant to plant and field to field until the crop matures. Favored by light rain, high humidity or heavy dew, and 59-77 F (pocket guide) / 65-77 F (grass guide).",
+      "management": [
+        "Plant varieties with resistance to leaf rust -- note resistance can break down over time.",
+        "Varieties that reach maturity earlier can avoid the peak migration window of southern inoculum.",
+        "Apply a fungicide if the disease is established in the canopy and weather favors development prior to heading; crop rotation and other cultural practices are not effective against rust.",
+        "Scout often."
+      ],
+      "primary_source": "grass_disease",
+      "supplementary_note": null,
+      "source_page": 10
+    },
+    {
+      "id": "stem-rust",
+      "name": "Stem Rust",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "stem",
+        "leaf",
+        "head"
+      ],
+      "pathogen": "Puccinia graminis f. sp. tritici (wheat-specific strain; each host cereal has its own non-cross-infecting form)",
+      "disease_period": "Late season",
+      "occurrence": "Widespread",
+      "yield_impact": "Low to moderate; can be severe (50-70% yield loss) on susceptible cultivars",
+      "symptoms": "Large, orange-to-red, oval/round and blocky pustules on stems, leaves, and leaf sheaths; can also appear on awns, glumes, and spikelets. Causes conspicuous tears in the epidermal tissue. Pustules (uredinia) darken later in the season as they develop into black teliospores, which can overwinter and, the following spring, germinate to release basidiospores that infect the alternate host (barberry, for wheat stem rust) -- the barberry then releases aeciospores that reinfect wheat, completing the cycle. With increasing severity, lesions can weaken the stem, causing lodging and premature ripening; shrunken kernels and poor tiller growth result if onset occurs before grain fill. Favored by warm (77-86 F) conditions and 6-8 hours of free moisture (dew). A new race (Ug99, found in Africa/Middle East) can overcome all previously known stem-rust resistance genes.",
+      "management": [
+        "Plant stem-rust-resistant cultivars -- watch for moderate disease on previously resistant cultivars, which can signal a resistance gene is no longer effective.",
+        "Apply a well-timed fungicide to protect against yield loss; scout often.",
+        "Crop rotation with non-grasses can help break the cycle.",
+        "Eliminate neighboring alternate hosts (e.g. barberry) with herbicides where present."
+      ],
+      "primary_source": "grass_disease",
+      "supplementary_note": null,
+      "source_page": 11
+    },
+    {
+      "id": "stagonospora-blotch",
+      "name": "Stagonospora Leaf and Glume Blotch",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "leaf",
+        "head"
+      ],
+      "pathogen": "Parastagonospora nodorum (formerly Stagonospora nodorum / Septoria nodorum)",
+      "disease_period": "Mid to late season; glume blotch develops once kernels begin to fill",
+      "occurrence": "Widespread",
+      "yield_impact": "Low to moderate",
+      "symptoms": "Small lesions begin on lower leaves as irregular water-soaked patches that develop into lens-shaped lesions with dark brown borders; centers lighten and become necrotic as lesions expand. Mature lesions show small black fruiting bodies (pycnidia), visible with a magnifying glass or hand lens. Can also infect the head, causing purple-brown blotches on the glumes starting at the glume tip, turning black by season's end; lesions can develop on tillers, stem, leaves, and glumes, releasing spores from dark fruiting bodies. Leads to reduced yield and lowered test weights from shriveled infected kernels. Overwinters on volunteer plants and wheat stubble from the previous season; seed can also carry inoculum. Favored by wet (12-18 hours continuous free moisture, per pocket guide) and warm weather (68-81 F pocket guide / 68-85 F grass guide); rain splashes spores from the lower canopy to neighboring plants. Can be confused with Septoria (tritici) Blotch -- distinguish by lesion shape and fruiting bodies, confirmed microscopically if needed.",
+      "management": [
+        "Plant varieties with resistance/tolerance to leaf and glume blotch.",
+        "Use pathogen-free seed.",
+        "Practice crop rotation -- a three-year rotation with two years of non-cereal crops is recommended (pocket guide); rotate with non-grasses generally.",
+        "Apply a foliar fungicide timed at flag leaf emergence (Feekes 8-9) -- effective against Septoria/Stagonospora nodorum blotch.",
+        "Lowering population density may also help slow spread."
+      ],
+      "primary_source": "grass_disease",
+      "supplementary_note": "Pocket guide specifies a three-year, two-non-cereal-year rotation and a 12-18 hour wet-period infection window; both are kept here alongside the 2026 guide's text.",
+      "source_page": 13
+    },
+    {
+      "id": "septoria-blotch",
+      "name": "Septoria (Tritici) Blotch",
+      "disease_type": "fungal",
+      "plant_parts_affected": [
+        "leaf",
+        "head"
+      ],
+      "pathogen": "Zymoseptoria tritici (in wheat)",
+      "disease_period": "Infections typically develop in fall from residue; disease can progress through the season",
+      "occurrence": "Found in most grasses; not usually of major concern in wheat unless it reaches the head",
+      "yield_impact": "Low (can cause poor kernel fill and decreased yield if it infects the head before kernel formation)",
+      "symptoms": "Symptom onset is small chlorotic circles that gain dark tan and orange coloring; lesions elongate and become elliptical, with small black fruiting structures visible at the lesion center. Can also affect the glumes, causing discoloration. Disease typically starts at the base of the plant and works upward. Easily confused with Stagonospora Blotch -- distinguish by lesion shape, fruiting bodies, and microscopic confirmation if needed. Infections typically develop in fall from residue hosting the fungus; optimal conditions are cool (60-70 F) and wet, with extended leaf moisture and rain increasing spread -- new spores can reach neighboring hosts in under a month.",
+      "management": [
+        "Plant resistant varieties, especially if symptoms occurred in past seasons.",
+        "Apply a foliar fungicide as a preventative strategy, targeting the flag leaf/top of the plant.",
+        "Seed treatments can be used but are not fully preventative.",
+        "If repeating, avoid grasses in rotation and plant non-host crops instead."
+      ],
+      "primary_source": "grass_disease",
+      "supplementary_note": null,
+      "source_page": 12
+    }
+  ],
+  "fungicide_efficacy_table_2018": {
+    "superseded_by_2024_guide": true,
+    "note": "2018 NCERA-184 fungicide efficacy table from the Wheat Diseases Identification Pocket Guide. Prefer the 2024 SDSU Pest Management Guide's fungicide chapter (being extracted separately for the Fungicides sub-tab) for current product ratings -- product formulations and ratings change year to year. Rows flagged needs_review in their class field had ambiguous active-ingredient-to-product line alignment in the source PDF's text extraction (multi-line ingredient lists for premix products spanned a page break); rate, product name, efficacy ratings, and harvest restriction are reliable, but double-check the exact active-ingredient breakdown against the source PDF (pages 20-21) before using those specific rows.",
+    "legend": {
+      "NL": "Not Labeled",
+      "NR": "Not Recommended",
+      "P": "Poor",
+      "F": "Fair",
+      "G": "Good",
+      "VG": "Very Good",
+      "E": "Excellent",
+      "--": "Insufficient data to make a statement about efficacy of this product"
+    },
+    "rows": [
+      {
+        "class": "Strobilurin",
+        "active_ingredient": "Picoxystrobin 22.5%",
+        "product": "Aproach SC",
+        "rate_fl_oz_per_A": "6.0-12.0",
+        "powdery_mildew": "G",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "E",
+        "leaf_rust": "VG",
+        "stem_rust": "VG",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5"
+      },
+      {
+        "class": "Strobilurin",
+        "active_ingredient": "Fluoxastrobin 40.3%",
+        "product": "Evito 480 SC",
+        "rate_fl_oz_per_A": "2.0-4.0",
+        "powdery_mildew": "G",
+        "stagonospora_leaf_glume_blotch": "--",
+        "septoria_leaf_blotch": "--",
+        "tan_spot": "VG",
+        "stripe_rust": "--",
+        "leaf_rust": "VG",
+        "stem_rust": "--",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5 / 40 days"
+      },
+      {
+        "class": "Strobilurin",
+        "active_ingredient": "Pyraclostrobin 23.6%",
+        "product": "Headline SC",
+        "rate_fl_oz_per_A": "6.0-9.0",
+        "powdery_mildew": "G",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "E",
+        "stripe_rust": "E",
+        "leaf_rust": "E",
+        "stem_rust": "G",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5"
+      },
+      {
+        "class": "Triazole",
+        "active_ingredient": "Metconazole 8.6%",
+        "product": "Caramba 0.75 SL",
+        "rate_fl_oz_per_A": "10.0-17.0",
+        "powdery_mildew": "VG",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "--",
+        "tan_spot": "VG",
+        "stripe_rust": "E",
+        "leaf_rust": "E",
+        "stem_rust": "E",
+        "head_scab": "G",
+        "harvest_restriction": "30 days"
+      },
+      {
+        "class": "Triazole",
+        "active_ingredient": "Tebuconazole 38.7%",
+        "product": "Folicur 3.6 F",
+        "rate_fl_oz_per_A": "4.0",
+        "powdery_mildew": "NL",
+        "stagonospora_leaf_glume_blotch": "NL",
+        "septoria_leaf_blotch": "NL",
+        "tan_spot": "NL",
+        "stripe_rust": "E",
+        "leaf_rust": "E",
+        "stem_rust": "E",
+        "head_scab": "F",
+        "harvest_restriction": "30 days"
+      },
+      {
+        "class": "Triazole",
+        "active_ingredient": "Prothioconazole 41%",
+        "product": "Proline 480 SC",
+        "rate_fl_oz_per_A": "5.0-5.7",
+        "powdery_mildew": "--",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "VG",
+        "leaf_rust": "VG",
+        "stem_rust": "VG",
+        "head_scab": "G",
+        "harvest_restriction": "30 days"
+      },
+      {
+        "class": "Triazole",
+        "active_ingredient": "Prothioconazole 19% + Tebuconazole 19%",
+        "product": "Prosaro 421 SC",
+        "rate_fl_oz_per_A": "6.5-8.2",
+        "powdery_mildew": "G",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "E",
+        "leaf_rust": "E",
+        "stem_rust": "E",
+        "head_scab": "G",
+        "harvest_restriction": "30 days"
+      },
+      {
+        "class": "Triazole",
+        "active_ingredient": "Propiconazole 41.8%",
+        "product": "Tilt 3.6 EC",
+        "rate_fl_oz_per_A": "4.0",
+        "powdery_mildew": "VG",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "VG",
+        "leaf_rust": "VG",
+        "stem_rust": "VG",
+        "head_scab": "P",
+        "harvest_restriction": "Feekes 10.5"
+      },
+      {
+        "class": "Triazole (needs_review: possible 2nd active ingredient lost at a page break)",
+        "active_ingredient": "Tebuconazole 22.6%",
+        "product": "Absolute Maxx SC",
+        "rate_fl_oz_per_A": "5.0",
+        "powdery_mildew": "G",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "VG",
+        "leaf_rust": "E",
+        "stem_rust": "VG",
+        "head_scab": "NL",
+        "harvest_restriction": "35 days"
+      },
+      {
+        "class": "Mixed modes of action (needs_review: ingredient-to-product line alignment uncertain)",
+        "active_ingredient": "Trifloxystrobin 22.6% + Cyproconazole 7.17%",
+        "product": "Aproach Prima SC",
+        "rate_fl_oz_per_A": "3.4-6.8",
+        "powdery_mildew": "VG",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "E",
+        "leaf_rust": "VG",
+        "stem_rust": "--",
+        "head_scab": "NR",
+        "harvest_restriction": "45 days"
+      },
+      {
+        "class": "Mixed modes of action (needs_review: ingredient-to-product line alignment uncertain)",
+        "active_ingredient": "Picoxystrobin 17.94% + Fluoxastrobin 14.8%",
+        "product": "Fortix",
+        "rate_fl_oz_per_A": "4.0-6.0",
+        "powdery_mildew": "--",
+        "stagonospora_leaf_glume_blotch": "--",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "E",
+        "leaf_rust": "VG",
+        "stem_rust": "--",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5 / 40 days"
+      },
+      {
+        "class": "Mixed modes of action",
+        "active_ingredient": "Fluapyroxad 2.8% + Pyraclostrobin 18.7%",
+        "product": "Nexicor EC",
+        "rate_fl_oz_per_A": "7.0-13.0",
+        "powdery_mildew": "G",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "E",
+        "stripe_rust": "E",
+        "leaf_rust": "E",
+        "stem_rust": "VG",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5"
+      },
+      {
+        "class": "Mixed modes of action",
+        "active_ingredient": "Propiconazole 11.7% + Fluxapyroxad 14.3%",
+        "product": "Priaxor",
+        "rate_fl_oz_per_A": "4.0-8.0",
+        "powdery_mildew": "G",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "E",
+        "stripe_rust": "VG",
+        "leaf_rust": "VG",
+        "stem_rust": "G",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5"
+      },
+      {
+        "class": "Mixed modes of action",
+        "active_ingredient": "Pyraclostrobin 28.6% + Propiconazole 11.7% + Azoxystrobin 13.5%",
+        "product": "Quilt Xcel 2.2 SE",
+        "rate_fl_oz_per_A": "10.5-14.0",
+        "powdery_mildew": "VG",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "E",
+        "leaf_rust": "E",
+        "stem_rust": "VG",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5"
+      },
+      {
+        "class": "Mixed modes of action",
+        "active_ingredient": "Prothioconazole 10.8% + Trifloxystrobin 32.3%",
+        "product": "Stratego YLD",
+        "rate_fl_oz_per_A": "4.0",
+        "powdery_mildew": "G",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "VG",
+        "leaf_rust": "VG",
+        "stem_rust": "VG",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5 / 35 days"
+      },
+      {
+        "class": "Mixed modes of action",
+        "active_ingredient": "Benzovindiflupyr 2.9% + Propiconazole 11.9% + Azoxystrobin 10.5%",
+        "product": "Trivapro SE",
+        "rate_fl_oz_per_A": "9.4-13.7",
+        "powdery_mildew": "VG",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "VG",
+        "stripe_rust": "E",
+        "leaf_rust": "E",
+        "stem_rust": "VG",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5 / 14 days"
+      },
+      {
+        "class": "Mixed modes of action",
+        "active_ingredient": "Metconazole 7.4% + Pyraclostrobin 12%",
+        "product": "TwinLine 1.75 EC",
+        "rate_fl_oz_per_A": "7.0-9.0",
+        "powdery_mildew": "G",
+        "stagonospora_leaf_glume_blotch": "VG",
+        "septoria_leaf_blotch": "VG",
+        "tan_spot": "E",
+        "stripe_rust": "E",
+        "leaf_rust": "E",
+        "stem_rust": "VG",
+        "head_scab": "NL",
+        "harvest_restriction": "Feekes 10.5"
+      }
+    ]
+  }
+}

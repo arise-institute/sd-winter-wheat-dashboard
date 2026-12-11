@@ -153,8 +153,44 @@ heading-date/maturity records) or after any change to
   by `etl/load_seed_directory.py` into the `seed_producers` /
   `seed_producer_varieties` tables -- not part of the yearly CSV pipeline,
   so it only needs re-loading when SDCIA publishes a new directory.
-- **Sources** &mdash; methodology, data coverage caveats, and the
-  comparison against SDSU Extension's published results.
+- **Management** &mdash; an interactive, mobile-first "one-stop shop" so a
+  producer doesn't have to leave the dashboard or dig through PDFs in the
+  field. Sub-tabs: Planting, Fertility, Herbicide, Disease ID, Fungicides
+  (Planting/Fertility still "coming soon" -- no verified SDSU source for
+  either was found yet; see `etl/data/`).
+  - **Herbicide**: tap a growth stage and/or one of the 11 weeds with their
+    own column in the SDSU weed-response table, or type/speak a product,
+    weed, or active-ingredient name. Shows the weed's herbicide-control +
+    wheat-crop-response ratings (direct table lookup) plus matching
+    winter-wheat-labeled products (rate, timing, restrictions, cost),
+    filtered to winter wheat only. Source: 2024 SDSU Pest Management
+    Guide -- Wheat (S-0041-04-24), extracted into
+    `etl/data/herbicide_guide_2024.json`. The source's weed-response table
+    had a column-header layout bug in the original text extraction (values
+    were correct, 5 of 15 column labels were rotated); this was caught and
+    fixed by visually cross-checking several rows against the rendered PDF
+    pages before shipping -- see that file's `weed_response_table.legend
+    .column_order_note`.
+  - **Disease ID**: tap the plant part showing symptoms (leaf / head /
+    stem / root) or type/speak a disease name or symptom, for ID +
+    management cards (pathogen, disease period, occurrence, yield impact,
+    symptoms, management). Merged from two SDSU guides -- the 2026 Grass
+    Diseases ID Guide (current, used as primary for overlapping diseases)
+    and the 2018 Wheat Diseases Identification Pocket Guide (used for
+    wheat-only diseases the 2026 guide doesn't cover: Tan Spot, root rots,
+    Fusarium Head Blight, Loose Smut, Common Bunt, WSMV) -- into
+    `etl/data/disease_id_guide.json`.
+  - Voice input: both tools' search boxes have a mic button (Web Speech
+    API) so a producer can speak a weed, symptom, or product name instead
+    of typing one-handed from a cab; silently disables itself in browsers
+    without speech-recognition support rather than erroring.
+  - Fungicides should reuse the 2024 Pest Management Guide's own fungicide
+    chapter (not yet built) rather than the 2018 NCERA-184 table bundled
+    in `disease_id_guide.json`'s `fungicide_efficacy_table_2018`, which is
+    explicitly marked `superseded_by_2024_guide`.
+- **Market Wheat** &mdash; placeholder; content/scope not yet decided.
+- **Data Source** &mdash; a link to the SDSU Extension winter wheat variety
+  trial results page.
 
 ## Controls
 
