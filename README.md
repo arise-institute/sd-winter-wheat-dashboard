@@ -156,13 +156,30 @@ heading-date/maturity records) or after any change to
 - **Management** &mdash; an interactive, mobile-first "one-stop shop" so a
   producer doesn't have to leave the dashboard or dig through PDFs in the
   field. Sub-tabs: Planting, Fertility, Herbicide, Disease ID, Fungicides,
-  Pest (Planting still "coming soon" -- no verified SDSU source found yet;
-  see `etl/data/`). Herbicide, Fungicides, and
+  Pest. Herbicide, Fungicides, and
   Pest are sourced from the **2026** SDSU Pest Management Guide -- Wheat
   (S-0041-04-26) -- the 2024 edition (S-0041-04-24) was used for the first
   build and fully superseded once the 2026 edition was confirmed to exist;
   no 2025 edition was ever published (checked three plausible URL patterns,
   all 404).
+  - **Planting**: a TKW-based seeding rate calculator. Enter (or speak) a
+    thousand kernel weight (TKW), germination % and purity % from your own
+    seed lot's test, and pick a planting window -- Early (Sept 10-25,
+    target 1.2 million seeds/ac), Medium (Sept 26-Oct 10, 1.3 million) or
+    Late (Oct 10-20, 1.4 million, a step-up past SDSU's published Sept
+    10-Oct 10 optimal window to help offset reduced fall tillering before
+    dormancy) -- to get a real lbs/ac drill rate, not just a flat
+    population number. Computes pure live seed (PLS = germination % x
+    purity %) so the rate accounts for seed that won't establish, per
+    SDSU Extension's own seed-testing guidance. A variety dropdown
+    pre-fills an example TKW for 9 varieties (SD Andes, SD Midland, SD
+    Pheasant, SD Vivian, SD Sundog, Winner, Draper, Expedition, APClair)
+    as a starting point -- the producer's own seed lot's measured TKW
+    always overrides it, and more varieties' real trial-measured TKW will
+    be added as that data becomes available. Sources: SDSU Extension's
+    *Winter Wheat Planting Considerations* (optimal window, base rate) and
+    *Wheat Seed Testing, Pure Live Seed, and Seeding Rates* (PLS formula
+    inputs) -- into `etl/data/planting_guide.json`.
   - **Fertility**: an interactive N-P-K rate calculator, not just a static
     PDF table. Enter (or speak) a yield goal, soil test nitrate-N, an
     optional deep (2-4 ft) nitrate-N test, previous crop (for a guided
@@ -249,13 +266,14 @@ heading-date/maturity records) or after any change to
     grain aphid, Russian wheat aphid, brown wheat mite), the entry is left
     without one rather than filled with a wrong or misleading image -- see
     each entry's `image: null` and the sourcing fork's own notes.
-  - Voice input: all five tools have a mic button (Web Speech API) so a
+  - Voice input: all six tools have a mic button (Web Speech API) so a
     producer can speak a weed, disease, pest, symptom, or product name, or
-    a soil-test/yield-goal number for the Fertility calculator, instead of
+    a soil-test/yield-goal number for the Fertility calculator, or a
+    TKW/germination/purity number for the Planting calculator, instead of
     typing one-handed from a cab; silently disables itself in browsers
     without speech-recognition support rather than erroring. The Fertility
-    tool's mic parses both digits ("125") and spoken number words ("one
-    hundred twenty five") since Web Speech returns plain text.
+    and Planting tools' mics parse both digits ("125") and spoken number
+    words ("one hundred twenty five") since Web Speech returns plain text.
   - The 2018 NCERA-184 fungicide-efficacy table bundled in
     `disease_id_guide.json`'s `fungicide_efficacy_table_2018` remains
     unused by the UI (still marked `superseded_by_2024_guide`) now that

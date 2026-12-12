@@ -65,6 +65,14 @@ const state = {
     pProduct: "map",
     kProduct: "potash",
   },
+  plantingData: null, // lazy-loaded from planting_guide.json
+  planting: {
+    variety: "", // "" = no variety preselected (manual TKW entry)
+    tkw: "", // thousand kernel weight, g per 1000 kernels
+    window: "early", // "early" | "medium" | "late"
+    germPct: "",
+    purityPct: "",
+  },
 };
 
 async function boot() {
@@ -329,6 +337,7 @@ function renderManagement() {
   else if (state.managementSubpage === "fungicides") renderFungicideTool(host);
   else if (state.managementSubpage === "pest") renderPestTool(host);
   else if (state.managementSubpage === "fertility") renderFertilityTool(host);
+  else if (state.managementSubpage === "planting") renderPlantingTool(host);
   else renderManagementComingSoon(host, state.managementSubpage);
 }
 
@@ -1221,6 +1230,147 @@ function renderFertilityResults() {
   document.getElementById("fertPProduct").onchange = (e) => { f.pProduct = e.target.value; renderFertilityResults(); };
   document.getElementById("fertNProduct").onchange = (e) => { f.nProduct = e.target.value; renderFertilityResults(); };
   document.getElementById("fertKProduct").onchange = (e) => { f.kProduct = e.target.value; renderFertilityResults(); };
+}
+
+function renderPlantingTool(host) {
+  if (!state.plantingData) {
+    host.innerHTML = `<div class="hint mgmt-coming-soon">Loading planting guide&hellip;</div>`;
+    fetch("planting_guide.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => {
+        state.plantingData = data;
+        if (state.planting.germPct === "") state.planting.germPct = data.default_germination_pct;
+        if (state.planting.purityPct === "") state.planting.purityPct = data.default_purity_pct;
+        if (state.page === "management" && state.managementSubpage === "planting") renderPlantingTool(document.getElementById("mgmtSubpageHost"));
+      })
+      .catch(() => { host.innerHTML = `<div class="hint mgmt-coming-soon">Planting guide failed to load.</div>`; });
+    return;
+  }
+  const data = state.plantingData;
+  const p = state.planting;
+  const activeWindow = data.planting_windows.find(w => w.id === p.window) || data.planting_windows[0];
+
+  function numField(id, label, value, help) {
+    return `
+      <div class="advisor-field fert-field">
+        <label for="${id}">${label}</label>
+        <div class="advisor-search-row">
+          <input type="number" inputmode="decimal" id="${id}" value="${value}" step="any" min="0">
+          <button type="button" id="${id}Mic" class="mic-btn" title="Speak a number" aria-label="Voice input">&#127908;</button>
+        </div>
+        ${help ? `<div class="hint fert-help">${help}</div>` : ""}
+      </div>
+    `;
+  }
+
+  const varietyOpts = `<option value="">Manual TKW entry</option>`
+    + data.varieties.map(v => `<option value="${escapeHtml(v.name)}" ${p.variety === v.name ? "selected" : ""}>${escapeHtml(v.name)} (TKW ${v.tkw_g} g)</option>`).join("");
+
+  host.innerHTML = `
+    <div class="card fert-card">
+      <h3>Seed &amp; planting window</h3>
+      <div class="advisor-controls fert-grid">
+        <div class="advisor-field fert-field">
+          <label for="plantVariety">Variety (optional &ndash; pre-fills an example TKW)</label>
+          <select id="plantVariety">${varietyOpts}</select>
+          <div class="hint fert-help">${escapeHtml(data.variety_tkw_note)}</div>
+        </div>
+        ${numField("plantTKW", "Thousand kernel weight, TKW (g per 1,000 kernels)", p.tkw,
+          "Use your own seed lot's TKW from a seed test when you have one &ndash; it's the most accurate number here.")}
+        <div class="advisor-field fert-field">
+          <label>Planting window</label>
+          <div class="seg" id="plantWindow">
+            ${data.planting_windows.map(w => `<button data-window="${w.id}" class="${p.window === w.id ? "active" : ""}">${escapeHtml(w.label)}<br><span style="font-weight:400">${escapeHtml(w.dates)}</span></button>`).join("")}
+          </div>
+          <div class="hint fert-help">Target: ${activeWindow.target_population_million_per_ac} million seeds/ac. ${escapeHtml(activeWindow.note || "")}</div>
+        </div>
+        ${numField("plantGerm", "Germination % (from seed test)", p.germPct)}
+        ${numField("plantPurity", "Purity % (from seed test)", p.purityPct)}
+      </div>
+    </div>
+    <div id="plantResults"></div>
+    <details class="card fert-card">
+      <summary><strong>Formulas &amp; source</strong></summary>
+      <p class="hint">${escapeHtml(data.formula_note)}</p>
+      <p class="hint">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Planting considerations</a> &middot; <a href="${data.pls_source_url}" target="_blank" rel="noopener">PLS &amp; seed testing</a></p>
+    </details>
+  `;
+
+  document.getElementById("plantVariety").onchange = (e) => {
+    p.variety = e.target.value;
+    const v = data.varieties.find(v => v.name === p.variety);
+    if (v) p.tkw = v.tkw_g;
+    renderPlantingTool(host);
+  };
+  document.querySelectorAll("#plantWindow button").forEach(b => {
+    b.onclick = () => { p.window = b.dataset.window; renderPlantingTool(host); };
+  });
+  const bind = (id, prop) => {
+    const el = document.getElementById(id);
+    el.oninput = () => { p[prop] = el.value; renderPlantingResults(); };
+  };
+  bind("plantTKW", "tkw");
+  bind("plantGerm", "germPct");
+  bind("plantPurity", "purityPct");
+  [["plantTKW", "tkw"], ["plantGerm", "germPct"], ["plantPurity", "purityPct"]].forEach(([id, prop]) => {
+    wireVoiceNumberButton(document.getElementById(id + "Mic"), document.getElementById(id), (v) => { p[prop] = v; renderPlantingResults(); });
+  });
+
+  renderPlantingResults();
+}
+
+function computePlanting() {
+  const data = state.plantingData;
+  const p = state.planting;
+  const TKW = parseFloat(p.tkw) || 0;
+  const germ = parseFloat(p.germPct) || 0;
+  const purity = parseFloat(p.purityPct) || 0;
+  const win = data.planting_windows.find(w => w.id === p.window) || data.planting_windows[0];
+  const targetPopulation = win.target_population_million_per_ac * 1e6;
+
+  const seedsPerLb = TKW > 0 ? 453592 / TKW : 0;
+  const PLS = (germ > 0 && purity > 0) ? (germ * purity) / 100 : 0;
+  const seedsToPlant = PLS > 0 ? targetPopulation / (PLS / 100) : targetPopulation;
+  const rateLbsPerAc = seedsPerLb > 0 ? seedsToPlant / seedsPerLb : 0;
+  const seedsPerSqFt = targetPopulation / 43560;
+
+  return { TKW, germ, purity, win, targetPopulation, seedsPerLb, PLS, seedsToPlant, rateLbsPerAc, seedsPerSqFt };
+}
+
+function renderPlantingResults() {
+  const el = document.getElementById("plantResults");
+  if (!el) return;
+  const p = state.planting;
+  const calc = computePlanting();
+
+  if (!p.tkw) {
+    el.innerHTML = `<div class="hint advisor-empty">Enter a TKW (or pick a variety above) to calculate your seeding rate.</div>`;
+    return;
+  }
+
+  const fmt = (n, d = 1) => n.toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  el.innerHTML = `
+    <div class="card fert-card fert-results">
+      <h3>Recommended seeding rate</h3>
+      <div class="fert-rate-row">
+        <div class="fert-rate-label">Seeding rate</div>
+        <div class="fert-rate-value">${fmt(calc.rateLbsPerAc, 1)} lbs/ac</div>
+      </div>
+      <div class="hint">Target: ${calc.win.target_population_million_per_ac} million seeds/ac (${fmt(calc.seedsPerSqFt, 0)} seeds/sq ft) for the ${escapeHtml(calc.win.label.toLowerCase())} window (${escapeHtml(calc.win.dates)})</div>
+      ${calc.PLS > 0 ? `
+        <div class="fert-rate-row">
+          <div class="fert-rate-label">Pure live seed (PLS)</div>
+          <div class="fert-rate-value">${fmt(calc.PLS, 1)}%</div>
+        </div>
+        <div class="hint">${fmt(calc.germ, 0)}% germination &times; ${fmt(calc.purity, 0)}% purity &ndash; so you need ${fmt(calc.seedsToPlant, 0)} seeds/ac planted to land on a ${fmt(calc.targetPopulation, 0)}-seed/ac stand.</div>
+      ` : `<div class="hint">Enter germination % and purity % from your seed test to adjust for seed that won't establish.</div>`}
+      <div class="fert-rate-row">
+        <div class="fert-rate-label">Seeds per lb</div>
+        <div class="fert-rate-value">${fmt(calc.seedsPerLb, 0)}</div>
+      </div>
+    </div>
+  `;
 }
 
 function renderMarket() {
