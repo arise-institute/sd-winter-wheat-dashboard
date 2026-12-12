@@ -49,6 +49,22 @@ const state = {
   pestData: null, // lazy-loaded from pest_guide_2026.json
   pestName: "", // pest filter, "" = all
   pestSearch: "", // free-text/voice search filter
+  fertilityData: null, // lazy-loaded from fertility_guide.json
+  fertility: {
+    yieldGoal: "",
+    stn: "", // soil test nitrate-N, 0-2 ft, lbs/ac
+    deepN: "", // optional deep (2-4 ft) nitrate-N test, lbs/ac
+    legumeCredit: "none", // id into fertility_guide.json's legume_credits
+    halfLegumeCredit: false,
+    noTill: false,
+    pMethod: "olsen", // "olsen" | "bray1"
+    stp: "", // soil test P, ppm
+    starterP: false,
+    stk: "", // soil test K, ppm
+    nProduct: "urea",
+    pProduct: "map",
+    kProduct: "potash",
+  },
 };
 
 async function boot() {
@@ -312,7 +328,52 @@ function renderManagement() {
   else if (state.managementSubpage === "disease") renderDiseaseTool(host);
   else if (state.managementSubpage === "fungicides") renderFungicideTool(host);
   else if (state.managementSubpage === "pest") renderPestTool(host);
+  else if (state.managementSubpage === "fertility") renderFertilityTool(host);
   else renderManagementComingSoon(host, state.managementSubpage);
+}
+
+/** Parses a spoken or typed number out of free text, e.g. "fifty" or
+ * "one hundred twenty five pounds" -> 125. Tries a plain numeric match
+ * first (handles "50", "50.5", someone just reading a soil-test number
+ * off a report), then falls back to a small word-number parser covering
+ * the 0-999 range realistic for yield goals and soil-test values. */
+function parseSpokenNumber(text) {
+  if (text == null) return null;
+  const cleaned = String(text).toLowerCase().trim();
+  const numMatch = cleaned.match(/-?\d+\.?\d*/);
+  if (numMatch) return parseFloat(numMatch[0]);
+
+  const ones = { zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9,
+    ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16,
+    seventeen: 17, eighteen: 18, nineteen: 19 };
+  const tens = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
+
+  const words = cleaned.replace(/-/g, " ").split(/\s+/).filter(w => w !== "and");
+  let total = 0, current = 0, found = false;
+  for (const w of words) {
+    if (w === "hundred") { current = (current || 1) * 100; found = true; }
+    else if (w in tens) { current += tens[w]; found = true; }
+    else if (w in ones) { current += ones[w]; found = true; }
+    else if (w === "point") { break; } // decimals in spoken form aren't handled; stop at the integer part
+    else continue;
+  }
+  total += current;
+  return found ? total : null;
+}
+
+/** Wires a mic button to fill a numeric input by voice, via parseSpokenNumber.
+ * Calls onChange(value) with the parsed number (or null if unparseable). */
+function wireVoiceNumberButton(btn, inputEl, onChange) {
+  wireVoiceButton(btn, (transcript) => {
+    const value = parseSpokenNumber(transcript);
+    if (value == null) {
+      inputEl.classList.add("voice-not-understood");
+      setTimeout(() => inputEl.classList.remove("voice-not-understood"), 1500);
+      return;
+    }
+    inputEl.value = value;
+    onChange(value);
+  });
 }
 
 /** Web Speech API mic button -- lets a producer speak a weed/symptom/product
@@ -909,6 +970,218 @@ function pestCard(p) {
       <div class="hint">REI: ${escapeHtml(p.rei || "not listed")}${p.phi ? " &middot; PHI: " + escapeHtml(p.phi) : ""} &middot; Source: 2026 SDSU Pest Management Guide, p.${p.source_page}</div>
     </details>
   `;
+}
+
+// --- Fertility (N/P/K rate calculator) -------------------------------------
+
+function renderFertilityTool(host) {
+  if (!state.fertilityData) {
+    host.innerHTML = `<div class="hint mgmt-coming-soon">Loading fertility guide&hellip;</div>`;
+    fetch("fertility_guide.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => { state.fertilityData = data; if (state.page === "management" && state.managementSubpage === "fertility") renderFertilityTool(document.getElementById("mgmtSubpageHost")); })
+      .catch(() => { host.innerHTML = `<div class="hint mgmt-coming-soon">Fertility guide failed to load.</div>`; });
+    return;
+  }
+  const data = state.fertilityData;
+  const f = state.fertility;
+  const legumeOpts = data.legume_credits.map(l => `<option value="${l.id}" ${f.legumeCredit === l.id ? "selected" : ""}>${escapeHtml(l.label)} (${l.credit_lbs_per_ac} lbs/ac)</option>`).join("");
+  const selectedLegume = data.legume_credits.find(l => l.id === f.legumeCredit);
+
+  function numField(id, label, value, help) {
+    return `
+      <div class="advisor-field fert-field">
+        <label for="${id}">${label}</label>
+        <div class="advisor-search-row">
+          <input type="number" inputmode="decimal" id="${id}" value="${value}" step="any" min="0">
+          <button type="button" id="${id}Mic" class="mic-btn" title="Speak a number" aria-label="Voice input">&#127908;</button>
+        </div>
+        ${help ? `<div class="hint fert-help">${help}</div>` : ""}
+      </div>
+    `;
+  }
+
+  host.innerHTML = `
+    <div class="card fert-card">
+      <h3>Your field</h3>
+      <div class="advisor-controls fert-grid">
+        ${numField("fertYG", "Yield goal (bu/ac)", f.yieldGoal)}
+        ${numField("fertSTN", "Soil test nitrate-N, 0&ndash;2 ft (lbs N/ac)", f.stn,
+          `No test? Use a default: <button type="button" class="fert-default-btn" data-field="stn" data-value="${data.nitrogen_credit_guidance.no_2ft_test_default_recropped}">${data.nitrogen_credit_guidance.no_2ft_test_default_recropped} (re-cropped)</button> <button type="button" class="fert-default-btn" data-field="stn" data-value="${data.nitrogen_credit_guidance.no_2ft_test_default_fallow}">${data.nitrogen_credit_guidance.no_2ft_test_default_fallow} (fallow)</button>`)}
+        ${numField("fertDeepN", "Deep nitrate-N test, 2&ndash;4 ft (lbs/ac) &ndash; optional", f.deepN, data.nitrogen_credit_guidance.deep_test_note)}
+        <div class="advisor-field fert-field">
+          <label><input type="checkbox" id="fertNoTill" ${f.noTill ? "checked" : ""}> No-till / strip-till (+30 lbs N/ac)</label>
+        </div>
+        <div class="advisor-field fert-field">
+          <label for="fertLegume">Previous crop (nitrogen credit)</label>
+          <select id="fertLegume">${legumeOpts}</select>
+          ${selectedLegume && selectedLegume.half_credit_eligible ? `<label class="fert-help"><input type="checkbox" id="fertHalfLegume" ${f.halfLegumeCredit ? "checked" : ""}> No-till into this stand, or 2nd year after it (use half credit)</label>` : ""}
+        </div>
+        <div class="advisor-field fert-field">
+          <label>Phosphorus soil test method</label>
+          <div class="seg" id="fertPMethod">
+            <button data-method="olsen" class="${f.pMethod === "olsen" ? "active" : ""}">Olsen</button>
+            <button data-method="bray1" class="${f.pMethod === "bray1" ? "active" : ""}">Bray-1</button>
+          </div>
+        </div>
+        ${numField("fertSTP", "Soil test P (ppm)", f.stp)}
+        <div class="advisor-field fert-field">
+          <label><input type="checkbox" id="fertStarterP" ${f.starterP ? "checked" : ""}> Applying P as a banded starter (&minus;1/3 rate)</label>
+        </div>
+        ${numField("fertSTK", "Soil test K (ppm)", f.stk)}
+      </div>
+    </div>
+    <div id="fertResults"></div>
+    <div class="card fert-card">
+      <h3>Seed-placed fertilizer safety</h3>
+      <p class="hint">${escapeHtml(data.statements[2])}</p>
+    </div>
+    <details class="card fert-card">
+      <summary><strong>Formulas &amp; source</strong></summary>
+      <p class="hint">${escapeHtml(data.formulas.nitrogen)}</p>
+      <p class="hint">${escapeHtml(f.pMethod === "olsen" ? data.formulas.phosphorus_olsen : data.formulas.phosphorus_bray1)}</p>
+      <p class="hint">${escapeHtml(data.formulas.potassium)}</p>
+      <p class="hint">${escapeHtml(data.worked_example)}</p>
+      <p class="hint">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Full guide (PDF)</a> &middot; <a href="${data.context_source_url}" target="_blank" rel="noopener">2027 N-decisions article</a></p>
+    </details>
+  `;
+
+  const bind = (id, prop, parse) => {
+    const el = document.getElementById(id);
+    el.oninput = () => { f[prop] = parse ? parse(el.value) : el.value; renderFertilityResults(); };
+  };
+  bind("fertYG", "yieldGoal");
+  bind("fertSTN", "stn");
+  bind("fertDeepN", "deepN");
+  bind("fertSTP", "stp");
+  bind("fertSTK", "stk");
+  document.getElementById("fertNoTill").onchange = (e) => { f.noTill = e.target.checked; renderFertilityResults(); };
+  document.getElementById("fertStarterP").onchange = (e) => { f.starterP = e.target.checked; renderFertilityResults(); };
+  document.getElementById("fertLegume").onchange = (e) => { f.legumeCredit = e.target.value; f.halfLegumeCredit = false; renderFertilityTool(host); };
+  const halfBox = document.getElementById("fertHalfLegume");
+  if (halfBox) halfBox.onchange = (e) => { f.halfLegumeCredit = e.target.checked; renderFertilityResults(); };
+  document.querySelectorAll("#fertPMethod button").forEach(b => {
+    b.onclick = () => { f.pMethod = b.dataset.method; renderFertilityTool(host); };
+  });
+  document.querySelectorAll(".fert-default-btn").forEach(b => {
+    b.onclick = () => { f[b.dataset.field] = b.dataset.value; renderFertilityTool(host); };
+  });
+  [["fertYG", "yieldGoal"], ["fertSTN", "stn"], ["fertDeepN", "deepN"], ["fertSTP", "stp"], ["fertSTK", "stk"]].forEach(([id, prop]) => {
+    wireVoiceNumberButton(document.getElementById(id + "Mic"), document.getElementById(id), (v) => { f[prop] = v; renderFertilityResults(); });
+  });
+
+  renderFertilityResults();
+}
+
+function computeFertility() {
+  const data = state.fertilityData;
+  const f = state.fertility;
+  const YG = parseFloat(f.yieldGoal) || 0;
+  const STN = parseFloat(f.stn) || 0;
+  const STP = parseFloat(f.stp) || 0;
+  const STK = parseFloat(f.stk) || 0;
+  const deepN = parseFloat(f.deepN);
+
+  const legume = data.legume_credits.find(l => l.id === f.legumeCredit) || data.legume_credits[0];
+  let LC = legume.credit_lbs_per_ac;
+  if (f.halfLegumeCredit && legume.half_credit_eligible) LC = LC / 2;
+
+  let deepNCredit = 0;
+  if (!isNaN(deepN) && deepN > 30) deepNCredit = Math.floor((deepN - 30) / 5) * 4;
+
+  let NFR = 2.5 * YG - STN - LC - deepNCredit;
+  if (f.noTill) NFR += 30;
+  NFR = Math.max(0, NFR);
+
+  const pCoef = f.pMethod === "olsen" ? 0.067 : 0.054;
+  let PFR = Math.max(0, (1.071 - pCoef * STP) * YG);
+  if (f.starterP) PFR = PFR * (2 / 3);
+
+  const KFR = Math.max(0, (2.71 - 0.017 * STK) * YG);
+
+  return { YG, STN, STP, STK, LC, deepNCredit, NFR, PFR, KFR };
+}
+
+function fertProductRate(product, nutrientLbsPerAc, nutrientKey) {
+  const pct = (product.analysis && product.analysis[nutrientKey]) || 0;
+  if (pct <= 0) return null;
+  const productLbsPerAc = nutrientLbsPerAc / (pct / 100);
+  const result = { productLbsPerAc, product };
+  if (product.form === "liquid" && product.density_lb_per_gal) {
+    result.galPerAc = productLbsPerAc / product.density_lb_per_gal;
+  }
+  return result;
+}
+
+function renderFertilityResults() {
+  const el = document.getElementById("fertResults");
+  if (!el) return;
+  const data = state.fertilityData;
+  const f = state.fertility;
+  const calc = computeFertility();
+
+  if (!f.yieldGoal) {
+    el.innerHTML = `<div class="hint advisor-empty">Enter a yield goal to calculate your N-P-K recommendation.</div>`;
+    return;
+  }
+
+  const pProduct = data.products.phosphorus.find(p => p.id === f.pProduct);
+  const pConv = pProduct && pProduct.id !== "none" ? fertProductRate(pProduct, calc.PFR, "P2O5") : null;
+  const nFromP = pConv ? (pConv.productLbsPerAc * ((pProduct.analysis.N || 0) / 100)) : 0;
+  const remainingN = Math.max(0, calc.NFR - nFromP);
+
+  const nProduct = data.products.nitrogen.find(p => p.id === f.nProduct);
+  const nConv = nProduct ? fertProductRate(nProduct, remainingN, "N") : null;
+
+  const kProduct = data.products.potassium.find(p => p.id === f.kProduct);
+  const kConv = kProduct ? fertProductRate(kProduct, calc.KFR, "K2O") : null;
+
+  const fmt = (n) => Math.round(n * 10) / 10;
+
+  el.innerHTML = `
+    <div class="card fert-card fert-results">
+      <h3>Recommended rate</h3>
+      <div class="fert-rate-row">
+        <div class="fert-rate-label">Nitrogen (N)</div>
+        <div class="fert-rate-value">${fmt(calc.NFR)} lbs N/ac</div>
+      </div>
+      <div class="hint">2.5 &times; ${fmt(calc.YG)} bu/ac &minus; ${fmt(calc.STN)} soil test &minus; ${fmt(calc.LC)} legume credit${calc.deepNCredit ? ` &minus; ${fmt(calc.deepNCredit)} deep-N credit` : ""}${f.noTill ? " + 30 no-till" : ""}</div>
+      <div class="fert-rate-row">
+        <div class="fert-rate-label">Phosphorus (P2O5)</div>
+        <div class="fert-rate-value">${fmt(calc.PFR)} lbs P2O5/ac</div>
+      </div>
+      <div class="fert-rate-row">
+        <div class="fert-rate-label">Potassium (K2O)</div>
+        <div class="fert-rate-value">${fmt(calc.KFR)} lbs K2O/ac</div>
+      </div>
+    </div>
+    <div class="card fert-card">
+      <h3>Convert to a product rate</h3>
+      <div class="advisor-controls fert-grid">
+        <div class="advisor-field fert-field">
+          <label>Phosphorus source</label>
+          <select id="fertPProduct">${data.products.phosphorus.map(p => `<option value="${p.id}" ${f.pProduct === p.id ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("")}</select>
+        </div>
+        <div class="advisor-field fert-field">
+          <label>Nitrogen source</label>
+          <select id="fertNProduct">${data.products.nitrogen.map(p => `<option value="${p.id}" ${f.nProduct === p.id ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("")}</select>
+        </div>
+        <div class="advisor-field fert-field">
+          <label>Potassium source</label>
+          <select id="fertKProduct">${data.products.potassium.map(p => `<option value="${p.id}" ${f.kProduct === p.id ? "selected" : ""}>${escapeHtml(p.name)}</option>`).join("")}</select>
+        </div>
+      </div>
+      ${pConv ? `<div class="fert-rate-row"><div class="fert-rate-label">${escapeHtml(pProduct.name)}</div><div class="fert-rate-value">${fmt(pConv.productLbsPerAc)} lbs/ac${pConv.galPerAc ? ` (${fmt(pConv.galPerAc)} gal/ac)` : ""}</div></div>` : ""}
+      ${nFromP > 0 ? `<div class="hint">Your ${escapeHtml(pProduct.name)} also supplies ~${fmt(nFromP)} lbs N/ac &ndash; the nitrogen source below is sized for the remaining ${fmt(remainingN)} lbs N/ac.</div>` : ""}
+      ${nConv ? `<div class="fert-rate-row"><div class="fert-rate-label">${escapeHtml(nProduct.name)}</div><div class="fert-rate-value">${fmt(nConv.productLbsPerAc)} lbs/ac${nConv.galPerAc ? ` (${fmt(nConv.galPerAc)} gal/ac)` : ""}</div></div>` : ""}
+      ${kConv ? `<div class="fert-rate-row"><div class="fert-rate-label">${escapeHtml(kProduct.name)}</div><div class="fert-rate-value">${fmt(kConv.productLbsPerAc)} lbs/ac</div></div>` : ""}
+      <div class="hint">${escapeHtml(data.products_note)}</div>
+    </div>
+  `;
+
+  document.getElementById("fertPProduct").onchange = (e) => { f.pProduct = e.target.value; renderFertilityResults(); };
+  document.getElementById("fertNProduct").onchange = (e) => { f.nProduct = e.target.value; renderFertilityResults(); };
+  document.getElementById("fertKProduct").onchange = (e) => { f.kProduct = e.target.value; renderFertilityResults(); };
 }
 
 function renderMarket() {

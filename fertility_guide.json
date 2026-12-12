@@ -1,0 +1,52 @@
+{
+  "source": "SDSU Extension Fertilizer Recommendations Guide (EC750), Jason Clark, rev. March 2019",
+  "source_url": "https://extension.sdstate.edu/sites/default/files/2019-03/P-00039_0.pdf",
+  "context_source": "Winter Wheat and Nitrogen: Decisions for the 2027 Growing Season, SDSU Extension",
+  "context_source_url": "https://extension.sdstate.edu/winter-wheat-and-nitrogen-decisions-2027-growing-season",
+  "disclaimer": "These are SDSU Extension's published Wheat & Rye fertility equations, applied to the numbers you enter -- they are a starting point, not a substitute for a current soil test, a certified crop adviser, or your own field history. Fertilizer product analyses are standard, industry-wide guaranteed-analysis percentages; always confirm against the actual tag/invoice for the product you buy, since blends and local availability vary.",
+  "formulas": {
+    "nitrogen": "NFR (lbs N/ac) = 2.5 x Yield Goal (bu/ac) - Soil Test Nitrate-N, 0-2 ft (lbs/ac) - Legume Credit (lbs/ac) - Deep Nitrate Credit (lbs/ac) [+ 30 lbs/ac if no-till or strip-till]",
+    "phosphorus_olsen": "PFR (lbs P2O5/ac) = (1.071 - (0.067 x Soil Test P, Olsen, ppm)) x Yield Goal (bu/ac)",
+    "phosphorus_bray1": "PFR (lbs P2O5/ac) = (1.071 - (0.054 x Soil Test P, Bray-1, ppm)) x Yield Goal (bu/ac)",
+    "potassium": "KFR (lbs K2O/ac) = (2.71 - (0.017 x Soil Test K, ppm)) x Yield Goal (bu/ac)"
+  },
+  "worked_example": "50 bu/ac wheat yield goal, no-till, 40 lbs/ac 2-ft soil nitrate-N test, no legume credit: 50 x 2.5 = 125 lbs N/ac requirement; 125 - 40 soil nitrate + 30 no-till credit = 115 lbs N/ac recommended. (SDSU Extension's own worked example, EC750 p.3.)",
+  "nitrogen_credit_guidance": {
+    "no_2ft_test_default_recropped": 40,
+    "no_2ft_test_default_fallow": 75,
+    "no_2ft_test_note": "If a 0-2 ft soil nitrate-N test isn't available, SDSU's long-term average default is 40 lbs/ac for re-cropped fields or 75 lbs/ac for fallow fields.",
+    "deep_test_note": "If you also have a 2-4 ft deep nitrate-N test and it's above 30 lbs/ac, credit 4 lbs/ac of N for every 5 lbs/ac above 30 (e.g. 50 lbs/ac at 2-4 ft credits 16 lbs/ac). This calculator applies that automatically if you enter a deep-test value."
+  },
+  "legume_credits": [
+    { "id": "none", "label": "None / non-legume (small grain, corn, fallow, etc.)", "credit_lbs_per_ac": 0, "half_credit_eligible": false },
+    { "id": "annual_legume", "label": "Soybeans, edible beans, field peas, lentils, or other annual legume", "credit_lbs_per_ac": 40, "half_credit_eligible": false },
+    { "id": "alfalfa_gt5", "label": "Alfalfa / legume green manure (sweet clover, red clover, etc.) -- more than 5 plants/sq ft", "credit_lbs_per_ac": 150, "half_credit_eligible": true },
+    { "id": "alfalfa_3_5", "label": "Alfalfa / legume green manure -- 3 to 5 plants/sq ft", "credit_lbs_per_ac": 100, "half_credit_eligible": true },
+    { "id": "alfalfa_1_2", "label": "Alfalfa / legume green manure -- 1 to 2 plants/sq ft", "credit_lbs_per_ac": 50, "half_credit_eligible": true },
+    { "id": "alfalfa_lt1", "label": "Alfalfa / legume green manure -- less than 1 plant/sq ft", "credit_lbs_per_ac": 0, "half_credit_eligible": false }
+  ],
+  "legume_credit_half_note": "Use half credit when no-tilling directly into alfalfa or a legume green manure crop, or in the 2nd year following alfalfa/green manure.",
+  "statements": [
+    "If using very reduced tillage systems (strip-till or no-till), add 30 lbs/ac of nitrogen to the recommendation -- slower breakdown of organic nitrogen under these systems requires a higher N rate.",
+    "The P2O5 recommendation can be reduced by one-third if applying as a starter (banded near the seed); if reduced, soil test phosphorus levels may decline over time.",
+    "Seed safety: nitrogen plus K2O placed in direct contact with the seed should be limited to 25 lbs/ac for wheat, oats, barley, and rye in 6- or 7-inch row spacing. Reduce this by half for dry or coarse-textured soils, and scale proportionately for wider row spacings. Never place thiosulfate (e.g. ATS) in direct contact with the seed -- urea and UAN can also injure seed at higher seed-placed rates."
+  ],
+  "products": {
+    "nitrogen": [
+      { "id": "urea", "name": "Urea", "form": "dry", "analysis": { "N": 46 } },
+      { "id": "uan28", "name": "UAN solution (28% N)", "form": "liquid", "density_lb_per_gal": 10.65, "analysis": { "N": 28 } },
+      { "id": "uan32", "name": "UAN solution (32% N)", "form": "liquid", "density_lb_per_gal": 11.06, "analysis": { "N": 32 } },
+      { "id": "ams", "name": "Ammonium Sulfate (21-0-0-24S)", "form": "dry", "analysis": { "N": 21, "S": 24 } },
+      { "id": "ats", "name": "Ammonium Thiosulfate / ATS (12-0-0-26S)", "form": "liquid", "density_lb_per_gal": 11.1, "analysis": { "N": 12, "S": 26 } }
+    ],
+    "phosphorus": [
+      { "id": "none", "name": "Not applying a P source separately", "form": null, "analysis": { "N": 0, "P2O5": 0 } },
+      { "id": "map", "name": "MAP (11-52-0)", "form": "dry", "analysis": { "N": 11, "P2O5": 52 } },
+      { "id": "dap", "name": "DAP (18-46-0)", "form": "dry", "analysis": { "N": 18, "P2O5": 46 } }
+    ],
+    "potassium": [
+      { "id": "potash", "name": "Muriate of Potash / KCl (0-0-60)", "form": "dry", "analysis": { "K2O": 60 } }
+    ]
+  },
+  "products_note": "Dry-product analyses (Urea 46-0-0, MAP 11-52-0, DAP 18-46-0, Muriate of Potash 0-0-60, Ammonium Sulfate 21-0-0-24S) are standard AAPFCO guaranteed-analysis label percentages used industry-wide. Liquid UAN/ATS densities are nominal (lbs/gallon at ~60F) and can vary slightly by supplier and temperature -- always check the actual product density on your invoice for precise gallon rates."
+}

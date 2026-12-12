@@ -156,13 +156,34 @@ heading-date/maturity records) or after any change to
 - **Management** &mdash; an interactive, mobile-first "one-stop shop" so a
   producer doesn't have to leave the dashboard or dig through PDFs in the
   field. Sub-tabs: Planting, Fertility, Herbicide, Disease ID, Fungicides,
-  Pest (Planting/Fertility still "coming soon" -- no verified SDSU source
-  for either was found yet; see `etl/data/`). Herbicide, Fungicides, and
+  Pest (Planting still "coming soon" -- no verified SDSU source found yet;
+  see `etl/data/`). Herbicide, Fungicides, and
   Pest are sourced from the **2026** SDSU Pest Management Guide -- Wheat
   (S-0041-04-26) -- the 2024 edition (S-0041-04-24) was used for the first
   build and fully superseded once the 2026 edition was confirmed to exist;
   no 2025 edition was ever published (checked three plausible URL patterns,
   all 404).
+  - **Fertility**: an interactive N-P-K rate calculator, not just a static
+    PDF table. Enter (or speak) a yield goal, soil test nitrate-N, an
+    optional deep (2-4 ft) nitrate-N test, previous crop (for a guided
+    legume-credit lookup instead of asking the producer to find Table 2
+    themselves), no-till status, and soil test P/K -- it runs SDSU
+    Extension's own Wheat & Rye NFR/PFR/KFR equations live, then lets the
+    producer pick an actual fertilizer source (Urea/UAN-28/UAN-32/AMS for
+    N, MAP/DAP for P, muriate of potash for K) and converts the nutrient
+    rate into a real lbs/ac or gal/ac product rate -- including netting
+    the nitrogen a phosphorus source (MAP/DAP) also supplies out of the
+    separately-calculated N requirement, which a flat table can't do.
+    Calculator logic was checked against SDSU's own two worked examples
+    (EC750 p.3) before shipping. Source: SDSU Extension's *Fertilizer
+    Recommendations Guide* (EC750/P-00039, rev. 2019), page 12, plus
+    narrative/context from *Winter Wheat and Nitrogen: Decisions for the
+    2027 Growing Season* -- into `etl/data/fertility_guide.json`. Dry-
+    fertilizer analyses (Urea 46-0-0, MAP 11-52-0, DAP 18-46-0, potash
+    0-0-60, AMS 21-0-0-24S) are standard industry-wide guaranteed-analysis
+    percentages; liquid UAN/ATS densities (lbs/gallon) were cross-checked
+    against multiple university Extension sources rather than assumed from
+    memory, since getting those wrong would misstate an actual field rate.
   - **Herbicide**: tap a growth stage and/or one of the 11 weeds with their
     own column in the SDSU weed-response table, or type/speak a product,
     weed, or active-ingredient name. Shows the weed's herbicide-control +
@@ -211,10 +232,13 @@ heading-date/maturity records) or after any change to
     wheat-only diseases the 2026 guide doesn't cover: Tan Spot, root rots,
     Fusarium Head Blight, Loose Smut, Common Bunt, WSMV) -- into
     `etl/data/disease_id_guide.json`.
-  - Voice input: all four tools' search boxes have a mic button (Web Speech
-    API) so a producer can speak a weed, disease, pest, symptom, or product
-    name instead of typing one-handed from a cab; silently disables itself
-    in browsers without speech-recognition support rather than erroring.
+  - Voice input: all five tools have a mic button (Web Speech API) so a
+    producer can speak a weed, disease, pest, symptom, or product name, or
+    a soil-test/yield-goal number for the Fertility calculator, instead of
+    typing one-handed from a cab; silently disables itself in browsers
+    without speech-recognition support rather than erroring. The Fertility
+    tool's mic parses both digits ("125") and spoken number words ("one
+    hundred twenty five") since Web Speech returns plain text.
   - The 2018 NCERA-184 fungicide-efficacy table bundled in
     `disease_id_guide.json`'s `fungicide_efficacy_table_2018` remains
     unused by the UI (still marked `superseded_by_2024_guide`) now that
