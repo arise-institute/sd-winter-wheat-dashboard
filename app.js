@@ -398,7 +398,6 @@ function renderHerbicideTool(host) {
   const data = state.herbicideData;
 
   host.innerHTML = `
-    <div class="advisor-disclaimer">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Full guide (PDF)</a></div>
     <div class="advisor-controls">
       <div class="advisor-field">
         <label>Growth stage</label>
@@ -551,7 +550,6 @@ function renderDiseaseTool(host) {
   }
 
   host.innerHTML = `
-    <div class="advisor-disclaimer">Decision-support summary of SDSU Extension disease-ID guides, not a diagnosis. When unsure, submit a sample to the SDSU Plant Diagnostic Clinic.</div>
     <div class="advisor-controls">
       <div class="advisor-field">
         <label>Where do you see symptoms?</label>
@@ -650,7 +648,6 @@ function renderFungicideTool(host) {
   const diseases = data.disease_efficacy_table.columns;
 
   host.innerHTML = `
-    <div class="advisor-disclaimer">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Full guide (PDF)</a></div>
     <div class="card herb-ratings-card">
       <h3>Spray timing guidance</h3>
       <ul class="timing-list">${data.timing_guidance.map(t => `<li>${escapeHtml(t)}</li>`).join("")}</ul>
@@ -798,7 +795,6 @@ function renderPestTool(host) {
   const data = state.pestData;
 
   host.innerHTML = `
-    <div class="advisor-disclaimer">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Full guide (PDF)</a></div>
     <div class="advisor-controls">
       <div class="advisor-field">
         <label>Pest</label>
@@ -1852,6 +1848,22 @@ function renderSources() {
     <div class="card sources-body">
       <h2>Data Source</h2>
       <p><a href="https://extension.sdstate.edu/winter-wheat-variety-trial-results" target="_blank" rel="noopener">extension.sdstate.edu/winter-wheat-variety-trial-results</a></p>
+    </div>
+    <div class="card sources-body">
+      <h2>Wheat Management guides &amp; disclaimers</h2>
+      <div class="source-entry">
+        <h3>2026 South Dakota Pest Management Guide &ndash; Wheat (SDSU Extension, S-0041-04-26)</h3>
+        <p class="hint">Source for the Herbicide, Fungicides, and Pest tools. <a href="https://extension.sdstate.edu/sites/default/files/2026-01/S-0041-04-26.pdf" target="_blank" rel="noopener">Full guide (PDF)</a></p>
+        <p class="hint"><strong>Herbicide:</strong> Information is based on South Dakota Agricultural Experiment Station research and other research or observations; herbicides are included only after EPA registration for residue tolerances. This is a summary and does not imply a guarantee &ndash; the product label is the legal source of information and always governs. Rates, costs, and restrictions can change; consult the current product label and your dealer before applying.</p>
+        <p class="hint"><strong>Fungicides:</strong> For general guidance only. Always read and follow the actual product label before applying any fungicide; rates, restrictions and pre-harvest intervals here are condensed from the 2026 SDSU Pest Management Guide and may not reflect the most current label.</p>
+        <p class="hint"><strong>Pest:</strong> Information is based on South Dakota Agricultural Experiment Station research and other research or observations; insecticides are included only after EPA registration. This is a summary and does not imply a guarantee &ndash; the product label is the legal source of information and always takes precedence. Insecticides covered here are restricted use and require a South Dakota pesticide applicator license. Always read and follow the label. This guide does not include per-pest scouting thresholds or biology/life-cycle detail &ndash; for scouting guidance, consult SDSU Extension's iGrow pest alerts and your local Extension Field Specialist.</p>
+      </div>
+      <div class="source-entry">
+        <h3>Disease ID</h3>
+        <p class="hint">Decision-support summary of SDSU Extension disease-ID guides, not a diagnosis. When unsure, submit a sample to the SDSU Plant Diagnostic Clinic.</p>
+        <p class="hint">&middot; <a href="https://extension.sdstate.edu/grass-diseases-south-dakota-identification-guide" target="_blank" rel="noopener">Grass Diseases of South Dakota: An Identification Guide (2026)</a></p>
+        <p class="hint">&middot; <a href="https://extension.sdstate.edu/wheat-diseases-identification-pocket-guide" target="_blank" rel="noopener">Wheat Diseases Identification Pocket Guide (2018)</a></p>
+      </div>
     </div>
   `;
 }
