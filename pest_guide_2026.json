@@ -760,6 +760,34 @@
         "attribution": "Photo: ZATRIPPIT (CC0 / Public Domain Dedication), via Wikimedia Commons",
         "source_url": "https://commons.wikimedia.org/wiki/File:Click_beetle_larvae.jpg"
       }
+    },
+    {
+      "id": "wheat-stem-sawfly",
+      "common_name": "Wheat stem sawfly",
+      "group": "Sawfly (Hymenoptera: Cephidae)",
+      "status": "Minor pest in South Dakota -- a 2023-2024 statewide survey found only small populations, confined to two northwest counties (Harding and Perkins).",
+      "biology_scouting_thresholds": {
+        "identification": "Adult ~10 mm, slender, black-and-yellow banded body, dark gray to smoky-brown wings, clavate (clubbed) antennae; females have a short ovipositor tip visible past the end of the abdomen. Larvae are cream-colored with a wrinkled body and brown head capsule, and form a distinctive \u201cS\u201d shape while inside or outside the stem.",
+        "lifecycle": "One generation per year in South Dakota. Adults emerge in May, once temperatures exceed 62\u00b0F, over a 3-6 week window and live about a week. After mating, the single surviving larva per stem feeds inside the stem through 4-5 growth stages, then migrates to the stem base, cuts a V-shaped notch, plugs the hole above it, and overwinters there in diapause (surviving temperatures as low as -11.2\u00b0F) before pupating the following spring.",
+        "damage_symptoms": "Larvae feed on vascular tissue inside the stem, which can reduce yields 10-25% (losses are worse under drought stress). The V-shaped notch cut near the stem base weakens it, so high winds can cause lodging.",
+        "scouting_method": "Sweep with a 15-inch diameter sweep net, 20 pendulum sweeps from the field edge to about 30 ft in, during June-July; repeat on each side of the field. Stems can also be split and checked prior to harvest, but sweep-net sampling is the more cost-effective method.",
+        "scouting_threshold": "No formal economic threshold has been published; routine scouting still matters because small populations can increase quickly, especially where wheat acreage in the area is expanding.",
+        "management": [
+          "Insecticides are NOT recommended -- the prolonged adult emergence window and limited insecticide efficacy make spraying ineffective (this is why no foliar or seed-treatment product is listed for this pest).",
+          "Tillage can reduce overwintering larval survival but requires precise timing and is not recommended in no-till systems.",
+          "Natural parasitoid wasps (Bracon cephi, Bracon lissogaster) combined with host-plant resistance can cause 28-84% larval mortality.",
+          "For areas with severe, economically significant infestations, solid-stem wheat varieties are the recommended control -- but they yield less than hollow-stem varieties, so use them only where populations justify the trade-off."
+        ],
+        "source": "Varenhorst, Bhusal, Pritchard, Wagner, Rozeboom, McManus. 2026. Wheat Stem Sawflies in South Dakota Wheat. SDSU Extension P-00383.",
+        "source_url": "https://extension.sdstate.edu/wheat-stem-sawflies-south-dakota-wheat"
+      },
+      "foliar_products": [],
+      "seed_treatment_products": [],
+      "image": {
+        "file": "images/pests/wheat-stem-sawfly.jpg",
+        "attribution": "Public domain image by Alejandro Santillana, Insects Unlocked project / University of Texas at Austin, via Wikimedia Commons (CC0)",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Stem_sawfly_(Cephidae,_Cephus_cinctus_(Norton))_(37764584531).jpg"
+      }
     }
   ],
   "products": [

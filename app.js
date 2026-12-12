@@ -903,6 +903,26 @@ function renderPestTool(host) {
   renderPestResults();
 }
 
+function pestBiologyCard(b) {
+  if (!b) return "";
+  const rows = [
+    ["Identification", b.identification],
+    ["Lifecycle", b.lifecycle],
+    ["Damage / symptoms", b.damage_symptoms],
+    ["Scouting method", b.scouting_method],
+    ["Scouting threshold", b.scouting_threshold],
+  ].filter(([, v]) => v);
+  return `
+    <div class="pest-bio">
+      ${rows.map(([label, v]) => `<div class="herb-card-section"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(v)}</div>`).join("")}
+      ${b.management && b.management.length ? `
+        <div class="herb-card-restrictions"><strong>Management:</strong><ul>${b.management.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>
+      ` : ""}
+      ${b.source ? `<div class="hint">Source: ${escapeHtml(b.source)}${b.source_url ? ` &middot; <a href="${b.source_url}" target="_blank" rel="noopener">link</a>` : ""}</div>` : ""}
+    </div>
+  `;
+}
+
 function renderPestInfo() {
   const el = document.getElementById("pestInfo");
   if (!el) return;
@@ -917,11 +937,14 @@ function renderPestInfo() {
     .filter(r => r[name] === "+")
     .map(r => ({ product: r.active_ingredient, group: r.mode_of_action_group }));
 
+  const noProductsExplained = !ratingRows.length && pest.biology_scouting_thresholds && pest.biology_scouting_thresholds.management && pest.biology_scouting_thresholds.management.length;
+
   el.innerHTML = `
     <div class="card herb-ratings-card">
       <h3>${escapeHtml(pest.common_name)}</h3>
       <div class="hint">${escapeHtml(pest.group || "")}${pest.status ? " &middot; " + escapeHtml(pest.status) : ""}</div>
       ${cardImage(pest.image)}
+      ${pestBiologyCard(pest.biology_scouting_thresholds)}
       ${ratingRows.length ? `
         <div class="table-wrap">
           <table class="herb-ratings-table">
@@ -931,7 +954,7 @@ function renderPestInfo() {
             </tbody>
           </table>
         </div>
-      ` : `<div class="hint">No labeled active ingredients found for this pest in the product checklist.</div>`}
+      ` : noProductsExplained ? "" : `<div class="hint">No labeled active ingredients found for this pest in the product checklist.</div>`}
     </div>
   `;
 }
@@ -958,7 +981,11 @@ function renderPestResults() {
     return;
   }
   if (matches.length === 0) {
-    el.innerHTML = `<div class="hint advisor-empty">No products matched. Try a broader filter.</div>`;
+    const pest = state.pestName ? data.pests.find(p => p.common_name === state.pestName) : null;
+    const insecticideNotRecommended = pest && pest.biology_scouting_thresholds && pest.biology_scouting_thresholds.management && pest.biology_scouting_thresholds.management.length && !pest.foliar_products.length && !pest.seed_treatment_products.length;
+    el.innerHTML = insecticideNotRecommended
+      ? `<div class="hint advisor-empty">No insecticide products are listed for ${escapeHtml(state.pestName)} -- see the management notes above.</div>`
+      : `<div class="hint advisor-empty">No products matched. Try a broader filter.</div>`;
     return;
   }
 
