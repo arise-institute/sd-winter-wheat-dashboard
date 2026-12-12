@@ -156,7 +156,7 @@ heading-date/maturity records) or after any change to
 - **Management** &mdash; an interactive, mobile-first "one-stop shop" so a
   producer doesn't have to leave the dashboard or dig through PDFs in the
   field. Sub-tabs: Planting, Fertility, Herbicide, Disease ID, Fungicides,
-  Pest. Herbicide, Fungicides, and
+  Pest, Crop Budget. Herbicide, Fungicides, and
   Pest are sourced from the **2026** SDSU Pest Management Guide -- Wheat
   (S-0041-04-26) -- the 2024 edition (S-0041-04-24) was used for the first
   build and fully superseded once the 2026 edition was confirmed to exist;
@@ -290,6 +290,20 @@ heading-date/maturity records) or after any change to
     `disease_id_guide.json`'s `fungicide_efficacy_table_2018` remains
     unused by the UI (still marked `superseded_by_2024_guide`) now that
     Fungicides has its own 2026-sourced disease-efficacy table.
+  - **Crop Budget**: a winter-wheat per-acre budget calculator (`crop_budget_2026.json`),
+    faithfully reproducing SDSU Extension's 2026 Crop Production Budgets
+    (P-00138-2026) formulas: gross revenue, itemized direct costs (seed,
+    fertilizer, pesticides/herbicides, crop insurance, fuel & oil, repairs,
+    custom hire, drying, operating interest), total cost before a land
+    charge, return to land, and breakeven price/yield. Pick one of SDSU's
+    three 2026 production zones (East & Central High/Mid, Central & West
+    Low) for defaults, then override any line item &ndash; most producers
+    will only touch expected yield and price, with the full itemized cost
+    breakdown tucked behind an "Itemized costs (advanced)" `<details>`.
+    Verified line-for-line against the source spreadsheet's own computed
+    values for all three zones before shipping. Source: SDSU Extension's
+    [Crop Budgets](https://extension.sdstate.edu/crop-budgets) page
+    (Sarah Sellars; originally developed by Jack Davis).
 - **Market Wheat** &mdash; a live Kansas City HRW wheat futures ticker
   (TradingView widget, `CBOT:KE1!` continuous contract) at the top, today's
   USDA-reported HRW/HRS wheat bid tables by region, and a Leaflet/OpenStreetMap

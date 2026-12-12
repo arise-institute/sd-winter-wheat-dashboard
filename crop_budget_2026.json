@@ -1,0 +1,79 @@
+{
+  "source": "SDSU Extension, 2026 Crop Production Budgets (P-00138-2026), Sarah Sellars, Assistant Professor & SDSU Extension Sustainable Farm & Food Systems Specialist. Originally developed by Jack Davis, former SDSU Extension Crops Business Management Field Specialist.",
+  "source_url": "https://extension.sdstate.edu/crop-budgets",
+  "updated": "2026-02-25",
+  "disclaimer": "Educational tool only; the authors assume no liability for use or misuse of these figures or the decisions which result. Line-item costs (fuel, oil, repairs, machinery ownership, management fee) are estimated from FINBIN trends for similar farms and crops. Replace any default with your own records or local quotes before using this to make a marketing or planting decision.",
+  "fertilizer_price_per_lb_nutrient": {
+    "N": 0.625,
+    "P2O5": 0.7692307692307693,
+    "K2O": 0.39166666666666666,
+    "S": 1.0625
+  },
+  "operating_interest": {
+    "annual_rate_pct": 7,
+    "months_carried": 7,
+    "note": "Operating interest = (seed + fertilizer + pesticides/herbicides + crop insurance + fuel & oil + repairs + custom hire + drying) x annual rate / 12 x months carried -- SDSU's convention for approximating the carrying cost of operating capital over the production season."
+  },
+  "zones": [
+    {
+      "id": "east_central_high",
+      "label": "East & Central SD -- High Production",
+      "winter_wheat": {
+        "yield_bu_ac": 61,
+        "price_per_bu": 5.2,
+        "seeding_rate_bu_ac": 0.96,
+        "seed_price_per_bu": 20,
+        "fertilizer_lbs_ac": { "N": 162, "P2O5": 45, "K2O": 60, "S": 0 },
+        "pesticides_herbicides": 37,
+        "crop_insurance": 22,
+        "fuel_oil": 20,
+        "repairs": 36,
+        "custom_hire": 43,
+        "drying": 0,
+        "other_variable_costs": 0,
+        "machinery_ownership": 69,
+        "management_charge": 66
+      }
+    },
+    {
+      "id": "east_central_mid",
+      "label": "East & Central SD -- Mid Production",
+      "winter_wheat": {
+        "yield_bu_ac": 59,
+        "price_per_bu": 5.2,
+        "seeding_rate_bu_ac": 0.96,
+        "seed_price_per_bu": 20,
+        "fertilizer_lbs_ac": { "N": 110, "P2O5": 35, "K2O": 50, "S": 0 },
+        "pesticides_herbicides": 37,
+        "crop_insurance": 22,
+        "fuel_oil": 21,
+        "repairs": 34,
+        "custom_hire": 29,
+        "drying": 0,
+        "other_variable_costs": 0,
+        "machinery_ownership": 67,
+        "management_charge": 62
+      }
+    },
+    {
+      "id": "central_west_low",
+      "label": "Central & West SD -- Low Production",
+      "winter_wheat": {
+        "yield_bu_ac": 47,
+        "price_per_bu": 5.2,
+        "seeding_rate_bu_ac": 0.96,
+        "seed_price_per_bu": 20,
+        "fertilizer_lbs_ac": { "N": 85, "P2O5": 30, "K2O": 40, "S": 0 },
+        "pesticides_herbicides": 37,
+        "crop_insurance": 18,
+        "fuel_oil": 20,
+        "repairs": 34,
+        "custom_hire": 34,
+        "drying": 0,
+        "other_variable_costs": 0,
+        "machinery_ownership": 69,
+        "management_charge": 51
+      }
+    }
+  ]
+}

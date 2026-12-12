@@ -73,6 +73,17 @@ const state = {
     germPct: "",
     purityPct: "",
   },
+  cropBudgetData: null, // lazy-loaded from crop_budget_2026.json
+  cropBudget: {
+    zone: "east_central_high",
+    yield: "", // bu/ac, "" = use the zone default until the producer overrides it
+    price: "", // $/bu
+    seedRate: "", // bu/ac
+    seedPrice: "", // $/bu
+    nRate: "", "p2o5Rate": "", "k2oRate": "", "sRate": "", // lbs/ac
+    pesticides: "", cropInsurance: "", fuelOil: "", repairs: "", customHire: "", drying: "", otherVariable: "",
+    machinery: "", management: "",
+  },
   grainBidsData: null, // lazy-loaded from grain_bids.json (USDA AMS, refreshed daily by GH Actions)
   elevatorsData: null, // lazy-loaded from sd_elevators.json (SD PUC licensed grain buyers, geocoded)
   marketSearch: "", // free-text filter on elevator/company/town name
@@ -318,6 +329,7 @@ const MANAGEMENT_SUBPAGES = [
   { key: "disease", label: "Disease ID" },
   { key: "fungicides", label: "Fungicides" },
   { key: "pest", label: "Pest" },
+  { key: "budget", label: "Crop Budget" },
 ];
 
 function renderManagement() {
@@ -342,6 +354,7 @@ function renderManagement() {
   else if (state.managementSubpage === "pest") renderPestTool(host);
   else if (state.managementSubpage === "fertility") renderFertilityTool(host);
   else if (state.managementSubpage === "planting") renderPlantingTool(host);
+  else if (state.managementSubpage === "budget") renderCropBudgetTool(host);
   else renderManagementComingSoon(host, state.managementSubpage);
 }
 
@@ -1380,6 +1393,203 @@ function renderPlantingResults() {
         <div class="fert-rate-label">Seeds per lb</div>
         <div class="fert-rate-value">${fmt(calc.seedsPerLb, 0)}</div>
       </div>
+    </div>
+  `;
+}
+
+// --- Crop Budget ---------------------------------------------------------
+
+/** Pulls together the active zone's defaults with any producer overrides in
+ * state.cropBudget -- an override of "" falls back to the zone default. */
+function cropBudgetInputs() {
+  const data = state.cropBudgetData;
+  const b = state.cropBudget;
+  const zone = data.zones.find((z) => z.id === b.zone) || data.zones[0];
+  const w = zone.winter_wheat;
+  const num = (override, fallback) => (override === "" || override == null ? fallback : parseFloat(override) || 0);
+  return {
+    zone,
+    yield: num(b.yield, w.yield_bu_ac),
+    price: num(b.price, w.price_per_bu),
+    seedRate: num(b.seedRate, w.seeding_rate_bu_ac),
+    seedPrice: num(b.seedPrice, w.seed_price_per_bu),
+    nRate: num(b.nRate, w.fertilizer_lbs_ac.N),
+    p2o5Rate: num(b.p2o5Rate, w.fertilizer_lbs_ac.P2O5),
+    k2oRate: num(b.k2oRate, w.fertilizer_lbs_ac.K2O),
+    sRate: num(b.sRate, w.fertilizer_lbs_ac.S),
+    pesticides: num(b.pesticides, w.pesticides_herbicides),
+    cropInsurance: num(b.cropInsurance, w.crop_insurance),
+    fuelOil: num(b.fuelOil, w.fuel_oil),
+    repairs: num(b.repairs, w.repairs),
+    customHire: num(b.customHire, w.custom_hire),
+    drying: num(b.drying, w.drying),
+    otherVariable: num(b.otherVariable, w.other_variable_costs),
+    machinery: num(b.machinery, w.machinery_ownership),
+    management: num(b.management, w.management_charge),
+  };
+}
+
+/** Mirrors SDSU's 2026 Crop Production Budget formulas exactly (see
+ * crop_budget_2026.json's "source"): revenue = yield x price; fertilizer =
+ * sum of each nutrient's rate x its $/lb; operating interest = all other
+ * direct costs carried at an annual rate for a few months of the season;
+ * total cost before land = direct costs + machinery ownership + management
+ * fee; return to land = gross revenue - total cost before land. */
+function computeCropBudget() {
+  const data = state.cropBudgetData;
+  const in_ = cropBudgetInputs();
+  const prices = data.fertilizer_price_per_lb_nutrient;
+
+  const grossRevenue = in_.yield * in_.price;
+  const seedCost = in_.seedRate * in_.seedPrice;
+  const fertilizerCost = in_.nRate * prices.N + in_.p2o5Rate * prices.P2O5 + in_.k2oRate * prices.K2O + in_.sRate * prices.S;
+
+  const interestBase = seedCost + fertilizerCost + in_.pesticides + in_.cropInsurance + in_.fuelOil + in_.repairs + in_.customHire + in_.drying;
+  const oi = data.operating_interest;
+  const operatingInterest = interestBase * (oi.annual_rate_pct / 100 / 12) * oi.months_carried;
+
+  const totalDirectCosts = interestBase + operatingInterest + in_.otherVariable;
+  const returnOverDirect = grossRevenue - totalDirectCosts;
+  const totalDirectPerBu = in_.yield > 0 ? totalDirectCosts / in_.yield : 0;
+
+  const totalCostPerAcre = totalDirectCosts + in_.machinery + in_.management;
+  const totalCostPerBu = in_.yield > 0 ? totalCostPerAcre / in_.yield : 0;
+  const returnToLand = grossRevenue - totalCostPerAcre;
+
+  const breakevenPrice = in_.yield > 0 ? totalCostPerAcre / in_.yield : null;
+  const breakevenYield = in_.price > 0 ? totalCostPerAcre / in_.price : null;
+
+  return {
+    in_, grossRevenue, seedCost, fertilizerCost, operatingInterest, totalDirectCosts,
+    returnOverDirect, totalDirectPerBu, totalCostPerAcre, totalCostPerBu, returnToLand,
+    breakevenPrice, breakevenYield,
+  };
+}
+
+function renderCropBudgetTool(host) {
+  if (!state.cropBudgetData) {
+    host.innerHTML = `<div class="hint mgmt-coming-soon">Loading crop budget&hellip;</div>`;
+    fetch("crop_budget_2026.json", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((data) => { state.cropBudgetData = data; if (state.page === "management" && state.managementSubpage === "budget") renderCropBudgetTool(document.getElementById("mgmtSubpageHost")); })
+      .catch(() => { host.innerHTML = `<div class="hint mgmt-coming-soon">Crop budget failed to load.</div>`; });
+    return;
+  }
+  const data = state.cropBudgetData;
+  const b = state.cropBudget;
+  const in_ = cropBudgetInputs();
+
+  function numField(id, label, value, placeholder) {
+    return `
+      <div class="advisor-field fert-field">
+        <label for="${id}">${label}</label>
+        <input type="number" inputmode="decimal" id="${id}" value="${value}" placeholder="${placeholder}" step="any" min="0">
+      </div>
+    `;
+  }
+
+  host.innerHTML = `
+    <div class="card fert-card">
+      <h3>Your field</h3>
+      <div class="advisor-field fert-field">
+        <label for="budgetZone">Production zone</label>
+        <select id="budgetZone">${data.zones.map((z) => `<option value="${z.id}" ${b.zone === z.id ? "selected" : ""}>${escapeHtml(z.label)}</option>`).join("")}</select>
+      </div>
+      <div class="hint">Defaults below come from SDSU's 2026 winter wheat budget for this zone &ndash; overwrite any field with your own numbers; leave it blank to fall back to the default.</div>
+      <div class="advisor-controls fert-grid">
+        ${numField("budgetYield", "Expected yield (bu/ac)", b.yield, in_.yield)}
+        ${numField("budgetPrice", "Expected price ($/bu)", b.price, in_.price)}
+      </div>
+    </div>
+    <div id="budgetResults"></div>
+    <details class="card fert-card">
+      <summary><strong>Itemized costs (advanced)</strong></summary>
+      <div class="advisor-controls fert-grid">
+        ${numField("budgetSeedRate", "Seeding rate (bu/ac)", b.seedRate, in_.seedRate)}
+        ${numField("budgetSeedPrice", "Seed price ($/bu)", b.seedPrice, in_.seedPrice)}
+        ${numField("budgetNRate", "Nitrogen, N (lbs/ac)", b.nRate, in_.nRate)}
+        ${numField("budgetP2o5Rate", "Phosphorus, P2O5 (lbs/ac)", b.p2o5Rate, in_.p2o5Rate)}
+        ${numField("budgetK2oRate", "Potassium, K2O (lbs/ac)", b.k2oRate, in_.k2oRate)}
+        ${numField("budgetSRate", "Sulfur, S (lbs/ac)", b.sRate, in_.sRate)}
+        ${numField("budgetPesticides", "Pesticides/herbicides ($/ac)", b.pesticides, in_.pesticides)}
+        ${numField("budgetCropInsurance", "Crop insurance ($/ac)", b.cropInsurance, in_.cropInsurance)}
+        ${numField("budgetFuelOil", "Fuel &amp; oil ($/ac)", b.fuelOil, in_.fuelOil)}
+        ${numField("budgetRepairs", "Repairs ($/ac)", b.repairs, in_.repairs)}
+        ${numField("budgetCustomHire", "Custom hire ($/ac)", b.customHire, in_.customHire)}
+        ${numField("budgetDrying", "Drying ($/ac)", b.drying, in_.drying)}
+        ${numField("budgetOtherVariable", "Other variable costs ($/ac)", b.otherVariable, in_.otherVariable)}
+        ${numField("budgetMachinery", "Machinery ownership ($/ac)", b.machinery, in_.machinery)}
+        ${numField("budgetManagement", "Management charge ($/ac)", b.management, in_.management)}
+      </div>
+      <div class="hint">Fertilizer prices used: N $${data.fertilizer_price_per_lb_nutrient.N.toFixed(2)}/lb, P2O5 $${data.fertilizer_price_per_lb_nutrient.P2O5.toFixed(2)}/lb, K2O $${data.fertilizer_price_per_lb_nutrient.K2O.toFixed(2)}/lb, S $${data.fertilizer_price_per_lb_nutrient.S.toFixed(2)}/lb.</div>
+    </details>
+    <details class="card fert-card">
+      <summary><strong>Formulas &amp; source</strong></summary>
+      <p class="hint">${escapeHtml(data.operating_interest.note)}</p>
+      <p class="hint">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">${escapeHtml(data.source)}</a></p>
+    </details>
+  `;
+
+  document.getElementById("budgetZone").onchange = (e) => { b.zone = e.target.value; renderCropBudgetTool(host); };
+  const fieldIds = [
+    ["budgetYield", "yield"], ["budgetPrice", "price"], ["budgetSeedRate", "seedRate"], ["budgetSeedPrice", "seedPrice"],
+    ["budgetNRate", "nRate"], ["budgetP2o5Rate", "p2o5Rate"], ["budgetK2oRate", "k2oRate"], ["budgetSRate", "sRate"],
+    ["budgetPesticides", "pesticides"], ["budgetCropInsurance", "cropInsurance"], ["budgetFuelOil", "fuelOil"],
+    ["budgetRepairs", "repairs"], ["budgetCustomHire", "customHire"], ["budgetDrying", "drying"],
+    ["budgetOtherVariable", "otherVariable"], ["budgetMachinery", "machinery"], ["budgetManagement", "management"],
+  ];
+  fieldIds.forEach(([id, prop]) => {
+    document.getElementById(id).oninput = (e) => { b[prop] = e.target.value; renderCropBudgetResults(); };
+  });
+
+  renderCropBudgetResults();
+}
+
+function renderCropBudgetResults() {
+  const el = document.getElementById("budgetResults");
+  if (!el) return;
+  const calc = computeCropBudget();
+  const fmt = (n, d = 2) => Number(n).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  el.innerHTML = `
+    <div class="card fert-card fert-results">
+      <h3>Per-acre budget</h3>
+      <div class="fert-rate-row">
+        <div class="fert-rate-label">Gross revenue</div>
+        <div class="fert-rate-value">$${fmt(calc.grossRevenue)}</div>
+      </div>
+      <div class="hint">${fmt(calc.in_.yield, 1)} bu/ac &times; $${fmt(calc.in_.price)}/bu</div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Seed</div><div class="fert-rate-value">$${fmt(calc.seedCost)}</div></div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Fertilizer</div><div class="fert-rate-value">$${fmt(calc.fertilizerCost)}</div></div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Pesticides/herbicides</div><div class="fert-rate-value">$${fmt(calc.in_.pesticides)}</div></div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Crop insurance</div><div class="fert-rate-value">$${fmt(calc.in_.cropInsurance)}</div></div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Fuel &amp; oil</div><div class="fert-rate-value">$${fmt(calc.in_.fuelOil)}</div></div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Repairs</div><div class="fert-rate-value">$${fmt(calc.in_.repairs)}</div></div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Custom hire</div><div class="fert-rate-value">$${fmt(calc.in_.customHire)}</div></div>
+      ${calc.in_.drying > 0 ? `<div class="fert-rate-row"><div class="fert-rate-label">Drying</div><div class="fert-rate-value">$${fmt(calc.in_.drying)}</div></div>` : ""}
+      <div class="fert-rate-row"><div class="fert-rate-label">Operating interest</div><div class="fert-rate-value">$${fmt(calc.operatingInterest)}</div></div>
+      ${calc.in_.otherVariable > 0 ? `<div class="fert-rate-row"><div class="fert-rate-label">Other variable costs</div><div class="fert-rate-value">$${fmt(calc.in_.otherVariable)}</div></div>` : ""}
+      <div class="fert-rate-row"><div class="fert-rate-label"><strong>Total direct costs</strong></div><div class="fert-rate-value">$${fmt(calc.totalDirectCosts)}</div></div>
+      <div class="hint">$${fmt(calc.totalDirectPerBu)}/bu</div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Return over direct costs</div><div class="fert-rate-value">$${fmt(calc.returnOverDirect)}</div></div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Machinery ownership</div><div class="fert-rate-value">$${fmt(calc.in_.machinery)}</div></div>
+      <div class="fert-rate-row"><div class="fert-rate-label">Management charge</div><div class="fert-rate-value">$${fmt(calc.in_.management)}</div></div>
+      <div class="fert-rate-row"><div class="fert-rate-label"><strong>Total cost before land charge</strong></div><div class="fert-rate-value">$${fmt(calc.totalCostPerAcre)}</div></div>
+      <div class="hint">$${fmt(calc.totalCostPerBu)}/bu &ndash; this does not include rent or a land payment.</div>
+      <div class="fert-rate-row"><div class="fert-rate-label"><strong>Return to land</strong></div><div class="fert-rate-value">$${fmt(calc.returnToLand)}</div></div>
+    </div>
+    <div class="card fert-card fert-results">
+      <h3>Breakeven</h3>
+      <div class="fert-rate-row">
+        <div class="fert-rate-label">Breakeven price</div>
+        <div class="fert-rate-value">$${fmt(calc.breakevenPrice)}/bu</div>
+      </div>
+      <div class="hint">The price needed at ${fmt(calc.in_.yield, 1)} bu/ac to cover total cost before a land charge.</div>
+      <div class="fert-rate-row">
+        <div class="fert-rate-label">Breakeven yield</div>
+        <div class="fert-rate-value">${fmt(calc.breakevenYield, 1)} bu/ac</div>
+      </div>
+      <div class="hint">The yield needed at $${fmt(calc.in_.price)}/bu to cover total cost before a land charge.</div>
     </div>
   `;
 }
