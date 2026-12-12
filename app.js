@@ -73,6 +73,10 @@ const state = {
     germPct: "",
     purityPct: "",
   },
+  grainBidsData: null, // lazy-loaded from grain_bids.json (USDA AMS, refreshed daily by GH Actions)
+  elevatorsData: null, // lazy-loaded from sd_elevators.json (SD PUC licensed grain buyers, geocoded)
+  marketSearch: "", // free-text filter on elevator/company/town name
+  userLocation: null, // {lat, lon} once the producer grants geolocation, else null
 };
 
 async function boot() {
@@ -1380,14 +1384,231 @@ function renderPlantingResults() {
   `;
 }
 
+// Approximate centroids for the 5 named regions USDA's "South Dakota Daily
+// Grain Bids" report uses. USDA doesn't publish an official county-level
+// crosswalk for these regions, so an elevator is matched to whichever
+// anchor is geographically nearest -- a best-effort approximation, not an
+// authoritative boundary. Disclosed as such everywhere this is shown.
+const USDA_SD_BID_REGIONS = [
+  { label: "North Central", lat: 45.46, lon: -98.49 },
+  { label: "Northeast", lat: 45.30, lon: -97.20 },
+  { label: "Central", lat: 44.50, lon: -99.80 },
+  { label: "East Central", lat: 44.35, lon: -97.50 },
+  { label: "Southeast", lat: 43.50, lon: -97.40 },
+];
+
+let marketMapInstance = null;
+let marketMarkersLayer = null;
+
+function haversineMiles(lat1, lon1, lat2, lon2) {
+  const R = 3958.8;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// USDA's 5 named bid regions only cover the eastern half of SD (where the
+// grain elevators concentrate); West River elevators (around Rapid City,
+// the Black Hills, etc.) aren't meaningfully covered by any of them. Past
+// this distance from every anchor, don't guess a region -- say so instead.
+const MAX_BID_REGION_MILES = 85;
+
+function nearestBidRegion(lat, lon) {
+  let best = null, bestDist = Infinity;
+  for (const r of USDA_SD_BID_REGIONS) {
+    const d = haversineMiles(lat, lon, r.lat, r.lon);
+    if (d < bestDist) { bestDist = d; best = r; }
+  }
+  return bestDist <= MAX_BID_REGION_MILES ? best : null;
+}
+
+function regionBidRow(table, regionLabel) {
+  return (table || []).find((r) => r.region === regionLabel) || null;
+}
+
+function bidPriceText(row) {
+  if (!row) return null;
+  return row.price_low === row.price_high ? fmt(row.price_low, 2) : `${fmt(row.price_low, 2)}&ndash;${fmt(row.price_high, 2)}`;
+}
+
+function filterMarketElevators() {
+  const q = (state.marketSearch || "").trim().toLowerCase();
+  let list = (state.elevatorsData && state.elevatorsData.elevators) || [];
+  if (q) {
+    list = list.filter((e) => [e.licensee, e.dba, e.site_name].filter(Boolean).join(" ").toLowerCase().includes(q));
+  }
+  if (state.userLocation) {
+    list = [...list].sort((a, b) => {
+      const da = a.lat != null ? haversineMiles(state.userLocation.lat, state.userLocation.lon, a.lat, a.lon) : Infinity;
+      const db = b.lat != null ? haversineMiles(state.userLocation.lat, state.userLocation.lon, b.lat, b.lon) : Infinity;
+      return da - db;
+    });
+  }
+  return list;
+}
+
+function injectTradingViewTicker(container) {
+  const script = document.createElement("script");
+  script.type = "text/javascript";
+  script.src = "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";
+  script.async = true;
+  script.text = JSON.stringify({
+    symbols: [{ proName: "CBOT:KE1!", title: "KC HRW Wheat" }],
+    showSymbolLogo: false,
+    isTransparent: true,
+    displayMode: "regular",
+    colorTheme: "light",
+    locale: "en",
+  });
+  container.appendChild(script);
+}
+
+function updateMarketMarkers() {
+  if (!marketMarkersLayer) return;
+  marketMarkersLayer.clearLayers();
+  const bids = state.grainBidsData;
+  const list = filterMarketElevators();
+  for (const e of list) {
+    if (e.lat == null || e.lon == null) continue;
+    const region = nearestBidRegion(e.lat, e.lon);
+    const hrw = region ? regionBidRow(bids.hrw_wheat_bids, region.label) : null;
+    const priceText = bidPriceText(hrw);
+    const popupHtml = `
+      <strong>${escapeHtml(e.licensee)}</strong>${e.dba ? ` (${escapeHtml(e.dba)})` : ""}<br>
+      ${escapeHtml(e.site_name)}, SD<br>
+      ${region
+        ? `<em>Nearest USDA bid region: ${escapeHtml(region.label)} (approximate)</em><br>${hrw ? `HRW wheat: ${escapeHtml(hrw.basis)} basis &middot; ${priceText} $/bu` : "No HRW bid reported for this region today."}`
+        : "This area isn't covered by any of USDA's reported SD wheat-bid regions."}
+    `;
+    L.marker([e.lat, e.lon]).bindPopup(popupHtml).addTo(marketMarkersLayer);
+  }
+  return list;
+}
+
+function initMarketMap() {
+  const mapEl = document.getElementById("marketMap");
+  if (!mapEl || typeof L === "undefined") return;
+  if (marketMapInstance) { marketMapInstance.remove(); marketMapInstance = null; }
+  marketMapInstance = L.map(mapEl).setView([44.6, -100.1], 6);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
+    maxZoom: 18,
+  }).addTo(marketMapInstance);
+  marketMarkersLayer = L.layerGroup().addTo(marketMapInstance);
+  const list = updateMarketMarkers();
+  const withCoords = list.filter((e) => e.lat != null && e.lon != null);
+  if (withCoords.length) {
+    const bounds = L.latLngBounds(withCoords.map((e) => [e.lat, e.lon]));
+    marketMapInstance.fitBounds(bounds.pad(0.05));
+  }
+}
+
+function renderMarketElevatorList() {
+  const el = document.getElementById("marketElevatorList");
+  if (!el) return;
+  const bids = state.grainBidsData;
+  const list = filterMarketElevators().slice(0, 25);
+  if (!list.length) {
+    el.innerHTML = `<div class="hint advisor-empty">No elevators matched that search.</div>`;
+    return;
+  }
+  el.innerHTML = list.map((e) => {
+    const region = (e.lat != null) ? nearestBidRegion(e.lat, e.lon) : null;
+    const hrw = region ? regionBidRow(bids.hrw_wheat_bids, region.label) : null;
+    const dist = (state.userLocation && e.lat != null) ? haversineMiles(state.userLocation.lat, state.userLocation.lon, e.lat, e.lon) : null;
+    return `
+      <div class="herb-card market-elevator-row">
+        <div class="herb-card-name">${escapeHtml(e.licensee)}${e.dba ? ` <span class="herb-card-ai">(${escapeHtml(e.dba)})</span>` : ""}</div>
+        <div class="hint">${escapeHtml(e.site_name)}, SD${dist != null ? ` &middot; ${fmt(dist, 0)} mi away` : ""}${region ? ` &middot; ${escapeHtml(region.label)} region (approx.)` : ""}</div>
+        ${hrw ? `<div class="fert-rate-row"><div class="fert-rate-label">HRW wheat bid</div><div class="fert-rate-value">${bidPriceText(hrw)} $/bu</div></div>` : `<div class="hint">${region ? "No HRW bid reported for this region today." : "Not covered by any of USDA's reported SD wheat-bid regions."}</div>`}
+      </div>
+    `;
+  }).join("");
+}
+
 function renderMarket() {
   const el = document.getElementById("page-market");
+  if (!state.grainBidsData || !state.elevatorsData) {
+    el.innerHTML = `<div class="card"><h2>Market Wheat</h2><div class="hint mgmt-coming-soon">Loading market data&hellip;</div></div>`;
+    const jobs = [];
+    if (!state.grainBidsData) jobs.push(fetch("grain_bids.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { state.grainBidsData = d; }));
+    if (!state.elevatorsData) jobs.push(fetch("sd_elevators.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { state.elevatorsData = d; }));
+    Promise.all(jobs)
+      .then(() => { if (state.page === "market") renderMarket(); })
+      .catch(() => { el.innerHTML = `<div class="card"><h2>Market Wheat</h2><div class="hint mgmt-coming-soon">Market data failed to load.</div></div>`; });
+    return;
+  }
+
+  const bids = state.grainBidsData;
+
+  function bidTable(rows, title) {
+    if (!rows || !rows.length) return "";
+    return `
+      <div class="card">
+        <h3>${title}</h3>
+        <div class="table-wrap">
+          <table class="herb-ratings-table">
+            <thead><tr><th style="text-align:left">Region</th><th>Basis (&cent;/bu)</th><th>Cash price ($/bu)</th><th>Change</th></tr></thead>
+            <tbody>
+              ${rows.map((r) => `<tr><td style="text-align:left">${escapeHtml(r.region)}</td><td>${escapeHtml(r.basis)}</td><td>${bidPriceText(r)}</td><td>${escapeHtml(r.price_change || "")}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
   el.innerHTML = `
+    <div class="card market-ticker-card">
+      <h3>Kansas City HRW Wheat &mdash; live</h3>
+      <div class="tradingview-widget-container" id="tvTickerContainer">
+        <div class="tradingview-widget-container__widget"></div>
+      </div>
+      <div class="hint">Live futures quote (CBOT:KE1!, continuous contract) via TradingView, for reference only &ndash; not a cash bid at any specific elevator.</div>
+    </div>
     <div class="card">
       <h2>Market Wheat</h2>
-      <div class="hint">Coming soon.</div>
+      <div class="hint">Find SD grain elevators near you and today's USDA-reported regional wheat bid.</div>
     </div>
+    ${bidTable(bids.hrw_wheat_bids, "Hard Red Winter (HRW) wheat bids by region")}
+    ${bidTable(bids.hrs_wheat_bids, "Hard Red Spring (HRS) wheat bids by region, for comparison")}
+    <div class="hint">Report date: ${escapeHtml(bids.report_date || "unknown")} &middot; Source: <a href="${bids.source_url}" target="_blank" rel="noopener">USDA AMS / SD Dept. of Ag Market News</a>, refreshed automatically most weekday mornings.</div>
+    <div class="card">
+      <h3>Elevator map</h3>
+      <div class="advisor-search-row">
+        <input type="search" id="marketSearch" placeholder="Search by company or town..." value="${escapeHtml(state.marketSearch)}">
+        <button type="button" id="marketLocateBtn" class="mic-btn" title="Use my location">&#128205;</button>
+      </div>
+      <div id="marketMap"></div>
+      <div class="hint">Pins are South Dakota PUC-licensed grain buyers/warehouses (town-level location from the state's license list, not an exact facility address). Click a pin for the current USDA bid range for its nearest reporting region &ndash; an approximate geographic match, not that elevator's own quote or an official USDA region boundary.</div>
+    </div>
+    <div id="marketElevatorList"></div>
   `;
+
+  injectTradingViewTicker(document.getElementById("tvTickerContainer"));
+  initMarketMap();
+
+  document.getElementById("marketSearch").oninput = (e) => {
+    state.marketSearch = e.target.value;
+    updateMarketMarkers();
+    renderMarketElevatorList();
+  };
+  document.getElementById("marketLocateBtn").onclick = () => {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        state.userLocation = { lat: pos.coords.latitude, lon: pos.coords.longitude };
+        if (marketMapInstance) marketMapInstance.setView([state.userLocation.lat, state.userLocation.lon], 9);
+        updateMarketMarkers();
+        renderMarketElevatorList();
+      },
+      () => {},
+    );
+  };
+
+  renderMarketElevatorList();
 }
 
 function renderOverview(cell) {

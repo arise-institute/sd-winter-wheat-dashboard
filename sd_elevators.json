@@ -1,0 +1,2496 @@
+{
+  "generated_note": "Parsed from SD PUC licensed Grain Warehouses/Grain Buyers list (as of Nov 9, 2026); town-level coordinates via OpenStreetMap Nominatim, not exact facility addresses.",
+  "source_url": "https://puc.sd.gov/warehouse/",
+  "elevators": [
+    {
+      "licensee": "ADVANCED SUNFLOWER LLC",
+      "dba": null,
+      "location_raw": "HURON",
+      "site_name": "Huron",
+      "lat": 44.36308,
+      "lon": -98.214388,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGRONOMY SCIENCES LLC",
+      "dba": "HEFTY SEED COMPANY",
+      "location_raw": "BALTIC",
+      "site_name": "Baltic",
+      "lat": 43.760461,
+      "lon": -96.7404105,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGRONOMY SCIENCES LLC",
+      "dba": "HEFTY SEED COMPANY",
+      "location_raw": "CENTERVILLE",
+      "site_name": "Centerville",
+      "lat": 43.1169692,
+      "lon": -96.9610032,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGRONOMY SCIENCES LLC",
+      "dba": "HEFTY SEED COMPANY",
+      "location_raw": "GROTON",
+      "site_name": "Groton",
+      "lat": 45.447313,
+      "lon": -98.098779,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "BOWDLE WEST TOWN",
+      "site_name": "Bowdle West",
+      "lat": null,
+      "lon": null,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "ALPENA-098",
+      "site_name": "Alpena",
+      "lat": 44.181377,
+      "lon": -98.365646,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "ANDOVER-064",
+      "site_name": "Andover",
+      "lat": 45.4118663,
+      "lon": -97.9041424,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "BOWDLE WEST -316",
+      "site_name": "Bowdle West",
+      "lat": null,
+      "lon": null,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "BRISTOL-060",
+      "site_name": "Bristol",
+      "lat": 45.3455765,
+      "lon": -97.7498368,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "CRAVEN GRAIN",
+      "site_name": "Craven",
+      "lat": 45.4421975,
+      "lon": -98.9251084,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "CRESBARD-078",
+      "site_name": "Cresbard",
+      "lat": 45.169974,
+      "lon": -98.948442,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "FAULKTON (TOWN)-340",
+      "site_name": "Faulkton",
+      "lat": 45.034974,
+      "lon": -99.123998,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "GREBNER-030",
+      "site_name": "Grebner",
+      "lat": null,
+      "lon": null,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "HECLA CORN-032",
+      "site_name": "Hecla",
+      "lat": 45.883022,
+      "lon": -98.152047,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "HERRIED-317",
+      "site_name": "Herreid",
+      "lat": 45.834714,
+      "lon": -100.069284,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "HIGHMORE-200",
+      "site_name": "Highmore",
+      "lat": 44.521373,
+      "lon": -99.441501,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "HURON CORNRECEIVING",
+      "site_name": "Huron",
+      "lat": 44.36308,
+      "lon": -98.214388,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "HURON-110",
+      "site_name": "Huron",
+      "lat": 44.36308,
+      "lon": -98.214388,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "JAVA-307",
+      "site_name": "Java",
+      "lat": 45.503321,
+      "lon": -99.886508,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "KENNEBEC GRAIN-204",
+      "site_name": "Kennebec",
+      "lat": 43.903602,
+      "lon": -99.861783,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "KENNEBEC NW-204",
+      "site_name": "Kennebec",
+      "lat": 43.903602,
+      "lon": -99.861783,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "LEBANON-327",
+      "site_name": "Lebanon",
+      "lat": 45.069703,
+      "lon": -99.769837,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "LEOLA GRAIN-309",
+      "site_name": "Leola",
+      "lat": 45.7228991,
+      "lon": -98.9405534,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "MANSFIELD GRAIN-074",
+      "site_name": "Mansfield",
+      "lat": 45.2430471,
+      "lon": -98.5627629,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "MCLAUGHLIN-160",
+      "site_name": "McLaughlin",
+      "lat": 45.814443,
+      "lon": -100.810411,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "MELLETTE-070",
+      "site_name": "Mellette",
+      "lat": 43.561525,
+      "lon": -100.7249944,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "NORTHVILLE-312",
+      "site_name": "Northville",
+      "lat": 45.155531,
+      "lon": -98.579263,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "POLLOCK-319",
+      "site_name": "Pollock",
+      "lat": 45.901383,
+      "lon": -100.288457,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "REDFIELD ENERGY125",
+      "site_name": "Redfield",
+      "lat": 44.87581,
+      "lon": -98.518706,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "REDFIELDELEVATOR123",
+      "site_name": "Redfield",
+      "lat": 44.87581,
+      "lon": -98.518706,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "ROSCOE-140",
+      "site_name": "Roscoe",
+      "lat": 45.448606,
+      "lon": -99.338513,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "SUN TERMINAL-302",
+      "site_name": "Sun",
+      "lat": null,
+      "lon": null,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "TULARE ASC-090",
+      "site_name": "Tulare",
+      "lat": 44.738034,
+      "lon": -98.509818,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "WARNER WEST-325",
+      "site_name": "Warner West",
+      "lat": 45.3252676,
+      "lon": -98.4963352,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "WEST TERMINAL-040",
+      "site_name": "West",
+      "lat": null,
+      "lon": null,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "WILLOW LAKE-180",
+      "site_name": "Willow Lake",
+      "lat": 44.6270918,
+      "lon": -97.6370332,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "WOLSEY TERMINAL-170",
+      "site_name": "Wolsey",
+      "lat": 44.407763,
+      "lon": -98.474816,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGTEGRA COOPERATIVE",
+      "dba": null,
+      "location_raw": "YALE-190",
+      "site_name": "Yale",
+      "lat": 44.433867,
+      "lon": -97.990088,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "AURORA",
+      "site_name": "Aurora",
+      "lat": 43.6963371,
+      "lon": -98.5722461,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "AURORA SOUTH",
+      "site_name": "Aurora South",
+      "lat": 44.3208961,
+      "lon": -96.7511843,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "CLARK",
+      "site_name": "Clark",
+      "lat": 44.8684319,
+      "lon": -97.7431382,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "FLORENCE",
+      "site_name": "Florence",
+      "lat": 45.054685,
+      "lon": -97.329802,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "GARDEN CITY",
+      "site_name": "Garden City",
+      "lat": 44.9573548,
+      "lon": -97.5815578,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "HENRY",
+      "site_name": "Henry",
+      "lat": 44.877186,
+      "lon": -97.46647,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "TORONTO",
+      "site_name": "Toronto",
+      "lat": 44.57302,
+      "lon": -96.642554,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "WALLACE",
+      "site_name": "Wallace",
+      "lat": 45.0858484,
+      "lon": -97.4811739,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "WATERTOWN",
+      "site_name": "Watertown",
+      "lat": 44.899211,
+      "lon": -97.115289,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AGWRX COOPERATIVE",
+      "dba": null,
+      "location_raw": "WEBSTER",
+      "site_name": "Webster",
+      "lat": 45.33218,
+      "lon": -97.520089,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "AT STRONG COMMODITIES, LLC",
+      "dba": "GREEN THUMB COMMODITIES",
+      "location_raw": "JEFFERSON",
+      "site_name": "Jefferson",
+      "lat": 42.6024951,
+      "lon": -96.5591992,
+      "permit_type": "B",
+      "permit_class": "A"
+    },
+    {
+      "licensee": "AT STRONG COMMODITIES, LLC",
+      "dba": "GREEN THUMB COMMODITIES",
+      "location_raw": "OLDHAM",
+      "site_name": "Oldham",
+      "lat": 44.2268452,
+      "lon": -97.307776,
+      "permit_type": "B",
+      "permit_class": "A"
+    },
+    {
+      "licensee": "AXESS COOPERATIVE",
+      "dba": null,
+      "location_raw": "CASTLEWOOD",
+      "site_name": "Castlewood",
+      "lat": 44.722743,
+      "lon": -97.030068,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "B&L AG INC",
+      "dba": null,
+      "location_raw": "CLEAR LAKE",
+      "site_name": "Clear Lake",
+      "lat": 44.7563908,
+      "lon": -96.6848271,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "BATTLE CREEK FARMERS COOPERATIVE N/S FARMERS PRIDE COOP",
+      "dba": null,
+      "location_raw": "AVON",
+      "site_name": "Avon",
+      "lat": 43.0049954,
+      "lon": -98.0597954,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "BISON GRAIN COMPANY",
+      "dba": null,
+      "location_raw": "BISON",
+      "site_name": "Bison",
+      "lat": 45.5226582,
+      "lon": -102.4639621,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "BS GRAIN, LLC",
+      "dba": null,
+      "location_raw": "GETTYSBURG",
+      "site_name": "Gettysburg",
+      "lat": 45.011647,
+      "lon": -99.955673,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "BUNGE USA GRAIN LLC",
+      "dba": null,
+      "location_raw": "KIMBALL",
+      "site_name": "Kimball",
+      "lat": 43.746665,
+      "lon": -98.958426,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CANBY FARMERS GRAIN COMPANY",
+      "dba": null,
+      "location_raw": "ASTORIA",
+      "site_name": "Astoria",
+      "lat": 44.557887,
+      "lon": -96.54528,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CANBY FARMERS GRAIN COMPANY",
+      "dba": null,
+      "location_raw": "CLEAR LAKE",
+      "site_name": "Clear Lake",
+      "lat": 44.7563908,
+      "lon": -96.6848271,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CARGILL, INCORPORATED",
+      "dba": null,
+      "location_raw": "EMERY",
+      "site_name": "Emery",
+      "lat": 43.601648,
+      "lon": -97.622567,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CARGILL, INCORPORATED",
+      "dba": null,
+      "location_raw": "EMERY SOUTH",
+      "site_name": "Emery South",
+      "lat": 43.4995904,
+      "lon": -96.8142254,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CARGILL, INCORPORATED",
+      "dba": null,
+      "location_raw": "PARKSTON",
+      "site_name": "Parkston",
+      "lat": 43.395007,
+      "lon": -97.984421,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CARGILL, INCORPORATED",
+      "dba": null,
+      "location_raw": "YANKTON",
+      "site_name": "Yankton",
+      "lat": 42.8712938,
+      "lon": -97.3967011,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CBH COOPERATIVE",
+      "dba": null,
+      "location_raw": "BELLE FOURCHE",
+      "site_name": "Belle Fourche",
+      "lat": 44.6731329,
+      "lon": -103.8517342,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "CENTRAL FARMERS COOPERATIVE",
+      "dba": null,
+      "location_raw": "MONTROSE",
+      "site_name": "Montrose",
+      "lat": 43.698594,
+      "lon": -97.183948,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CENTRAL FARMERS COOPERATIVE",
+      "dba": null,
+      "location_raw": "SPRINGFIELD",
+      "site_name": "Springfield",
+      "lat": 42.8541658,
+      "lon": -97.8972907,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CENTRAL FARMERS COOPERATIVE",
+      "dba": null,
+      "location_raw": "TYNDALL",
+      "site_name": "Tyndall",
+      "lat": 42.9933297,
+      "lon": -97.8628464,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "BALTIC",
+      "site_name": "Baltic",
+      "lat": 43.760461,
+      "lon": -96.7404105,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "BLUNT",
+      "site_name": "Blunt",
+      "lat": 44.5130395,
+      "lon": -99.9859665,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "BRANDON",
+      "site_name": "Brandon",
+      "lat": 43.5909294,
+      "lon": -96.5874544,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "CANTON",
+      "site_name": "Canton",
+      "lat": 43.3009156,
+      "lon": -96.5926411,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "CHAMBERLAIN",
+      "site_name": "Chamberlain",
+      "lat": 43.8109313,
+      "lon": -99.330243,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "CLAIRE CITY",
+      "site_name": "Claire City",
+      "lat": 45.8571812,
+      "lon": -97.1036974,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "CORSICA",
+      "site_name": "Corsica",
+      "lat": 43.425268,
+      "lon": -98.407302,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "DUPREE",
+      "site_name": "Dupree",
+      "lat": 45.047482,
+      "lon": -101.60099,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "ELKTON",
+      "site_name": "Elkton",
+      "lat": 44.236079,
+      "lon": -96.481155,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "FAIRFAX",
+      "site_name": "Fairfax",
+      "lat": 43.027497,
+      "lon": -98.8884228,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "GETTYSBURG",
+      "site_name": "Gettysburg",
+      "lat": 45.011647,
+      "lon": -99.955673,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "ISABEL",
+      "site_name": "Isabel",
+      "lat": 45.3941475,
+      "lon": -101.429593,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "KADOKA",
+      "site_name": "Kadoka",
+      "lat": 43.833882,
+      "lon": -101.509866,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "LEMMON",
+      "site_name": "Lemmon",
+      "lat": 45.940834,
+      "lon": -102.1593201,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "MITCHELL",
+      "site_name": "Mitchell",
+      "lat": 43.70953,
+      "lon": -98.025379,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "ONIDA",
+      "site_name": "Onida",
+      "lat": 44.7056399,
+      "lon": -100.0654723,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "PHILIP",
+      "site_name": "Philip",
+      "lat": 44.039433,
+      "lon": -101.665144,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "PIERRE",
+      "site_name": "Pierre",
+      "lat": 44.3683644,
+      "lon": -100.351136,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "SELBY",
+      "site_name": "Selby",
+      "lat": 45.506379,
+      "lon": -100.032066,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "WAGNER",
+      "site_name": "Wagner",
+      "lat": 43.079716,
+      "lon": -98.293134,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "WILMONT",
+      "site_name": "Wilmont",
+      "lat": null,
+      "lon": null,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "WINNER",
+      "site_name": "Winner",
+      "lat": 43.376667,
+      "lon": -99.859007,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CHS INC",
+      "dba": null,
+      "location_raw": "WORTHING",
+      "site_name": "Worthing",
+      "lat": 43.329148,
+      "lon": -96.762826,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "COOPERATIVE FARMERS ELEVATOR",
+      "dba": null,
+      "location_raw": "HUDSON",
+      "site_name": "Hudson",
+      "lat": 43.130193,
+      "lon": -96.454281,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "CORONA GRAIN & FEED CO. INC",
+      "dba": null,
+      "location_raw": "CORONA",
+      "site_name": "Corona",
+      "lat": 45.3326722,
+      "lon": -96.7645801,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA AG-PRO, LLC",
+      "dba": null,
+      "location_raw": "BROOKINGS",
+      "site_name": "Brookings",
+      "lat": 44.311461,
+      "lon": -96.79844,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "DAKOTA ETHANOL LLC",
+      "dba": null,
+      "location_raw": "WENTWORTH",
+      "site_name": "Wentworth",
+      "lat": 43.997195,
+      "lon": -96.964224,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA GROWERS COOP",
+      "dba": null,
+      "location_raw": "COLTON",
+      "site_name": "Colton",
+      "lat": 43.7868363,
+      "lon": -96.9273251,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA GROWERS COOP",
+      "dba": null,
+      "location_raw": "HARTFORD",
+      "site_name": "Hartford",
+      "lat": 43.6225937,
+      "lon": -96.9458791,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA GROWERS COOP",
+      "dba": null,
+      "location_raw": "PLANKINTON",
+      "site_name": "Plankinton",
+      "lat": 43.714461,
+      "lon": -98.485005,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA MILL & GRAIN INC",
+      "dba": null,
+      "location_raw": "BELLE FOURCHE",
+      "site_name": "Belle Fourche",
+      "lat": 44.6731329,
+      "lon": -103.8517342,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA MILL & GRAIN INC",
+      "dba": null,
+      "location_raw": "FORT PIERRE",
+      "site_name": "Fort Pierre",
+      "lat": 44.35352,
+      "lon": -100.373824,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA MILL & GRAIN INC",
+      "dba": null,
+      "location_raw": "HIGHMORE",
+      "site_name": "Highmore",
+      "lat": 44.521373,
+      "lon": -99.441501,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA MILL & GRAIN INC",
+      "dba": null,
+      "location_raw": "MIDLAND",
+      "site_name": "Midland",
+      "lat": 44.071654,
+      "lon": -101.155418,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA MILL & GRAIN INC",
+      "dba": null,
+      "location_raw": "PHILIP",
+      "site_name": "Philip",
+      "lat": 44.039433,
+      "lon": -101.665144,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA MILL & GRAIN INC",
+      "dba": null,
+      "location_raw": "PRESHO",
+      "site_name": "Presho",
+      "lat": 43.909712,
+      "lon": -100.058734,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA MILL & GRAIN INC",
+      "dba": null,
+      "location_raw": "PRESHO TERMINAL",
+      "site_name": "Presho",
+      "lat": 43.909712,
+      "lon": -100.058734,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA MILL & GRAIN INC",
+      "dba": null,
+      "location_raw": "RAPID CITY",
+      "site_name": "Rapid City",
+      "lat": 44.0806041,
+      "lon": -103.228023,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA MILL & GRAIN INC",
+      "dba": null,
+      "location_raw": "WALL",
+      "site_name": "Wall",
+      "lat": 43.992421,
+      "lon": -102.239981,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTA PLAINS FEED & GRAIN, LLC",
+      "dba": null,
+      "location_raw": "HECLA",
+      "site_name": "Hecla",
+      "lat": 45.883022,
+      "lon": -98.152047,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTALAND BIRD SEED CO. LLP",
+      "dba": null,
+      "location_raw": "VIVIAN",
+      "site_name": "Vivian",
+      "lat": 43.926951,
+      "lon": -100.3020925,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTALAND FEEDS, LLC",
+      "dba": null,
+      "location_raw": "CAVOUR",
+      "site_name": "Cavour",
+      "lat": 44.36998,
+      "lon": -98.037866,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DAKOTALAND FEEDS, LLC",
+      "dba": null,
+      "location_raw": "KENNEBEC",
+      "site_name": "Kennebec",
+      "lat": 43.903602,
+      "lon": -99.861783,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DELL RAPIDS COOPERATIVE GRAIN",
+      "dba": null,
+      "location_raw": "DELL RAPIDS",
+      "site_name": "Dell Rapids",
+      "lat": 43.8231502,
+      "lon": -96.7127104,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DIEDRICH BROTHERS, INC.",
+      "dba": null,
+      "location_raw": "ELKTON",
+      "site_name": "Elkton",
+      "lat": 44.236079,
+      "lon": -96.481155,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "DONNELLY GRAIN, INC",
+      "dba": null,
+      "location_raw": "ELK POINT",
+      "site_name": "Elk Point",
+      "lat": 42.686532,
+      "lon": -96.6829215,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "DOUGLAS FEED MILL INC",
+      "dba": null,
+      "location_raw": "ARMOUR",
+      "site_name": "Armour",
+      "lat": 43.318601,
+      "lon": -98.346746,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "EAGLE BUTTE COOPERATIVE ASSOCIATION",
+      "dba": null,
+      "location_raw": "EAGLE BUTTE",
+      "site_name": "Eagle Butte",
+      "lat": 45.000375,
+      "lon": -101.234324,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "ELEVATE AGRONOMICS INC",
+      "dba": null,
+      "location_raw": "WINNER",
+      "site_name": "Winner",
+      "lat": 43.376667,
+      "lon": -99.859007,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "ESTELLINE COOP GRAIN",
+      "dba": null,
+      "location_raw": "ESTELLINE",
+      "site_name": "Estelline",
+      "lat": 44.574688,
+      "lon": -96.902284,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FARMERS COOPERATIVE ELEVATOR COMPANY-ROSHOLT",
+      "dba": null,
+      "location_raw": "ROSHOLT",
+      "site_name": "Rosholt",
+      "lat": 45.866626,
+      "lon": -96.731463,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FARMERS COOPERATIVE SOCIETY",
+      "dba": null,
+      "location_raw": "ALCESTER",
+      "site_name": "Alcester",
+      "lat": 43.0215022,
+      "lon": -96.6308289,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FARMERS COOPERATIVE SOCIETY",
+      "dba": null,
+      "location_raw": "BERESFORD",
+      "site_name": "Beresford",
+      "lat": 43.0806132,
+      "lon": -96.7742341,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FARMERS COOPERATIVE SOCIETY",
+      "dba": null,
+      "location_raw": "WORTHING",
+      "site_name": "Worthing",
+      "lat": 43.329148,
+      "lon": -96.762826,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FARMERS ELEVATOR COMPANY OF FORESTBURG",
+      "dba": null,
+      "location_raw": "ARTESIAN",
+      "site_name": "Artesian",
+      "lat": 44.009147,
+      "lon": -97.920914,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FARMERS ELEVATOR COMPANY OF HUMBOLDT",
+      "dba": null,
+      "location_raw": "HUMBOLDT",
+      "site_name": "Humboldt",
+      "lat": 43.645256,
+      "lon": -97.073947,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FARMERS ELEVATOR COMPANY OF PLATTE",
+      "dba": null,
+      "location_raw": "PLATTE",
+      "site_name": "Platte",
+      "lat": 43.38694,
+      "lon": -98.84453,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FARMERS OIL COMPANY",
+      "dba": null,
+      "location_raw": "ORIENT",
+      "site_name": "Orient",
+      "lat": 44.9002537,
+      "lon": -99.0892738,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "FAULKTON GRAIN & FEED INC",
+      "dba": null,
+      "location_raw": "FAULKTON",
+      "site_name": "Faulkton",
+      "lat": 45.034974,
+      "lon": -99.123998,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FMG FEED & SEED, LLC",
+      "dba": "NEW UNDERWOOD AG SUPPLY",
+      "location_raw": "NEW UNDERWOOD",
+      "site_name": "New Underwood",
+      "lat": 44.09332,
+      "lon": -102.836282,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "FOOTHILLS SEED INC",
+      "dba": null,
+      "location_raw": "STURGIS",
+      "site_name": "Sturgis",
+      "lat": 44.414477,
+      "lon": -103.509139,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "FOUSEK FARMS & TRUCKING, LLC",
+      "dba": null,
+      "location_raw": "ARMOUR",
+      "site_name": "Armour",
+      "lat": 43.318601,
+      "lon": -98.346746,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FOUSEK GRAINS LLC",
+      "dba": null,
+      "location_raw": "WAGNER",
+      "site_name": "Wagner",
+      "lat": 43.079716,
+      "lon": -98.293134,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FREDERICK FARMERS ELEVATOR COOPERATIVE",
+      "dba": null,
+      "location_raw": "FREDERICK",
+      "site_name": "Frederick",
+      "lat": 45.832474,
+      "lon": -98.506209,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FREMAR, LLC",
+      "dba": null,
+      "location_raw": "CANOVA",
+      "site_name": "Canova",
+      "lat": 43.880934,
+      "lon": -97.50407,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FREMAR, LLC",
+      "dba": null,
+      "location_raw": "DIMOCK",
+      "site_name": "Dimock",
+      "lat": 43.474152,
+      "lon": -97.985628,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FREMAR, LLC",
+      "dba": null,
+      "location_raw": "FREEMAN",
+      "site_name": "Freeman",
+      "lat": 43.352487,
+      "lon": -97.437286,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FREMAR, LLC",
+      "dba": null,
+      "location_raw": "LYONS",
+      "site_name": "Lyons",
+      "lat": 43.7269329,
+      "lon": -96.8661686,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FREMAR, LLC",
+      "dba": null,
+      "location_raw": "MARION TERMINAL",
+      "site_name": "Marion",
+      "lat": 43.4230803,
+      "lon": -97.2603955,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FREMAR, LLC",
+      "dba": null,
+      "location_raw": "MT VERNON",
+      "site_name": "Mt Vernon",
+      "lat": 43.710542,
+      "lon": -98.260359,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FREMAR, LLC",
+      "dba": null,
+      "location_raw": "SALEM",
+      "site_name": "Salem",
+      "lat": 43.724146,
+      "lon": -97.388953,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FREMAR, LLC",
+      "dba": null,
+      "location_raw": "VIBORG",
+      "site_name": "Viborg",
+      "lat": 43.170266,
+      "lon": -97.081441,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "FULL CIRCLE AG",
+      "dba": null,
+      "location_raw": "BRITTON",
+      "site_name": "Britton",
+      "lat": 45.7917043,
+      "lon": -97.7496136,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "GEDDES FARMERS COOPERATIVE",
+      "dba": null,
+      "location_raw": "GEDDES",
+      "site_name": "Geddes",
+      "lat": 43.253604,
+      "lon": -98.69536,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "GLACIAL LAKES CORN PROCESSORS & ABERDEEN ENERGY LLC",
+      "dba": "GLACIAL LAKES ENERGY, LLC - MINA, SD",
+      "location_raw": "MINA",
+      "site_name": "Mina",
+      "lat": 45.4383539,
+      "lon": -98.7560313,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "GLACIAL LAKES CORN PROCESSORS & GLACIAL LAKES ENERGY LLC",
+      "dba": "GLACIAL LAKES ENERGY, LLC - WATERTOWN, SD",
+      "location_raw": "WATERTOWN",
+      "site_name": "Watertown",
+      "lat": 44.899211,
+      "lon": -97.115289,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "GLACIAL LAKES CORN PROCESSORS & HUB CITY ENERGY, LLC",
+      "dba": "GLACIAL LAKES ENERGY, LLC-ABERDEEN, SD",
+      "location_raw": "ABERDEEN",
+      "site_name": "Aberdeen",
+      "lat": 45.4649805,
+      "lon": -98.487813,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "GLANZER TRUCKING LLC",
+      "dba": null,
+      "location_raw": "BRIDGEWATER",
+      "site_name": "Bridgewater",
+      "lat": 43.550887,
+      "lon": -97.5025664,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "GLOBAL HARVEST FOODS, LLC",
+      "dba": "GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+      "location_raw": "HARROLD",
+      "site_name": "Harrold",
+      "lat": 44.524218,
+      "lon": -99.739129,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "GLOBAL HARVEST FOODS, LLC",
+      "dba": "GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+      "location_raw": "MIDLAND",
+      "site_name": "Midland",
+      "lat": 44.071654,
+      "lon": -101.155418,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "GLOBAL HARVEST FOODS, LLC",
+      "dba": "GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+      "location_raw": "MILLER",
+      "site_name": "Miller",
+      "lat": 44.518315,
+      "lon": -98.988434,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "GLOBAL HARVEST FOODS, LLC",
+      "dba": "GLOBAL HARVEST FOODS AND PERFORMANCE SEED",
+      "location_raw": "ROSCOE",
+      "site_name": "Roscoe",
+      "lat": 45.448606,
+      "lon": -99.338513,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "GROWMARK INC",
+      "dba": "NEW CENTURY FS",
+      "location_raw": "YANKTON",
+      "site_name": "Yankton",
+      "lat": 42.8712938,
+      "lon": -97.3967011,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "HAMLIN COUNTY FARMERS COOP",
+      "dba": null,
+      "location_raw": "HAYTI",
+      "site_name": "Hayti",
+      "lat": 44.657187,
+      "lon": -97.205073,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "HAMLIN COUNTY FARMERS COOP",
+      "dba": null,
+      "location_raw": "HAZEL",
+      "site_name": "Hazel",
+      "lat": 44.7598851,
+      "lon": -97.3796098,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "HEMMER GRAIN, LLC",
+      "dba": null,
+      "location_raw": "DELL RAPIDS",
+      "site_name": "Dell Rapids",
+      "lat": 43.8231502,
+      "lon": -96.7127104,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "HERBERT GOSSEL & SONS",
+      "dba": "KIMBALL GRAIN CO",
+      "location_raw": "KIMBALL",
+      "site_name": "Kimball",
+      "lat": 43.746665,
+      "lon": -98.958426,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "HESCO GRAINS LLC",
+      "dba": null,
+      "location_raw": "WATERTOWN",
+      "site_name": "Watertown",
+      "lat": 44.899211,
+      "lon": -97.115289,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "HIGH PLAINS PROCESSING LLC",
+      "dba": null,
+      "location_raw": "MITCHELL",
+      "site_name": "Mitchell",
+      "lat": 43.70953,
+      "lon": -98.025379,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "HOVEN EQUITY EXCHANGE",
+      "dba": null,
+      "location_raw": "HOVEN",
+      "site_name": "Hoven",
+      "lat": 45.243594,
+      "lon": -99.777061,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "HOWARD FARMERS COOPERATIVE ASSOCIATION",
+      "dba": null,
+      "location_raw": "HOWARD",
+      "site_name": "Howard",
+      "lat": 44.010807,
+      "lon": -97.526736,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "HOWE SEEDS INC",
+      "dba": null,
+      "location_raw": "MCLAUGHLIN",
+      "site_name": "McLaughlin",
+      "lat": 45.814443,
+      "lon": -100.810411,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "JOHNSON FEED INC",
+      "dba": null,
+      "location_raw": "CANTON",
+      "site_name": "Canton",
+      "lat": 43.3009156,
+      "lon": -96.5926411,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "KAISER TRUCKING INC",
+      "dba": null,
+      "location_raw": "WINNER",
+      "site_name": "Winner",
+      "lat": 43.376667,
+      "lon": -99.859007,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "KAYLOR AGRISERVICES INC",
+      "dba": null,
+      "location_raw": "KAYLOR",
+      "site_name": "Kaylor",
+      "lat": 43.1898094,
+      "lon": -97.8394956,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "KAYLOR AGRISERVICES INC",
+      "dba": null,
+      "location_raw": "PARKER",
+      "site_name": "Parker",
+      "lat": 43.397483,
+      "lon": -97.136445,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "KAYLOR AGRISERVICES INC",
+      "dba": null,
+      "location_raw": "PARKSTON",
+      "site_name": "Parkston",
+      "lat": 43.395007,
+      "lon": -97.984421,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "KAYLOR AGRISERVICES INC",
+      "dba": null,
+      "location_raw": "TABOR",
+      "site_name": "Tabor",
+      "lat": 42.9486088,
+      "lon": -97.658954,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LABOLT FARMERS GRAIN COMPANY",
+      "dba": null,
+      "location_raw": "LABOLT",
+      "site_name": "Labolt",
+      "lat": 45.0507982,
+      "lon": -96.6767275,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LABOLT FARMERS GRAIN COMPANY",
+      "dba": null,
+      "location_raw": "SOUTH SHORE",
+      "site_name": "South Shore",
+      "lat": 45.105798,
+      "lon": -96.928682,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LABOLT FARMERS GRAIN COMPANY",
+      "dba": null,
+      "location_raw": "WAUBAY",
+      "site_name": "Waubay",
+      "lat": 45.331904,
+      "lon": -97.305085,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LABOLT FARMERS GRAIN COMPANY",
+      "dba": null,
+      "location_raw": "WAVERLY",
+      "site_name": "Waverly",
+      "lat": 44.9982927,
+      "lon": -96.9729558,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LAKE ANDES FARMERS COOPERATIVE CO",
+      "dba": null,
+      "location_raw": "LAKE ANDES",
+      "site_name": "Lake Andes",
+      "lat": 43.156382,
+      "lon": -98.54147,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LAKE NORDEN FARMERS ELEVATOR CO",
+      "dba": null,
+      "location_raw": "LAKE NORDEN",
+      "site_name": "Lake Norden",
+      "lat": 44.580522,
+      "lon": -97.209238,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LEBER AG SERVICES LLC",
+      "dba": null,
+      "location_raw": "VALE",
+      "site_name": "Vale",
+      "lat": 44.6214104,
+      "lon": -103.4020682,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "LEGACY COOPERATIVE",
+      "dba": null,
+      "location_raw": "BATESLAND",
+      "site_name": "Batesland",
+      "lat": 43.127384,
+      "lon": -102.1018507,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LEGACY COOPERATIVE",
+      "dba": null,
+      "location_raw": "SWETT",
+      "site_name": "Swett",
+      "lat": 43.1733207,
+      "lon": -101.9631769,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LESTERVILLE FEED & GRAIN INC",
+      "dba": null,
+      "location_raw": "LESTERVILLE",
+      "site_name": "Lesterville",
+      "lat": 43.0382381,
+      "lon": -97.5940123,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LESTERVILLE FEED & GRAIN INC",
+      "dba": null,
+      "location_raw": "SPRINGFIELD",
+      "site_name": "Springfield",
+      "lat": 42.8541658,
+      "lon": -97.8972907,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "LIVESTOCK SPECIALISTS INC",
+      "dba": null,
+      "location_raw": "ABERDEEN",
+      "site_name": "Aberdeen",
+      "lat": 45.4649805,
+      "lon": -98.487813,
+      "permit_type": "S",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "LW SALES, INC.",
+      "dba": null,
+      "location_raw": "GROTON",
+      "site_name": "Groton",
+      "lat": 45.447313,
+      "lon": -98.098779,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "MADISON FARMERS ELEVATOR COMPANY",
+      "dba": null,
+      "location_raw": "MADISON",
+      "site_name": "Madison",
+      "lat": 44.006085,
+      "lon": -97.11395,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "MADISON FARMERS ELEVATOR COMPANY",
+      "dba": null,
+      "location_raw": "RAMONA",
+      "site_name": "Ramona",
+      "lat": 44.119417,
+      "lon": -97.216453,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "MILLBORN SEEDS INC",
+      "dba": "MILLBORN SEEDS/MILLBORN",
+      "location_raw": "BROOKINGS",
+      "site_name": "Brookings",
+      "lat": 44.311461,
+      "lon": -96.79844,
+      "permit_type": "B",
+      "permit_class": "A"
+    },
+    {
+      "licensee": "MILLBORN SEEDS INC",
+      "dba": "MILLBORN SEEDS/MILLBORN",
+      "location_raw": "SHERMAN",
+      "site_name": "Sherman",
+      "lat": 43.7591386,
+      "lon": -96.4761531,
+      "permit_type": "B",
+      "permit_class": "A"
+    },
+    {
+      "licensee": "MILLS & MILLER INC",
+      "dba": null,
+      "location_raw": "BRANDON",
+      "site_name": "Brandon",
+      "lat": 43.5909294,
+      "lon": -96.5874544,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "NATURAL DAKOTA SOY LLC",
+      "dba": null,
+      "location_raw": "ABERDEEN",
+      "site_name": "Aberdeen",
+      "lat": 45.4649805,
+      "lon": -98.487813,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "NUGEN ENERGY, LLC",
+      "dba": null,
+      "location_raw": "MARION",
+      "site_name": "Marion",
+      "lat": 43.4230803,
+      "lon": -97.2603955,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "NUSEED NUTRITIONAL US INC",
+      "dba": null,
+      "location_raw": "BRISTOL",
+      "site_name": "Bristol",
+      "lat": 45.3455765,
+      "lon": -97.7498368,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "NUSEED NUTRITIONAL US INC",
+      "dba": null,
+      "location_raw": "CLARK",
+      "site_name": "Clark",
+      "lat": 44.8684319,
+      "lon": -97.7431382,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "OAHE GRAIN CORPORATION",
+      "dba": null,
+      "location_raw": "ONIDA",
+      "site_name": "Onida",
+      "lat": 44.7056399,
+      "lon": -100.0654723,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "ORGANIC TRADE SOLUTIONS INC",
+      "dba": null,
+      "location_raw": "WATERTOWN",
+      "site_name": "Watertown",
+      "lat": 44.899211,
+      "lon": -97.115289,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "PHARMCO INDUSTRIES, INC",
+      "dba": null,
+      "location_raw": "CHAMBERLAIN",
+      "site_name": "Chamberlain",
+      "lat": 43.8109313,
+      "lon": -99.330243,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PHARMCO INDUSTRIES, INC",
+      "dba": null,
+      "location_raw": "KIMBALL (PARAGON)",
+      "site_name": "Kimball",
+      "lat": 43.746665,
+      "lon": -98.958426,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PHARMCO INDUSTRIES, INC",
+      "dba": null,
+      "location_raw": "PLATTE",
+      "site_name": "Platte",
+      "lat": 43.38694,
+      "lon": -98.84453,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PHARMCO INDUSTRIES, INC",
+      "dba": null,
+      "location_raw": "WINNER",
+      "site_name": "Winner",
+      "lat": 43.376667,
+      "lon": -99.859007,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "POET GRAIN, LLC",
+      "dba": null,
+      "location_raw": "BIG STONE CITY",
+      "site_name": "Big Stone City",
+      "lat": 45.291632,
+      "lon": -96.462834,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "POET GRAIN, LLC",
+      "dba": null,
+      "location_raw": "CHANCELLOR",
+      "site_name": "Chancellor",
+      "lat": 43.372118,
+      "lon": -96.987179,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "POET GRAIN, LLC",
+      "dba": null,
+      "location_raw": "GROTON",
+      "site_name": "Groton",
+      "lat": 45.447313,
+      "lon": -98.098779,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "POET GRAIN, LLC",
+      "dba": null,
+      "location_raw": "HUDSON",
+      "site_name": "Hudson",
+      "lat": 43.130193,
+      "lon": -96.454281,
+      "permit_type": "W",
+      "permit_class": null
+    },
+    {
+      "licensee": "POET GRAIN, LLC",
+      "dba": null,
+      "location_raw": "HUDSON",
+      "site_name": "Hudson",
+      "lat": 43.130193,
+      "lon": -96.454281,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "POET GRAIN, LLC",
+      "dba": null,
+      "location_raw": "MITCHELL",
+      "site_name": "Mitchell",
+      "lat": 43.70953,
+      "lon": -98.025379,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "POET GRAIN, LLC",
+      "dba": null,
+      "location_raw": "SCOTLAND",
+      "site_name": "Scotland",
+      "lat": 43.149715,
+      "lon": -97.717567,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE AG PARTNERS",
+      "dba": null,
+      "location_raw": "ARLINGTON",
+      "site_name": "Arlington",
+      "lat": 44.364413,
+      "lon": -97.133121,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE AG PARTNERS",
+      "dba": null,
+      "location_raw": "BADGER",
+      "site_name": "Badger",
+      "lat": 44.485245,
+      "lon": -97.204792,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE AG PARTNERS",
+      "dba": null,
+      "location_raw": "BANCROFT",
+      "site_name": "Bancroft",
+      "lat": 44.488028,
+      "lon": -97.7500834,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE AG PARTNERS",
+      "dba": null,
+      "location_raw": "CARTHAGE",
+      "site_name": "Carthage",
+      "lat": 44.171085,
+      "lon": -97.716466,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE AG PARTNERS",
+      "dba": null,
+      "location_raw": "DE SMET",
+      "site_name": "De Smet",
+      "lat": 44.38747,
+      "lon": -97.550354,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE AG PARTNERS",
+      "dba": null,
+      "location_raw": "LAKE PRESTON",
+      "site_name": "Lake Preston",
+      "lat": 44.3635527,
+      "lon": -97.376363,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE AG PARTNERS",
+      "dba": null,
+      "location_raw": "OLDHAM",
+      "site_name": "Oldham",
+      "lat": 44.2268452,
+      "lon": -97.307776,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE GRAIN PARTNERS LLC",
+      "dba": null,
+      "location_raw": "HARROLD EAST",
+      "site_name": "Harrold East",
+      "lat": null,
+      "lon": null,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE GRAIN PARTNERS LLC",
+      "dba": null,
+      "location_raw": "HARROLD WEST",
+      "site_name": "Harrold West",
+      "lat": null,
+      "lon": null,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE GRAIN PARTNERS LLC",
+      "dba": null,
+      "location_raw": "HITCHCOCK-TULARE",
+      "site_name": "Hitchcock",
+      "lat": 44.629702,
+      "lon": -98.4095385,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE GRAIN PARTNERS LLC",
+      "dba": null,
+      "location_raw": "MILLER",
+      "site_name": "Miller",
+      "lat": 44.518315,
+      "lon": -98.988434,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "PRAIRIE QUEEN MILL, LLC",
+      "dba": null,
+      "location_raw": "NUNDA",
+      "site_name": "Nunda",
+      "lat": 44.1621934,
+      "lon": -97.0189491,
+      "permit_type": "S",
+      "permit_class": "A"
+    },
+    {
+      "licensee": "PRANGER'S FEED MILL, INC",
+      "dba": null,
+      "location_raw": "PLATTE",
+      "site_name": "Platte",
+      "lat": 43.38694,
+      "lon": -98.84453,
+      "permit_type": "S",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "PREMIER AG LLC",
+      "dba": null,
+      "location_raw": "COLOME",
+      "site_name": "Colome",
+      "lat": 43.260557,
+      "lon": -99.715113,
+      "permit_type": "S",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "PRO HAUL LLC",
+      "dba": null,
+      "location_raw": "WOONSOCKET",
+      "site_name": "Woonsocket",
+      "lat": 44.053598,
+      "lon": -98.275643,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "RALPH'S FEED, INC",
+      "dba": null,
+      "location_raw": "FREEMAN",
+      "site_name": "Freeman",
+      "lat": 43.352487,
+      "lon": -97.437286,
+      "permit_type": "S",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "RANDAL HUOT",
+      "dba": null,
+      "location_raw": "CENTERVILLE",
+      "site_name": "Centerville",
+      "lat": 43.1169692,
+      "lon": -96.9610032,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "RED HORSE SEED PRODUCTION INC",
+      "dba": "DOMESTIC ELEVATOR",
+      "location_raw": "MADISON",
+      "site_name": "Madison",
+      "lat": 44.006085,
+      "lon": -97.11395,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "RED RIVER ENERGY LLC",
+      "dba": null,
+      "location_raw": "ROSHOLT",
+      "site_name": "Rosholt",
+      "lat": 45.866626,
+      "lon": -96.731463,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "REVILLO FARMERS ELEVATOR",
+      "dba": null,
+      "location_raw": "REVILLO",
+      "site_name": "Revillo",
+      "lat": 45.016631,
+      "lon": -96.571168,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "RING-NECK ENERGY & FEED, LLC",
+      "dba": "RINGNECK ENERGY LLC",
+      "location_raw": "ONIDA",
+      "site_name": "Onida",
+      "lat": 44.7056399,
+      "lon": -100.0654723,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "ROLLING PRAIRIE GRAIN COMPANY INC",
+      "dba": null,
+      "location_raw": "SIOUX FALLS",
+      "site_name": "Sioux Falls",
+      "lat": 43.5476008,
+      "lon": -96.7293629,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "SEED EXCHANGE, LLC",
+      "dba": null,
+      "location_raw": "PLATTE",
+      "site_name": "Platte",
+      "lat": 43.38694,
+      "lon": -98.84453,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "SEXAUER SEED CO. LLC",
+      "dba": null,
+      "location_raw": "WATERTOWN",
+      "site_name": "Watertown",
+      "lat": 44.899211,
+      "lon": -97.115289,
+      "permit_type": "B",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "SINAI COOPERATIVE ELEVATOR COMPANY",
+      "dba": null,
+      "location_raw": "SINAI",
+      "site_name": "Sinai",
+      "lat": 44.244415,
+      "lon": -97.040895,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "SIOUX NATION, LLC",
+      "dba": null,
+      "location_raw": "FORT PIERRE",
+      "site_name": "Fort Pierre",
+      "lat": 44.35352,
+      "lon": -100.373824,
+      "permit_type": "S",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "SOUTH DAKOTA HUTTERIAN CO-OPERATIVE",
+      "dba": null,
+      "location_raw": "ABERDEEN",
+      "site_name": "Aberdeen",
+      "lat": 45.4649805,
+      "lon": -98.487813,
+      "permit_type": "B",
+      "permit_class": "A"
+    },
+    {
+      "licensee": "SOUTH DAKOTA SOYBEAN PROCESSORS, LLC",
+      "dba": null,
+      "location_raw": "ST. LAWRENCE",
+      "site_name": "St. Lawrence",
+      "lat": 44.5177594,
+      "lon": -98.9378777,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "SOUTH DAKOTA SOYBEAN PROCESSORS, LLC",
+      "dba": null,
+      "location_raw": "VOLGA",
+      "site_name": "Volga",
+      "lat": 44.32358,
+      "lon": -96.926448,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "SOUTHEAST FARMERS COOP",
+      "dba": null,
+      "location_raw": "BERESFORD",
+      "site_name": "Beresford",
+      "lat": 43.0806132,
+      "lon": -96.7742341,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "SOUTHEAST FARMERS COOP",
+      "dba": null,
+      "location_raw": "CENTERVILLE",
+      "site_name": "Centerville",
+      "lat": 43.1169692,
+      "lon": -96.9610032,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "SOUTHEAST FARMERS COOP",
+      "dba": null,
+      "location_raw": "ELK POINT",
+      "site_name": "Elk Point",
+      "lat": 42.686532,
+      "lon": -96.6829215,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "SOUTHEAST FARMERS COOP",
+      "dba": null,
+      "location_raw": "MECKLING",
+      "site_name": "Meckling",
+      "lat": 42.8424963,
+      "lon": -97.0694924,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "STAN'S INC",
+      "dba": null,
+      "location_raw": "ALPENA",
+      "site_name": "Alpena",
+      "lat": 44.181377,
+      "lon": -98.365646,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "STENGEL GRAIN PROCESSING LLC",
+      "dba": null,
+      "location_raw": "MILBANK",
+      "site_name": "Milbank",
+      "lat": 45.219131,
+      "lon": -96.635617,
+      "permit_type": "S",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "STICKNEY COOPERATIVE ELEVATOR ASSOCIATION",
+      "dba": null,
+      "location_raw": "STICKNEY",
+      "site_name": "Stickney",
+      "lat": 43.589156,
+      "lon": -98.437305,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "SUNBIRD, INC",
+      "dba": null,
+      "location_raw": "HURON",
+      "site_name": "Huron",
+      "lat": 44.36308,
+      "lon": -98.214388,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "SUNBIRD, INC",
+      "dba": null,
+      "location_raw": "REDFIELD",
+      "site_name": "Redfield",
+      "lat": 44.87581,
+      "lon": -98.518706,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "THORSTENSON COMMODITIES LLC",
+      "dba": null,
+      "location_raw": "MOBRIDGE",
+      "site_name": "Mobridge",
+      "lat": 45.537216,
+      "lon": -100.427913,
+      "permit_type": "B",
+      "permit_class": "A"
+    },
+    {
+      "licensee": "VALERO GRAIN MARKETING LLC",
+      "dba": null,
+      "location_raw": "AURORA",
+      "site_name": "Aurora",
+      "lat": 43.6963371,
+      "lon": -98.5722461,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "VALLEY SPRINGS FARMERS COOP",
+      "dba": null,
+      "location_raw": "VALLEY SPRINGS",
+      "site_name": "Valley Springs",
+      "lat": 43.582473,
+      "lon": -96.467819,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "VOLGA AG CENTER INC",
+      "dba": null,
+      "location_raw": "VOLGA",
+      "site_name": "Volga",
+      "lat": 44.32358,
+      "lon": -96.926448,
+      "permit_type": "S",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "WESTERN CONSOLIDATED COOPERATIVE",
+      "dba": null,
+      "location_raw": "TWIN BROOKS",
+      "site_name": "Twin Brooks",
+      "lat": 45.2057974,
+      "lon": -96.7795108,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "WHEATON-DUMONT COOPERATIVE",
+      "dba": null,
+      "location_raw": "BRITTON ELEVATOR",
+      "site_name": "Britton",
+      "lat": 45.7917043,
+      "lon": -97.7496136,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "WHEATON-DUMONT COOPERATIVE",
+      "dba": null,
+      "location_raw": "BRITTON SOUTH ELEVATOR",
+      "site_name": "Britton South",
+      "lat": 45.7917043,
+      "lon": -97.7496136,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "WHEATON-DUMONT COOPERATIVE",
+      "dba": null,
+      "location_raw": "SISSETON ELEVATOR",
+      "site_name": "Sisseton",
+      "lat": 45.664557,
+      "lon": -97.049791,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "WOONSOCKET ELEVATOR LLC",
+      "dba": "DAKOTA FEED & GRAIN",
+      "location_raw": "WOONSOCKET",
+      "site_name": "Woonsocket",
+      "lat": 44.053598,
+      "lon": -98.275643,
+      "permit_type": "S",
+      "permit_class": "B"
+    },
+    {
+      "licensee": "WORLD FOOD PROCESSING, LLC",
+      "dba": "PURIS",
+      "location_raw": "HARROLD",
+      "site_name": "Harrold",
+      "lat": 44.524218,
+      "lon": -99.739129,
+      "permit_type": "B",
+      "permit_class": "A+VCS"
+    },
+    {
+      "licensee": "YAGGIE'S, INC",
+      "dba": null,
+      "location_raw": "YANKTON",
+      "site_name": "Yankton",
+      "lat": 42.8712938,
+      "lon": -97.3967011,
+      "permit_type": "F",
+      "permit_class": "A+VCS"
+    }
+  ],
+  "geocode_failed": [
+    "Bowdle West",
+    "Grebner",
+    "Harrold East",
+    "Harrold West",
+    "West",
+    "Wilmont",
+    "Sun"
+  ],
+  "excluded_out_of_state_count": 117
+}

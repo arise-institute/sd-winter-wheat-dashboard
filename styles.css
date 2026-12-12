@@ -601,6 +601,12 @@ input[type="number"], input[type="search"], input[type="text"] {
 .footer { text-align: center; font-size: 12px; color: var(--text-muted); padding: 24px 0 32px; }
 .empty-msg { color: var(--text-muted); font-size: 13.5px; padding: 20px 0; }
 
+.market-ticker-card { padding-bottom: 6px; }
+#tvTickerContainer { min-height: 46px; }
+#marketMap { height: 420px; width: 100%; border-radius: 10px; margin-top: 10px; z-index: 0; }
+.market-elevator-row { margin-top: 8px; }
+.leaflet-popup-content { font-size: 12.5px; line-height: 1.5; }
+
 /* ============================================================
    Responsive: tablet & phone collapse the sidebar into a
    slide-out drawer, toggled by the hamburger button.

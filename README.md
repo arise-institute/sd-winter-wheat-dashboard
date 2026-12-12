@@ -290,7 +290,26 @@ heading-date/maturity records) or after any change to
     `disease_id_guide.json`'s `fungicide_efficacy_table_2018` remains
     unused by the UI (still marked `superseded_by_2024_guide`) now that
     Fungicides has its own 2026-sourced disease-efficacy table.
-- **Market Wheat** &mdash; placeholder; content/scope not yet decided.
+- **Market Wheat** &mdash; a live Kansas City HRW wheat futures ticker
+  (TradingView widget, `CBOT:KE1!` continuous contract) at the top, today's
+  USDA-reported HRW/HRS wheat bid tables by region, and a Leaflet/OpenStreetMap
+  map of every SD PUC-licensed grain buyer/warehouse. Search or use
+  geolocation to find elevators near you; clicking a pin shows the current
+  bid range for its nearest USDA reporting region.
+  - **No free per-elevator cash bid data exists**, so bids are regional, not
+    elevator-specific &mdash; every pin within ~85 miles of a region is
+    labeled with that region's bid as an approximation; elevators too far
+    from all 5 regions (e.g. West River, around Rapid City) say so instead
+    of guessing. Region assignment is this dashboard's own nearest-anchor
+    approximation (USDA doesn't publish a county-level crosswalk for its 5
+    named regions), not an official boundary.
+  - Data: `grain_bids.json` (USDA AMS / SD Dept. of Ag Market News, report
+    [AMS_3186](https://www.ams.usda.gov/mnreports/AMS_3186.pdf), parsed by
+    `scripts/parse_grain_bids.py`) refreshes automatically on a GitHub
+    Actions schedule (`.github/workflows/update-grain-bids.yml`, ~7-8am
+    Central most weekday mornings, not DST-adjusted). `sd_elevators.json`
+    (SD PUC licensed grain buyer/warehouse list, geocoded) is static and
+    updated manually as needed.
 - **Data Source** &mdash; a link to the SDSU Extension winter wheat variety
   trial results page.
 

@@ -1,0 +1,312 @@
+{
+  "report_date": "2026-12-11",
+  "fetched_at_utc": "2026-12-12T04:28:11.983422Z",
+  "source": "USDA AMS / SD Dept. of Ag Market News - South Dakota Daily Grain Bids (report 3186)",
+  "source_url": "https://www.ams.usda.gov/mnreports/AMS_3186.pdf",
+  "futures_settlements": [
+    {
+      "exchange": "CBOT",
+      "commodity": "Corn",
+      "contracts": [
+        {
+          "month": "Dec 26",
+          "price_cents_per_bu": 427.25
+        },
+        {
+          "month": "Mar 27",
+          "price_cents_per_bu": 444.0
+        },
+        {
+          "month": "May 27",
+          "price_cents_per_bu": 453.25
+        },
+        {
+          "month": "Jul 27",
+          "price_cents_per_bu": 461.0
+        },
+        {
+          "month": "Sep 27",
+          "price_cents_per_bu": 461.25
+        },
+        {
+          "month": "Dec 27",
+          "price_cents_per_bu": 476.75
+        },
+        {
+          "month": "Mar 28",
+          "price_cents_per_bu": 490.0
+        }
+      ]
+    },
+    {
+      "exchange": "CBOT",
+      "commodity": "Soybeans",
+      "contracts": [
+        {
+          "month": "Jan 27",
+          "price_cents_per_bu": 1264.25
+        },
+        {
+          "month": "Mar 27",
+          "price_cents_per_bu": 1261.25
+        },
+        {
+          "month": "May 27",
+          "price_cents_per_bu": 1263.0
+        },
+        {
+          "month": "Jul 27",
+          "price_cents_per_bu": 1263.5
+        },
+        {
+          "month": "Aug 27",
+          "price_cents_per_bu": 1241.0
+        },
+        {
+          "month": "Sep 27",
+          "price_cents_per_bu": 1203.5
+        },
+        {
+          "month": "Nov 27",
+          "price_cents_per_bu": 1198.0
+        }
+      ]
+    },
+    {
+      "exchange": "CBOT",
+      "commodity": "Wheat",
+      "contracts": [
+        {
+          "month": "Dec 26",
+          "price_cents_per_bu": 534.75
+        },
+        {
+          "month": "Mar 27",
+          "price_cents_per_bu": 560.25
+        },
+        {
+          "month": "May 27",
+          "price_cents_per_bu": 568.25
+        },
+        {
+          "month": "Jul 27",
+          "price_cents_per_bu": 577.25
+        },
+        {
+          "month": "Sep 27",
+          "price_cents_per_bu": 591.75
+        },
+        {
+          "month": "Dec 27",
+          "price_cents_per_bu": 611.5
+        },
+        {
+          "month": "Mar 28",
+          "price_cents_per_bu": 628.75
+        }
+      ]
+    },
+    {
+      "exchange": "CBOT",
+      "commodity": "White Oats",
+      "contracts": [
+        {
+          "month": "Dec 26",
+          "price_cents_per_bu": 350.25
+        },
+        {
+          "month": "Mar 27",
+          "price_cents_per_bu": 366.75
+        },
+        {
+          "month": "May 27",
+          "price_cents_per_bu": 374.75
+        },
+        {
+          "month": "Jul 27",
+          "price_cents_per_bu": 379.5
+        },
+        {
+          "month": "Sep 27",
+          "price_cents_per_bu": 384.25
+        },
+        {
+          "month": "Dec 27",
+          "price_cents_per_bu": 377.75
+        },
+        {
+          "month": "Mar 28",
+          "price_cents_per_bu": 371.0
+        }
+      ]
+    },
+    {
+      "exchange": "KCBT",
+      "commodity": "Wheat",
+      "contracts": [
+        {
+          "month": "Dec 26",
+          "price_cents_per_bu": 587.25
+        },
+        {
+          "month": "Mar 27",
+          "price_cents_per_bu": 606.25
+        },
+        {
+          "month": "May 27",
+          "price_cents_per_bu": 612.25
+        },
+        {
+          "month": "Jul 27",
+          "price_cents_per_bu": 616.75
+        },
+        {
+          "month": "Sep 27",
+          "price_cents_per_bu": 627.75
+        },
+        {
+          "month": "Dec 27",
+          "price_cents_per_bu": 643.75
+        },
+        {
+          "month": "Mar 28",
+          "price_cents_per_bu": 656.75
+        }
+      ]
+    },
+    {
+      "exchange": "MGE",
+      "commodity": "Wheat",
+      "contracts": [
+        {
+          "month": "Dec 26",
+          "price_cents_per_bu": 618.0
+        },
+        {
+          "month": "Mar 27",
+          "price_cents_per_bu": 624.5
+        },
+        {
+          "month": "May 27",
+          "price_cents_per_bu": 632.5
+        },
+        {
+          "month": "Jul 27",
+          "price_cents_per_bu": 642.0
+        },
+        {
+          "month": "Sep 27",
+          "price_cents_per_bu": 652.0
+        },
+        {
+          "month": "Dec 27",
+          "price_cents_per_bu": 669.0
+        },
+        {
+          "month": "Mar 28",
+          "price_cents_per_bu": 684.5
+        }
+      ]
+    }
+  ],
+  "hrw_wheat_bids": [
+    {
+      "region": "North Central",
+      "sale_type": "Bid",
+      "grade_or_protein": "Ordinary",
+      "basis": "-90.00H",
+      "basis_change": "UNCH",
+      "price_low": 5.1625,
+      "price_high": 5.1625,
+      "price_change": "DN 0.1225",
+      "average": 5.1625,
+      "year_ago": 4.1338
+    },
+    {
+      "region": "Northeast",
+      "sale_type": "Bid",
+      "grade_or_protein": "Ordinary",
+      "basis": "-150.00H to -95.00H",
+      "basis_change": "UNCH",
+      "price_low": 4.5625,
+      "price_high": 5.1125,
+      "price_change": "DN 0.1225",
+      "average": 4.8725,
+      "year_ago": 4.094
+    },
+    {
+      "region": "Central",
+      "sale_type": "Bid",
+      "grade_or_protein": "Ordinary",
+      "basis": "-100.00H to -90.00H",
+      "basis_change": "UNCH",
+      "price_low": 5.0625,
+      "price_high": 5.1625,
+      "price_change": "DN 0.1225",
+      "average": 5.1125,
+      "year_ago": 4.23
+    },
+    {
+      "region": "East Central",
+      "sale_type": "Bid",
+      "grade_or_protein": "Ordinary",
+      "basis": "-140.00H to -100.00H",
+      "basis_change": "UNCH",
+      "price_low": 4.6625,
+      "price_high": 5.0625,
+      "price_change": "DN 0.1225",
+      "average": 4.9125,
+      "year_ago": 4.04
+    }
+  ],
+  "hrs_wheat_bids": [
+    {
+      "region": "North Central",
+      "sale_type": "Bid",
+      "grade_or_protein": "14.0%",
+      "basis": "-65.00H to -55.00H",
+      "basis_change": "UNCH",
+      "price_low": 5.595,
+      "price_high": 5.695,
+      "price_change": "DN 0.0625",
+      "average": 5.625,
+      "year_ago": 5.0675
+    },
+    {
+      "region": "Northeast",
+      "sale_type": "Bid",
+      "grade_or_protein": "14.0%",
+      "basis": "-107.00H to -55.00H",
+      "basis_change": "UNCH",
+      "price_low": 5.175,
+      "price_high": 5.695,
+      "price_change": "DN 0.0625",
+      "average": 5.4888,
+      "year_ago": 5.0525
+    },
+    {
+      "region": "Central",
+      "sale_type": "Bid",
+      "grade_or_protein": "14.0%",
+      "basis": "-65.00H to -55.00H",
+      "basis_change": "UNCH",
+      "price_low": 5.595,
+      "price_high": 5.695,
+      "price_change": "DN 0.0625",
+      "average": 5.645,
+      "year_ago": 5.1075
+    },
+    {
+      "region": "East Central",
+      "sale_type": "Bid",
+      "grade_or_protein": "14.0%",
+      "basis": "-70.00H to -65.00H",
+      "basis_change": "UNCH",
+      "price_low": 5.545,
+      "price_high": 5.595,
+      "price_change": "DN 0.0625",
+      "average": 5.57,
+      "year_ago": 4.9075
+    }
+  ]
+}
