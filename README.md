@@ -232,6 +232,23 @@ heading-date/maturity records) or after any change to
     wheat-only diseases the 2026 guide doesn't cover: Tan Spot, root rots,
     Fusarium Head Blight, Loose Smut, Common Bunt, WSMV) -- into
     `etl/data/disease_id_guide.json`.
+  - Reference photos: 13 of 17 diseases and 10 of 13 insect pests have a
+    verified photo so a producer can visually confirm an ID, sourced from
+    Wikimedia Commons under CC0/Public-Domain/CC-BY/CC-BY-SA licenses only
+    (`website/images/diseases/`, `website/images/pests/`, attribution +
+    source link shown under each photo). Every image was checked against
+    two risks specific to this kind of sourcing: (1) that it's genuinely
+    the stated host -- several near-miss candidates were rejected because
+    their own Commons caption named a different host (e.g. a "Russian
+    wheat aphid on a susceptible **barley** leaf" photo, an ergot photo
+    explicitly captioned as **rye** ergot) rather than silently substituted;
+    (2) that it's the correct species/disease and a single clear,
+    farmer-usable shot, not a blurry microscope-eyepiece photo or an old
+    multi-species line drawing. Where no photo cleared both bars (common
+    root rot, Fusarium foot/crown rot, loose smut, powdery mildew; English
+    grain aphid, Russian wheat aphid, brown wheat mite), the entry is left
+    without one rather than filled with a wrong or misleading image -- see
+    each entry's `image: null` and the sourcing fork's own notes.
   - Voice input: all five tools have a mic button (Web Speech API) so a
     producer can speak a weed, disease, pest, symptom, or product name, or
     a soil-test/yield-goal number for the Fertility calculator, instead of

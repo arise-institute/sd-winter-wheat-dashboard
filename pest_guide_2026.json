@@ -384,7 +384,12 @@
         "zeta_cypermethrin",
         "lambda_cyhalothrin_chlorantraniliprole"
       ],
-      "seed_treatment_products": []
+      "seed_treatment_products": [],
+      "image": {
+        "file": "images/pests/army-cutworm.jpg",
+        "attribution": "Photo: Frank Peairs, Colorado State University, Bugwood.org (CC BY 3.0 US), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Euxoa_auxiliaris_caterpillar.jpg"
+      }
     },
     {
       "id": "pale-western-cutworm",
@@ -403,7 +408,12 @@
         "zeta_cypermethrin",
         "lambda_cyhalothrin_chlorantraniliprole"
       ],
-      "seed_treatment_products": []
+      "seed_treatment_products": [],
+      "image": {
+        "file": "images/pests/pale-western-cutworm.jpg",
+        "attribution": "Photo: Frank Peairs, Colorado State University, Bugwood.org (CC BY 3.0 US), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Agrotis_orthogonia.jpg"
+      }
     },
     {
       "id": "fall-armyworm",
@@ -429,7 +439,12 @@
       ],
       "seed_treatment_products": [
         "lumivia_cpl"
-      ]
+      ],
+      "image": {
+        "file": "images/pests/fall-armyworm.jpg",
+        "attribution": "Photo: Frank Peairs, Colorado State University, Bugwood.org (CC BY 3.0 US), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Spodoptera_frugiperda_caterpillar01.jpg"
+      }
     },
     {
       "id": "true-armyworm",
@@ -455,7 +470,12 @@
       ],
       "seed_treatment_products": [
         "lumivia_cpl"
-      ]
+      ],
+      "image": {
+        "file": "images/pests/true-armyworm.jpg",
+        "attribution": "Photo: Sof\u00eda Fern\u00e1ndez Ruiz (GNU General Public License), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mythimna_unipuncta.larva.jpg"
+      }
     },
     {
       "id": "bird-cherry-oat-aphid",
@@ -490,7 +510,12 @@
         "imidacloprid_group",
         "thiamethoxam_group",
         "clothianidin_group"
-      ]
+      ],
+      "image": {
+        "file": "images/pests/bird-cherry-oat-aphid.jpg",
+        "attribution": "Photo: Jesse Rorabaugh, iNaturalist (CC0 / Public Domain Dedication), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Rhopalosiphum_padi_14790933.jpg"
+      }
     },
     {
       "id": "english-grain-aphid",
@@ -526,7 +551,8 @@
         "imidacloprid_group",
         "thiamethoxam_group",
         "clothianidin_group"
-      ]
+      ],
+      "image": null
     },
     {
       "id": "greenbug",
@@ -559,7 +585,12 @@
         "imidacloprid_group",
         "thiamethoxam_group",
         "clothianidin_group"
-      ]
+      ],
+      "image": {
+        "file": "images/pests/greenbug.jpg",
+        "attribution": "Photo: Frank Peairs, Colorado State University, Bugwood.org (CC BY 3.0 US), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Schizaphis_graminum_on_triticum_aestivum.jpg"
+      }
     },
     {
       "id": "russian-wheat-aphid",
@@ -594,7 +625,8 @@
         "imidacloprid_group",
         "thiamethoxam_group",
         "clothianidin_group"
-      ]
+      ],
+      "image": null
     },
     {
       "id": "grasshopper",
@@ -625,7 +657,12 @@
         "imidacloprid_group",
         "lumivia_cpl",
         "clothianidin_group"
-      ]
+      ],
+      "image": {
+        "file": "images/pests/grasshopper.jpg",
+        "attribution": "Photo: Lance Cheung, USDA APHIS (public domain), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Migratory_grasshopper_examined_from_APHIS.jpg"
+      }
     },
     {
       "id": "hessian-fly",
@@ -649,7 +686,12 @@
         "imidacloprid_group",
         "thiamethoxam_group",
         "clothianidin_group"
-      ]
+      ],
+      "image": {
+        "file": "images/pests/hessian-fly.jpg",
+        "attribution": "Photo: Scott Bauer, USDA ARS (public domain), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Hessian_Fly.jpg"
+      }
     },
     {
       "id": "brown-wheat-mite",
@@ -667,7 +709,8 @@
         "sodium_tetraborohydrate_decahydrate",
         "cinnamaldehyde"
       ],
-      "seed_treatment_products": []
+      "seed_treatment_products": [],
+      "image": null
     },
     {
       "id": "stink-bug",
@@ -681,7 +724,12 @@
         "gamma_cyhalothrin",
         "lambda_cyhalothrin_chlorantraniliprole"
       ],
-      "seed_treatment_products": []
+      "seed_treatment_products": [],
+      "image": {
+        "file": "images/pests/stink-bug.jpg",
+        "attribution": "Photo: Judy Gallagher (CC BY 2.0), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Brown_Stink_Bug_-_Euschistus_servus,_Occoquan_Bay_National_Wildlife_Refuge,_Woodbridge,_Virginia.jpg"
+      }
     },
     {
       "id": "wireworm",
@@ -706,7 +754,12 @@
         "lumivia_cpl",
         "clothianidin_group",
         "teraxxa_broflanilide"
-      ]
+      ],
+      "image": {
+        "file": "images/pests/wireworm.jpg",
+        "attribution": "Photo: ZATRIPPIT (CC0 / Public Domain Dedication), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Click_beetle_larvae.jpg"
+      }
     }
   ],
   "products": [

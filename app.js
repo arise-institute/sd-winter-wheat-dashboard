@@ -673,6 +673,16 @@ function renderDiseaseResults() {
   el.innerHTML = matches.map(diseaseCard).join("");
 }
 
+function cardImage(image) {
+  if (!image) return "";
+  return `
+    <figure class="card-photo">
+      <img src="${escapeHtml(image.file)}" alt="" loading="lazy">
+      <figcaption>${escapeHtml(image.attribution)} &middot; <a href="${image.source_url}" target="_blank" rel="noopener">source</a></figcaption>
+    </figure>
+  `;
+}
+
 function diseaseCard(d) {
   return `
     <details class="herb-card">
@@ -680,6 +690,7 @@ function diseaseCard(d) {
         <span class="herb-card-name">${escapeHtml(d.name)}</span>
         <span class="herb-card-ai">${escapeHtml(d.disease_type)}${d.pathogen ? " &middot; " + escapeHtml(d.pathogen) : ""}</span>
       </summary>
+      ${cardImage(d.image)}
       <div class="herb-card-section"><strong>Disease period:</strong> ${escapeHtml(d.disease_period || "n/a")} &middot; <strong>Occurrence:</strong> ${escapeHtml(d.occurrence || "n/a")} &middot; <strong>Yield impact:</strong> ${escapeHtml(d.yield_impact || "n/a")}</div>
       <div class="herb-card-section"><strong>Symptoms:</strong> ${escapeHtml(d.symptoms)}</div>
       <div class="herb-card-restrictions"><strong>Management:</strong><ul>${d.management.map(m => `<li>${escapeHtml(m)}</li>`).join("")}</ul></div>
@@ -910,6 +921,7 @@ function renderPestInfo() {
     <div class="card herb-ratings-card">
       <h3>${escapeHtml(pest.common_name)}</h3>
       <div class="hint">${escapeHtml(pest.group || "")}${pest.status ? " &middot; " + escapeHtml(pest.status) : ""}</div>
+      ${cardImage(pest.image)}
       ${ratingRows.length ? `
         <div class="table-wrap">
           <table class="herb-ratings-table">

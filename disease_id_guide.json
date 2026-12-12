@@ -36,7 +36,12 @@
       ],
       "primary_source": "pocket_guide",
       "supplementary_note": null,
-      "source_page": 3
+      "source_page": 3,
+      "image": {
+        "file": "images/diseases/tan-spot.jpg",
+        "attribution": "Photo: Mary Burrows, Montana State University, Bugwood.org (CC BY 3.0 us), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Drechslera_tritici-repentis_(01).jpg"
+      }
     },
     {
       "id": "stripe-rust",
@@ -56,7 +61,12 @@
       ],
       "primary_source": "pocket_guide",
       "supplementary_note": null,
-      "source_page": 6
+      "source_page": 6,
+      "image": {
+        "file": "images/diseases/stripe-rust.jpg",
+        "attribution": "Public domain, via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Stripe_rust_on_wheat.jpg"
+      }
     },
     {
       "id": "common-root-rot",
@@ -78,7 +88,8 @@
       ],
       "primary_source": "pocket_guide",
       "supplementary_note": null,
-      "source_page": 9
+      "source_page": 9,
+      "image": null
     },
     {
       "id": "fusarium-crown-rot",
@@ -101,7 +112,8 @@
       ],
       "primary_source": "pocket_guide",
       "supplementary_note": null,
-      "source_page": 10
+      "source_page": 10,
+      "image": null
     },
     {
       "id": "take-all",
@@ -123,7 +135,12 @@
       ],
       "primary_source": "pocket_guide",
       "supplementary_note": null,
-      "source_page": 11
+      "source_page": 11,
+      "image": {
+        "file": "images/diseases/take-all.jpg",
+        "attribution": "Photo: Mary Burrows, Montana State University, Bugwood.org (CC BY 3.0 us), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Gaeumannomyces_graminis_var._tritici_at_Triticum_aestivum_(01a).jpg"
+      }
     },
     {
       "id": "fusarium-head-blight",
@@ -144,7 +161,12 @@
       ],
       "primary_source": "pocket_guide",
       "supplementary_note": null,
-      "source_page": 12
+      "source_page": 12,
+      "image": {
+        "file": "images/diseases/fusarium-head-blight.jpg",
+        "attribution": "Public domain, via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Wheat_scab.jpg"
+      }
     },
     {
       "id": "loose-smut",
@@ -165,7 +187,8 @@
       ],
       "primary_source": "pocket_guide",
       "supplementary_note": null,
-      "source_page": 13
+      "source_page": 13,
+      "image": null
     },
     {
       "id": "common-bunt",
@@ -186,7 +209,12 @@
       ],
       "primary_source": "pocket_guide",
       "supplementary_note": null,
-      "source_page": 14
+      "source_page": 14,
+      "image": {
+        "file": "images/diseases/common-bunt.jpg",
+        "attribution": "Photo: Agronom (CC BY-SA 3.0), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Comparision_of_wheat_grains_damaged_by_Tilletia_caries_and_healthy_grains.JPG"
+      }
     },
     {
       "id": "wsmv",
@@ -207,7 +235,12 @@
       ],
       "primary_source": "pocket_guide",
       "supplementary_note": null,
-      "source_page": 17
+      "source_page": 17,
+      "image": {
+        "file": "images/diseases/wsmv.jpg",
+        "attribution": "Photo: Marie Langham (CC BY 3.0), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Jipm1-00j1-fig2.png"
+      }
     },
     {
       "id": "bacterial-leaf-streak",
@@ -233,7 +266,12 @@
       "primary_source": "grass_disease",
       "supplementary_note": "Pocket guide (2018) names the wheat-specific pathogen as Xanthomonas translucens pv. undulosa and describes the \"black chaff\" glume symptom and flag-leaf timing specifically for wheat; the 2026 grass-disease guide frames this more broadly across multiple grass hosts with a different pathogen list (Pseudomonas syringae, Xanthomonas campestris). Both are kept here.",
       "source_page": 4,
-      "needs_review": "Pathogen attribution differs between the two sources (see supplementary_note) -- likely because the 2026 source describes bacterial blight broadly across many grass species rather than the wheat-specific strain; verify against current literature before treating the pathogen name as authoritative."
+      "needs_review": "Pathogen attribution differs between the two sources (see supplementary_note) -- likely because the 2026 source describes bacterial blight broadly across many grass species rather than the wheat-specific strain; verify against current literature before treating the pathogen name as authoritative.",
+      "image": {
+        "file": "images/diseases/bacterial-leaf-streak.jpg",
+        "attribution": "Photo: Donald Groth, Louisiana State University AgCenter, Bugwood.org (CC BY 3.0), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Life_cycle_of_Bacterial_Leaf_Streak.jpg"
+      }
     },
     {
       "id": "barley-yellow-dwarf",
@@ -256,7 +294,12 @@
       ],
       "primary_source": "grass_disease",
       "supplementary_note": "Pocket guide (2018) adds that there are a few resistant varieties covering only some virus strains, and recommends following local planting-date guidelines by crop.",
-      "source_page": 5
+      "source_page": 5,
+      "image": {
+        "file": "images/diseases/barley-yellow-dwarf.jpg",
+        "attribution": "Public domain, via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Barley_Yellow_Dwarf_Virus_in_wheat.jpg"
+      }
     },
     {
       "id": "ergot",
@@ -281,7 +324,12 @@
       ],
       "primary_source": "grass_disease",
       "supplementary_note": "Pocket guide's certified-seed sclerotia percentage limits are wheat-specific regulatory detail not in the 2026 source and are kept here.",
-      "source_page": 6
+      "source_page": 6,
+      "image": {
+        "file": "images/diseases/ergot.jpg",
+        "attribution": "Photo: Dominique Jacquin (CC BY-SA 3.0), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Ergot_sur_bl%C3%A9.jpg"
+      }
     },
     {
       "id": "powdery-mildew",
@@ -307,7 +355,8 @@
       ],
       "primary_source": "grass_disease",
       "supplementary_note": null,
-      "source_page": 9
+      "source_page": 9,
+      "image": null
     },
     {
       "id": "leaf-rust",
@@ -329,7 +378,12 @@
       ],
       "primary_source": "grass_disease",
       "supplementary_note": null,
-      "source_page": 10
+      "source_page": 10,
+      "image": {
+        "file": "images/diseases/leaf-rust.jpg",
+        "attribution": "Photo: James Kolmer (Public domain), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Wheat_leaf_rust_on_wheat.jpg"
+      }
     },
     {
       "id": "stem-rust",
@@ -353,7 +407,12 @@
       ],
       "primary_source": "grass_disease",
       "supplementary_note": null,
-      "source_page": 11
+      "source_page": 11,
+      "image": {
+        "file": "images/diseases/stem-rust.jpg",
+        "attribution": "Public domain, via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Stem_rust_close_up.jpg"
+      }
     },
     {
       "id": "stagonospora-blotch",
@@ -377,7 +436,12 @@
       ],
       "primary_source": "grass_disease",
       "supplementary_note": "Pocket guide specifies a three-year, two-non-cereal-year rotation and a 12-18 hour wet-period infection window; both are kept here alongside the 2026 guide's text.",
-      "source_page": 13
+      "source_page": 13,
+      "image": {
+        "file": "images/diseases/stagonospora-blotch.jpg",
+        "attribution": "Photo: Fernandez-Gamarra et al. (CC BY 4.0), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Parastagonospora_nodorum_causing_Septoria_nodorum_blotch_of_wheat_in_Paraguay_2.jpg"
+      }
     },
     {
       "id": "septoria-blotch",
@@ -400,7 +464,12 @@
       ],
       "primary_source": "grass_disease",
       "supplementary_note": null,
-      "source_page": 12
+      "source_page": 12,
+      "image": {
+        "file": "images/diseases/septoria-blotch.jpg",
+        "attribution": "Photo: Clemson University - USDA Cooperative Extension Slide Series (CC BY 3.0 us), via Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Septoria_tritici_1436029.jpg"
+      }
     }
   ],
   "fungicide_efficacy_table_2018": {
