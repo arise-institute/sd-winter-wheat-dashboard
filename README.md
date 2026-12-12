@@ -165,21 +165,33 @@ heading-date/maturity records) or after any change to
   - **Planting**: a TKW-based seeding rate calculator. Enter (or speak) a
     thousand kernel weight (TKW), germination % and purity % from your own
     seed lot's test, and pick a planting window -- Early (Sept 10-25,
-    target 1.2 million seeds/ac), Medium (Sept 26-Oct 10, 1.3 million) or
-    Late (Oct 10-20, 1.4 million, a step-up past SDSU's published Sept
-    10-Oct 10 optimal window to help offset reduced fall tillering before
-    dormancy) -- to get a real lbs/ac drill rate, not just a flat
-    population number. Computes pure live seed (PLS = germination % x
-    purity %) so the rate accounts for seed that won't establish, per
-    SDSU Extension's own seed-testing guidance. A variety dropdown
-    pre-fills an example TKW for 9 varieties (SD Andes, SD Midland, SD
-    Pheasant, SD Vivian, SD Sundog, Winner, Draper, Expedition, APClair)
-    as a starting point -- the producer's own seed lot's measured TKW
-    always overrides it, and more varieties' real trial-measured TKW will
-    be added as that data becomes available. Sources: SDSU Extension's
-    *Winter Wheat Planting Considerations* (optimal window, base rate) and
-    *Wheat Seed Testing, Pure Live Seed, and Seeding Rates* (PLS formula
-    inputs) -- into `etl/data/planting_guide.json`.
+    target 1.2 million seeds/ac, matching the 1.1-1.2 million/ac SDSU says
+    seasoned SD producers typically plant), Medium (Sept 26-Oct 10, 1.3
+    million) or Late (Oct 10-20, 1.5 million -- SDSU's own iGrow Wheat
+    "Late Seeded" target of 35 pure live seeds/sq ft, Ch. 8) -- to get a
+    real lbs/ac drill rate, not just a flat population number. Computes
+    pure live seed (PLS = germination % x purity %) so the rate accounts
+    for seed that won't establish, per SDSU's own seed-testing formula
+    (Ch. 8), not a simplified approximation. A "Dates to know for South
+    Dakota" card surfaces the SD-specific context a flat rate table
+    misses: the statewide Sept 10-Oct 10 window (north leans earlier,
+    south later), Hessian fly fly-safe dates (after Sept 30 north / Oct 7
+    south -- earlier planting = higher Hessian fly risk), the Oct 15
+    federal crop-insurance final planting date, and a per-variety Hessian
+    fly resistance note (Winner: low, SD Pheasant: moderate) from the SDSU
+    winter wheat breeding program's own observations, shown when that
+    variety is selected. A variety dropdown pre-fills an example TKW for 9
+    varieties (SD Andes, SD Midland, SD Pheasant, SD Vivian, SD Sundog,
+    Winner, Draper, Expedition, APClair) as a starting point -- the
+    producer's own seed lot's measured TKW always overrides it, and more
+    varieties' real trial-measured TKW will be added as that data becomes
+    available. Sources: SDSU Extension's *Winter Wheat Planting
+    Considerations*, *Winter Wheat Decisions*, and *Hessian Fly: Winter
+    Wheat Planting Date Considerations* (dates, risk, crop insurance), and
+    *Wheat Seed Testing, Pure Live Seed, and Seeding Rates* / iGrow Wheat
+    BMP Chapter 8 (PLS formula and the three published seeding-rate
+    targets: firm seedbed, soft seedbed, late seeded) -- into
+    `etl/data/planting_guide.json`.
   - **Fertility**: an interactive N-P-K rate calculator, not just a static
     PDF table. Enter (or speak) a yield goal, soil test nitrate-N, an
     optional deep (2-4 ft) nitrate-N test, previous crop (for a guided

@@ -1265,8 +1265,14 @@ function renderPlantingTool(host) {
 
   const varietyOpts = `<option value="">Manual TKW entry</option>`
     + data.varieties.map(v => `<option value="${escapeHtml(v.name)}" ${p.variety === v.name ? "selected" : ""}>${escapeHtml(v.name)} (TKW ${v.tkw_g} g)</option>`).join("");
+  const selectedVariety = data.varieties.find(v => v.name === p.variety);
 
   host.innerHTML = `
+    <div class="card fert-card">
+      <h3>Dates to know for South Dakota</h3>
+      ${data.regional_notes.map(n => `<div class="herb-card-section"><strong>${escapeHtml(n.label)}:</strong> ${escapeHtml(n.text)}</div>`).join("")}
+      <div class="hint">Sources: <a href="${data.winter_wheat_decisions_url}" target="_blank" rel="noopener">Winter Wheat Decisions</a> &middot; <a href="${data.hessian_fly_source_url}" target="_blank" rel="noopener">Hessian Fly: Planting Date Considerations</a></div>
+    </div>
     <div class="card fert-card">
       <h3>Seed &amp; planting window</h3>
       <div class="advisor-controls fert-grid">
@@ -1274,6 +1280,7 @@ function renderPlantingTool(host) {
           <label for="plantVariety">Variety (optional &ndash; pre-fills an example TKW)</label>
           <select id="plantVariety">${varietyOpts}</select>
           <div class="hint fert-help">${escapeHtml(data.variety_tkw_note)}</div>
+          ${selectedVariety && selectedVariety.hessian_fly_resistance ? `<div class="hint fert-help"><strong>Hessian fly:</strong> ${escapeHtml(selectedVariety.hessian_fly_resistance)}</div>` : ""}
         </div>
         ${numField("plantTKW", "Thousand kernel weight, TKW (g per 1,000 kernels)", p.tkw,
           "Use your own seed lot's TKW from a seed test when you have one &ndash; it's the most accurate number here.")}
@@ -1292,7 +1299,7 @@ function renderPlantingTool(host) {
     <details class="card fert-card">
       <summary><strong>Formulas &amp; source</strong></summary>
       <p class="hint">${escapeHtml(data.formula_note)}</p>
-      <p class="hint">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Planting considerations</a> &middot; <a href="${data.pls_source_url}" target="_blank" rel="noopener">PLS &amp; seed testing</a></p>
+      <p class="hint">${escapeHtml(data.disclaimer)} <a href="${data.source_url}" target="_blank" rel="noopener">Planting considerations</a> &middot; <a href="${data.pls_source_url}" target="_blank" rel="noopener">PLS &amp; seed testing</a> &middot; <a href="${data.igrow_ch8_url}" target="_blank" rel="noopener">iGrow Wheat Ch. 8 (PDF)</a></p>
     </details>
   `;
 
