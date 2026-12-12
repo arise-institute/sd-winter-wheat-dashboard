@@ -562,7 +562,7 @@ input[type="number"], input[type="search"], input[type="text"] {
   border-radius: 8px;
   border: 1px solid var(--border);
 }
-.card-photo figcaption { font-size: 10.5px; color: var(--text-muted); margin-top: 4px; }
+.card-photo figcaption { font-size: 8.5px; color: var(--text-muted); margin-top: 4px; }
 .card-photo figcaption a { color: var(--text-muted); text-decoration: underline; }
 
 .sources-body { font-size: 14px; line-height: 1.6; }
