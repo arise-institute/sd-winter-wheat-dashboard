@@ -563,11 +563,15 @@ function classifyStages(text) {
   return HERBICIDE_STAGES.filter(s => s.keywords.some(k => t.includes(k))).map(s => s.id);
 }
 
-/** Five integrated weed management tactic categories (the framework used by
+/** Integrated weed management tactic categories (from the framework used by
  * GROW IWM, growiwm.org/weed-management-toolbox) with concise, winter
  * wheat-specific guidance -- herbicides are one tool among several, not the
- * whole toolbox. Kept short on purpose: this frames the chemical-options
- * tool below, it isn't meant to replace scouting or an agronomist. */
+ * whole toolbox. Mechanical (tillage) and biological (cover crop/grazing)
+ * are omitted: South Dakota winter wheat guidance does not encourage
+ * tillage, and GROW IWM's biological tactics here are a crop-rotation idea
+ * already covered under Compete. Kept short on purpose: this frames the
+ * chemical-options tool below, it isn't meant to replace scouting or an
+ * agronomist. */
 const IWM_TACTICS = [
   { id: "prevention", label: "Prevent", icon: "&#128269;",
     tips: ["Plant certified, weed-free seed and clean equipment between fields.",
@@ -575,12 +579,6 @@ const IWM_TACTICS = [
   { id: "cultural", label: "Compete", icon: "&#127806;",
     tips: ["A full seeding rate and timely planting date close the canopy faster, shading out weeds.",
            "Rotating out of continuous winter wheat breaks the life cycle of winter annuals that favor it."] },
-  { id: "mechanical", label: "Disturb", icon: "&#9881;",
-    tips: ["Tillage or inter-row cultivation where feasible, especially pre-plant for winter annuals.",
-           "Occasional strategic tillage can bury a surface weed-seed bank that no-till lets accumulate."] },
-  { id: "biological", label: "Diversify", icon: "&#127793;",
-    tips: ["A cover crop or forage phase after wheat harvest competes with weeds on a different schedule than row crops.",
-           "Grazing or haying weedy patches is a lower-cost option where it fits the operation."] },
   { id: "chemical", label: "Rotate chemistry", icon: "&#129514;",
     tips: ["Use 2+ effective herbicide site-of-action (SOA) groups per field per year -- see the diversity check below.",
            "Avoid leaning on the same single SOA group against the same weed year after year; it's the fastest path to resistance."] },
@@ -598,7 +596,7 @@ function renderIwmPrimer() {
           </div>
         `).join("")}
       </div>
-      <div class="hint">Framework: <a href="https://growiwm.org/weed-management-toolbox/" target="_blank" rel="noopener">GROW IWM</a> (prevention / cultural / mechanical / biological / chemical). Not winter wheat- or South Dakota-specific guidance from GROW IWM itself &ndash; adapted here for this crop and region.</div>
+      <div class="hint">Framework: <a href="https://growiwm.org/weed-management-toolbox/" target="_blank" rel="noopener">GROW IWM</a> (prevention / cultural / chemical). Not winter wheat- or South Dakota-specific guidance from GROW IWM itself &ndash; adapted here for this crop and region; tillage-based tactics are omitted since they are not encouraged in South Dakota winter wheat.</div>
     </details>
   `;
 }
