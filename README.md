@@ -234,8 +234,9 @@ heading-date/maturity records) or after any change to
     lookup table into a broader weed-management tool, framed around
     [GROW IWM](https://growiwm.org/weed-management-toolbox/)'s integrated
     weed management model: an IWM primer (prevention / cultural /
-    mechanical / biological / chemical tactics, herbicides as one tool
-    among several); a herbicide site-of-action (SOA) diversity check that
+    chemical tactics, herbicides as one tool among several -- mechanical
+    and biological tactics are omitted since SD winter wheat guidance
+    doesn't encourage tillage); a herbicide site-of-action (SOA) diversity check that
     reads each matching product's real `site_of_action_group` field
     (including premix combos like "2 + 4") and warns when fewer than two
     distinct SOA groups are represented for the selected weed, to support
@@ -282,7 +283,7 @@ heading-date/maturity records) or after any change to
     wheat-only diseases the 2026 guide doesn't cover: Tan Spot, root rots,
     Fusarium Head Blight, Loose Smut, Common Bunt, WSMV) -- into
     `etl/data/disease_id_guide.json`.
-  - Reference photos: 13 of 17 diseases and 10 of 13 insect pests have a
+  - Reference photos: 13 of 17 diseases and 11 of 14 insect pests have a
     verified photo so a producer can visually confirm an ID, sourced from
     Wikimedia Commons under CC0/Public-Domain/CC-BY/CC-BY-SA licenses only
     (`website/images/diseases/`, `website/images/pests/`, attribution +

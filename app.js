@@ -1067,7 +1067,10 @@ function renderDiseaseResults() {
   const search = (state.diseaseSearch || "").trim().toLowerCase();
 
   const matches = data.diseases.filter(d => {
-    if (part && !d.plant_parts_affected.includes(part)) return false;
+    // "root" in the UI is labeled "Root / crown", so it must also match the
+    // separate "crown" tag some diseases use (e.g. Powdery Mildew: leaf/stem/crown).
+    const partMatch = part === "root" ? ["root", "crown"] : [part];
+    if (part && !partMatch.some(p => d.plant_parts_affected.includes(p))) return false;
     if (search) {
       const haystack = [d.name, d.pathogen, d.symptoms, d.disease_type].join(" ").toLowerCase();
       if (!haystack.includes(search)) return false;
@@ -2121,7 +2124,11 @@ function initMarketMap() {
   const mapEl = document.getElementById("marketMap");
   if (!mapEl || typeof L === "undefined") return;
   if (marketMapInstance) { marketMapInstance.remove(); marketMapInstance = null; }
-  marketMapInstance = L.map(mapEl).setView([44.6, -100.1], 6);
+  // zoomAnimation: false -- this SPA hides pages via `hidden` (display:none)
+  // rather than removing them; a CSS zoom transition still in flight when a
+  // user navigates away throws (Leaflet's transition-end handler reads a
+  // pane position that no longer resolves once the container is display:none).
+  marketMapInstance = L.map(mapEl, { zoomAnimation: false }).setView([44.6, -100.1], 6);
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors',
     maxZoom: 18,
@@ -2129,10 +2136,24 @@ function initMarketMap() {
   marketMarkersLayer = L.layerGroup().addTo(marketMapInstance);
   const list = updateMarketMarkers();
   const withCoords = list.filter((e) => e.lat != null && e.lon != null);
-  if (withCoords.length) {
-    const bounds = L.latLngBounds(withCoords.map((e) => [e.lat, e.lon]));
-    marketMapInstance.fitBounds(bounds.pad(0.05));
-  }
+  const map = marketMapInstance;
+  const fitToElevators = () => {
+    if (marketMapInstance !== map) return;
+    map.invalidateSize();
+    if (withCoords.length) {
+      const bounds = L.latLngBounds(withCoords.map((e) => [e.lat, e.lon]));
+      map.fitBounds(bounds.pad(0.05));
+    }
+  };
+  // The map container can still report a stale/zero size -- or settle into
+  // its final layout size only after one more resize -- on the very first
+  // render right after its page section's `hidden` attribute is cleared in
+  // the same tick. Without this, fitBounds can zoom out to fit SD into a
+  // ~0px container, or get repanned off-state by a resize that lands after
+  // the initial fit. Re-fit on load and on every resize for this map's
+  // lifetime so it always settles back on South Dakota.
+  requestAnimationFrame(fitToElevators);
+  map.on("resize", fitToElevators);
 }
 
 function renderMarketElevatorList() {
@@ -2403,7 +2424,7 @@ function renderLeaderboard(host, rows) {
   const max = top[0].yield_bu_ac || 1; // guard divide-by-zero if every value is 0 (e.g. total stand loss)
   host.innerHTML = top.map(r => `
     <div class="lb-row">
-      <div class="lb-name">${r.variety}</div>
+      <div class="lb-name">${escapeHtml(r.variety)}</div>
       <div class="lb-bar"><div class="lb-fill" style="width:${(r.yield_bu_ac / max * 100).toFixed(1)}%"></div></div>
       <div class="lb-value">${fmt(r.yield_bu_ac,1)}</div>
     </div>
@@ -2520,7 +2541,9 @@ function renderVarietyTable(allRows, stats) {
     if (av == null) return 1; if (bv == null) return -1;
     return state.sortDir === "desc" ? bv - av : av - bv;
   });
-  const topSet = lsdTopGroupSet(rows, t, stats);
+  // Use allRows (not the filtered rows) so "top" means best-in-selection,
+  // not just best-of-whatever-survived-the-search/maturity-range filter.
+  const topSet = lsdTopGroupSet(allRows, t, stats);
 
   const headers = TRAIT_ORDER.map(trait => {
     const meta = TRAIT_META[trait];
@@ -2704,14 +2727,17 @@ function renderH2hSummary(host, cell, nameA, nameB) {
       return `<div class="h2h-stat-row"><div class="h2h-stat-head"><span class="h2h-stat-label">${label}</span></div>
         <div class="hint">No shared environments with both varieties recorded for this trait.</div></div>`;
     }
-    const aLeads = stats.winsA >= stats.winsB;
+    const tied = stats.winsA === stats.winsB;
+    const aLeads = stats.winsA > stats.winsB;
     const leader = aLeads ? nameA : nameB, leaderWins = aLeads ? stats.winsA : stats.winsB, leaderPct = aLeads ? stats.pctA : stats.pctB;
     const leaderCls = aLeads ? "h2h-text-a" : "h2h-text-b";
     return `
       <div class="h2h-stat-row">
         <div class="h2h-stat-head">
           <span class="h2h-stat-label">${label}</span>
-          <span class="h2h-stat-verdict"><strong class="${leaderCls}">${leader}</strong> higher in ${leaderWins}/${stats.n} shared trials (${leaderPct}%)</span>
+          <span class="h2h-stat-verdict">${tied
+            ? `Tied, ${stats.winsA}/${stats.n} shared trials each`
+            : `<strong class="${leaderCls}">${leader}</strong> higher in ${leaderWins}/${stats.n} shared trials (${leaderPct}%)`}</span>
         </div>
         <div class="h2h-stat-track">
           <div class="h2h-stat-fill h2h-a" style="width:${stats.pctA}%" title="${nameA}: ${stats.winsA}/${stats.n} (${stats.pctA}%)"></div>
@@ -2725,7 +2751,7 @@ function renderH2hSummary(host, cell, nameA, nameB) {
     <div class="h2h-summary-header">
       <div class="h2h-summary-kicker">HEAD-TO-HEAD SUMMARY</div>
       <div class="h2h-summary-title">
-        <span class="h2h-name-a">${nameA}</span><span class="h2h-vs">vs</span><span class="h2h-name-b">${nameB}</span>
+        <span class="h2h-name-a">${escapeHtml(nameA)}</span><span class="h2h-vs">vs</span><span class="h2h-name-b">${escapeHtml(nameB)}</span>
       </div>
       <div class="h2h-summary-context">${scopeDisplayName(state.scope)} &middot; ${formatYearSpan(cell.years_used)}
         &middot; Dataset: ${maxN} shared environment${maxN === 1 ? "" : "s"} (plot-level, replicated trials)</div>
@@ -2912,7 +2938,7 @@ function renderComparePair(host, a, b, cell) {
 
   const buildCard = (variety) => `
     <div class="compare-card">
-      <h3>${variety.variety}</h3>
+      <h3>${escapeHtml(variety.variety)}</h3>
       ${TRAIT_ORDER.map(trait => {
         const r = metricRow(trait);
         const mine = variety === a ? r.av : r.bv;
@@ -2934,7 +2960,7 @@ function renderCompareTable(host, selected) {
   host.innerHTML = `<div class="table-wrap"><table id="compareTableEl"></table></div>`;
   const table = document.getElementById("compareTableEl");
   table.innerHTML = `
-    <thead><tr><th>Trait</th>${selected.map(v => `<th>${v.variety}</th>`).join("")}</tr></thead>
+    <thead><tr><th>Trait</th>${selected.map(v => `<th>${escapeHtml(v.variety)}</th>`).join("")}</tr></thead>
     <tbody>
       ${TRAIT_ORDER.map(trait => {
         const meta = TRAIT_META[trait];
@@ -2969,8 +2995,8 @@ function drawHeadToHeadYieldChart(host, envYield, nameA, nameB) {
   const max = Math.max(...rows.flatMap(r => [r.a, r.b])) || 1; // guard divide-by-zero if every shared value is 0
   host.innerHTML = `
     <div class="h2h-legend">
-      <span><span class="h2h-swatch h2h-a"></span>${nameA}</span>
-      <span><span class="h2h-swatch h2h-b"></span>${nameB}</span>
+      <span><span class="h2h-swatch h2h-a"></span>${escapeHtml(nameA)}</span>
+      <span><span class="h2h-swatch h2h-b"></span>${escapeHtml(nameB)}</span>
     </div>
     ${rows.map(r => `
       <div class="h2h-row">
@@ -3058,7 +3084,7 @@ function computeRecommend(rows, traits) {
     <div class="rank-item">
       <div class="rank-num">${i + 1}</div>
       <div>
-        <div class="rank-name">${s.r.variety}</div>
+        <div class="rank-name">${escapeHtml(s.r.variety)}</div>
         <div class="rank-detail">Yield ${fmt(s.r.yield_bu_ac,1)} bu/a &middot; Test wt ${fmt(s.r.test_weight_lb_bu,1)} &middot; Protein ${fmt(s.r.protein_pct,1)}%${s.r.heading_date != null ? ` &middot; Heading day ${fmt(s.r.heading_date,0)}` : ""}</div>
       </div>
       <div class="rank-score">${s.score.toFixed(0)}</div>
@@ -3148,7 +3174,7 @@ function renderBuySeedList() {
           <div class="seed-grower-card">
             <div class="seed-grower-name">${escapeHtml(r.grower)}</div>
             <div class="seed-grower-loc">${escapeHtml(r.town || "")}${r.county ? `, ${escapeHtml(r.county)} County` : ""}</div>
-            <a class="seed-grower-phone" href="tel:${r.phone.replace(/[^0-9+]/g, "")}">${escapeHtml(r.phone)}</a>
+            ${r.phone ? `<a class="seed-grower-phone" href="tel:${r.phone.replace(/[^0-9+]/g, "")}">${escapeHtml(r.phone)}</a>` : ""}
           </div>
         `).join("")}
       </div>
