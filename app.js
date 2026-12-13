@@ -3095,7 +3095,10 @@ function renderSources() {
   el.innerHTML = `
     <div class="card sources-body">
       <h2>Data Source</h2>
-      <p><a href="https://extension.sdstate.edu/winter-wheat-variety-trial-results" target="_blank" rel="noopener">extension.sdstate.edu/winter-wheat-variety-trial-results</a></p>
+      <div class="source-entry">
+        <h3>State Variety Testing / Crop Variety Testing</h3>
+        <p><a href="https://extension.sdstate.edu/winter-wheat-variety-trial-results" target="_blank" rel="noopener">extension.sdstate.edu/winter-wheat-variety-trial-results</a></p>
+      </div>
     </div>
     <div class="card sources-body">
       <h2>Wheat Management guides &amp; disclaimers</h2>
