@@ -22,14 +22,16 @@ jobs:
         run: pdftotext -layout /tmp/sd_grain_bids.pdf /tmp/sd_grain_bids.txt
       - name: Parse into grain_bids.json
         run: python3 scripts/parse_grain_bids.py /tmp/sd_grain_bids.txt grain_bids.json
+      - name: Fetch KC HRW wheat futures quote
+        run: python3 scripts/fetch_kc_wheat_futures.py kc_wheat_futures.json
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- grain_bids.json; then
-            git add grain_bids.json
-            git commit -m "Update SD grain bids ($(date -u +%Y-%m-%d))"
+          if ! git diff --quiet -- grain_bids.json kc_wheat_futures.json; then
+            git add grain_bids.json kc_wheat_futures.json
+            git commit -m "Update SD grain bids and KC wheat futures ($(date -u +%Y-%m-%d))"
             git push
           else
-            echo "No change in grain_bids.json -- nothing to commit."
+            echo "No change -- nothing to commit."
           fi
