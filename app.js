@@ -40,6 +40,8 @@ const state = {
   herbicideStage: "", // growth-stage bucket filter, "" = all
   herbicideWeed: "", // weed name/search filter, "" = all
   herbicideSearch: "", // free-text/voice search filter
+  weedImagesData: null, // lazy-loaded from weed_images.json (ID photos, non-blocking enhancement)
+  sprayCalc: { acres: "", gpa: "", tankSize: "", products: [] }, // Weeds tab spray/tank-mix calculator
   diseaseData: null, // lazy-loaded from disease_id_guide.json
   diseasePart: "", // plant-part filter, "" = all
   diseaseSearch: "", // free-text/voice search filter
@@ -326,7 +328,7 @@ function renderAll() {
 const MANAGEMENT_SUBPAGES = [
   { key: "planting", label: "Planting" },
   { key: "fertility", label: "Fertility" },
-  { key: "herbicide", label: "Herbicide" },
+  { key: "herbicide", label: "Weeds" },
   { key: "disease", label: "Disease ID" },
   { key: "fungicides", label: "Fungicides" },
   { key: "pest", label: "Pest" },
@@ -474,6 +476,70 @@ function classifyStages(text) {
   return HERBICIDE_STAGES.filter(s => s.keywords.some(k => t.includes(k))).map(s => s.id);
 }
 
+/** Five integrated weed management tactic categories (the framework used by
+ * GROW IWM, growiwm.org/weed-management-toolbox) with concise, winter
+ * wheat-specific guidance -- herbicides are one tool among several, not the
+ * whole toolbox. Kept short on purpose: this frames the chemical-options
+ * tool below, it isn't meant to replace scouting or an agronomist. */
+const IWM_TACTICS = [
+  { id: "prevention", label: "Prevent", icon: "&#128269;",
+    tips: ["Plant certified, weed-free seed and clean equipment between fields.",
+           "Scout field edges and waterways; mow or spot-treat escapes before they set seed."] },
+  { id: "cultural", label: "Compete", icon: "&#127806;",
+    tips: ["A full seeding rate and timely planting date close the canopy faster, shading out weeds.",
+           "Rotating out of continuous winter wheat breaks the life cycle of winter annuals that favor it."] },
+  { id: "mechanical", label: "Disturb", icon: "&#9881;",
+    tips: ["Tillage or inter-row cultivation where feasible, especially pre-plant for winter annuals.",
+           "Occasional strategic tillage can bury a surface weed-seed bank that no-till lets accumulate."] },
+  { id: "biological", label: "Diversify", icon: "&#127793;",
+    tips: ["A cover crop or forage phase after wheat harvest competes with weeds on a different schedule than row crops.",
+           "Grazing or haying weedy patches is a lower-cost option where it fits the operation."] },
+  { id: "chemical", label: "Rotate chemistry", icon: "&#129514;",
+    tips: ["Use 2+ effective herbicide site-of-action (SOA) groups per field per year -- see the diversity check below.",
+           "Avoid leaning on the same single SOA group against the same weed year after year; it's the fastest path to resistance."] },
+];
+
+function renderIwmPrimer() {
+  return `
+    <details class="card iwm-primer" open>
+      <summary><h3 style="display:inline">Integrated weed management</h3> <span class="hint" style="display:inline">&ndash; herbicides are one tool, not the whole toolbox</span></summary>
+      <div class="iwm-tactic-grid">
+        ${IWM_TACTICS.map(t => `
+          <div class="iwm-tactic-card">
+            <div class="iwm-tactic-label"><span class="iwm-tactic-icon">${t.icon}</span>${t.label}</div>
+            <ul>${t.tips.map(tip => `<li>${tip}</li>`).join("")}</ul>
+          </div>
+        `).join("")}
+      </div>
+      <div class="hint">Framework: <a href="https://growiwm.org/weed-management-toolbox/" target="_blank" rel="noopener">GROW IWM</a> (prevention / cultural / mechanical / biological / chemical). Not winter wheat- or South Dakota-specific guidance from GROW IWM itself &ndash; adapted here for this crop and region.</div>
+    </details>
+  `;
+}
+
+/** Splits a product's site_of_action_group field (e.g. "2 + 4", "4+4+4",
+ * "1 + 1") into its distinct numeric groups -- the source data represents
+ * premixes this way, so a 3-way premix of the same group collapses to one
+ * group, and a true multi-group premix correctly yields more than one. */
+function parseSoaGroups(str) {
+  if (!str) return [];
+  const nums = String(str).match(/\d+/g) || [];
+  return [...new Set(nums)];
+}
+
+function soaGroupName(data, num) {
+  const g = data.mode_of_action_groups.find(g => g.group_number === num);
+  return g ? g.site_of_action : null;
+}
+
+// Stable, arbitrary (not HRAC-official) color per SOA group number, purely
+// so repeated groups are visually recognizable at a glance across cards.
+const SOA_CHIP_COLORS = ["#2d5fa3", "#8a4fae", "#1a7a43", "#b5651d", "#a32020", "#0a7a7a", "#6b5b1f", "#7a3b8a"];
+function soaChip(data, num) {
+  const color = SOA_CHIP_COLORS[parseInt(num, 10) % SOA_CHIP_COLORS.length];
+  const name = soaGroupName(data, num);
+  return `<span class="soa-chip" style="background:${color}" title="${name ? escapeHtml(name) : "Site of action group " + num}">${escapeHtml(num)}</span>`;
+}
+
 function renderHerbicideTool(host) {
   if (!state.herbicideData) {
     host.innerHTML = `<div class="hint mgmt-coming-soon">Loading herbicide guide&hellip;</div>`;
@@ -485,7 +551,20 @@ function renderHerbicideTool(host) {
   }
   const data = state.herbicideData;
 
+  if (!state.weedImagesData) {
+    fetch("weed_images.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => { state.weedImagesData = d; if (state.page === "management" && state.managementSubpage === "herbicide") renderHerbicideTool(host); })
+      .catch(() => { state.weedImagesData = {}; });
+  }
+
+  function weedChipThumb(w) {
+    const photo = state.weedImagesData && state.weedImagesData[w];
+    return photo ? `<img class="weed-chip-thumb" src="${escapeHtml(photo.image_url)}" alt="" loading="lazy">` : "";
+  }
+
   host.innerHTML = `
+    ${renderIwmPrimer()}
     <div class="advisor-controls">
       <div class="advisor-field">
         <label>Growth stage</label>
@@ -498,7 +577,7 @@ function renderHerbicideTool(host) {
         <label>Weed</label>
         <div class="seg advisor-chips" id="weedChips">
           <button data-weed="">Any</button>
-          ${HERBICIDE_WEEDS.map(w => `<button data-weed="${escapeHtml(w)}">${escapeHtml(w)}</button>`).join("")}
+          ${HERBICIDE_WEEDS.map(w => `<button data-weed="${escapeHtml(w)}">${weedChipThumb(w)}${escapeHtml(w)}</button>`).join("")}
         </div>
       </div>
       <div class="advisor-field">
@@ -511,6 +590,7 @@ function renderHerbicideTool(host) {
     </div>
     <div id="herbicideWeedRatings"></div>
     <div id="herbicideResults"></div>
+    <div id="sprayCalcHost"></div>
   `;
 
   document.querySelectorAll("#stageChips button").forEach(b => {
@@ -532,6 +612,7 @@ function renderHerbicideTool(host) {
 
   renderHerbicideWeedRatings();
   renderHerbicideResults();
+  renderSprayCalculator();
 }
 
 function renderHerbicideWeedRatings() {
@@ -545,10 +626,21 @@ function renderHerbicideWeedRatings() {
     .filter(r => r.rating != null)
     .sort((a, b) => ratingRank(b.rating) - ratingRank(a.rating));
 
+  const footnote = data.weed_response_table.legend.footnotes &&
+    (data.weed_response_table.legend.footnotes[weed] || data.weed_response_table.legend.footnotes[weed + "*"]);
+  const photo = state.weedImagesData && state.weedImagesData[weed];
+
   el.innerHTML = `
     <div class="card herb-ratings-card">
       <h3>${escapeHtml(weed)} control ratings</h3>
+      ${photo ? `
+        <div class="weed-id-photo">
+          <img src="${escapeHtml(photo.image_url)}" alt="${escapeHtml(weed)}" loading="lazy">
+          <div class="hint">Photo: ${escapeHtml(photo.author)}, ${escapeHtml(photo.license)}, via <a href="${escapeHtml(photo.commons_page_url)}" target="_blank" rel="noopener">Wikimedia Commons</a></div>
+        </div>
+      ` : ""}
       <div class="hint">${escapeHtml(data.weed_response_table.legend.weed_response.note || "")} Wheat crop response: ${escapeHtml(data.weed_response_table.legend.crop_response.note || "")}</div>
+      ${footnote ? `<div class="weed-resistance-warning">&#9888; ${escapeHtml(footnote)}</div>` : ""}
       <div class="table-wrap">
         <table class="herb-ratings-table">
           <thead><tr><th style="text-align:left">Herbicide</th><th>Weed control</th><th>Wheat crop response</th></tr></thead>
@@ -597,16 +689,48 @@ function renderHerbicideResults() {
   }
 
   el.innerHTML = `<div class="hint advisor-count">${matches.length} winter wheat-labeled product${matches.length === 1 ? "" : "s"} matched.</div>`
+    + soaDiversityNote(data, matches, state.herbicideWeed)
     + matches.map(({ product: p, sections }) => herbicideCard(p, sections)).join("");
+
+  el.querySelectorAll("[data-spray-add]").forEach(btn => {
+    btn.onclick = () => addToSprayCalc(btn.dataset.sprayAdd, btn.dataset.sprayRates);
+  });
+}
+
+/** Summarizes how many distinct herbicide SOA groups are represented across
+ * the currently-matched products -- the GROW IWM resistance-management rule
+ * is to use 2+ *effective* groups per weed per season rather than lean on
+ * one group repeatedly. Computed from the live filtered match set (real
+ * products with real site_of_action_group values), not a name-matched guess
+ * against the separate ratings table. */
+function soaDiversityNote(data, matches, weed) {
+  const groups = new Set();
+  matches.forEach(({ product: p }) => parseSoaGroups(p.site_of_action_group).forEach(g => groups.add(g)));
+  const sorted = [...groups].sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+  const subject = weed ? `for ${escapeHtml(weed)}` : "in this filter";
+  const caution = sorted.length < 2
+    ? `<div class="weed-resistance-warning">&#9888; Only ${sorted.length} distinct SOA group ${sorted.length ? "is" : ""} represented ${subject} &ndash; repeated use of a single site of action is the fastest path to resistance. Consider other tactics above or a broader product search.</div>`
+    : "";
+  return `
+    <div class="soa-diversity-note">
+      <strong>${sorted.length} distinct herbicide site-of-action group${sorted.length === 1 ? "" : "s"}</strong> ${subject}: ${sorted.map(g => soaChip(data, g)).join(" ")}
+      <div class="hint">Rotate between at least two effective groups across years/applications rather than repeating the same one.</div>
+    </div>
+    ${caution}
+  `;
 }
 
 function herbicideCard(p, sections) {
   const restricted = p.restricted_use ? `<span class="rating-badge rating-p">Restricted use</span>` : "";
+  const data = state.herbicideData;
+  const groupChips = parseSoaGroups(p.site_of_action_group).map(g => soaChip(data, g)).join(" ");
+  const ratesText = p.rates.join(" | ");
   return `
     <details class="herb-card">
       <summary>
         <span class="herb-card-name">${escapeHtml(p.trade_names.join(" / "))}</span>
-        <span class="herb-card-ai">${escapeHtml(p.active_ingredient)} &middot; Group ${escapeHtml(p.site_of_action_group)}</span>
+        <span class="herb-card-ai">${escapeHtml(p.active_ingredient)}</span>
+        ${groupChips}
         ${restricted}
       </summary>
       ${p.trait_qualifier ? `<div class="hint">${escapeHtml(p.trait_qualifier)}</div>` : ""}
@@ -614,8 +738,135 @@ function herbicideCard(p, sections) {
       ${sections.map(cs => `<div class="herb-card-section"><strong>${escapeHtml(cs.crop_label)}:</strong> ${escapeHtml(cs.full_text)}</div>`).join("")}
       ${p.key_restrictions && p.key_restrictions.length ? `<div class="herb-card-restrictions"><strong>Key restrictions:</strong><ul>${p.key_restrictions.map(r => `<li>${escapeHtml(r)}</li>`).join("")}</ul></div>` : ""}
       <div class="hint">Cost: ${p.cost_range ? escapeHtml(p.cost_range) : "not listed"} &middot; Source: 2026 SDSU Pest Management Guide, p.${p.source_page}</div>
+      <button type="button" class="spray-add-btn" data-spray-add="${escapeHtml(p.trade_names.join(" / "))}" data-spray-rates="${escapeHtml(ratesText)}">+ Add to spray calculator</button>
     </details>
   `;
+}
+
+// --- Spray & tank-mix calculator ------------------------------------------
+//
+// Deliberately does NOT parse a number out of a product's label-rate text
+// (e.g. "1-1.5 pt Treflan 4L") -- those strings mix ranges, units, and
+// footnoted alternates in ways that are too easy to misread automatically,
+// and a silently-wrong herbicide rate is a real-world, not cosmetic, bug.
+// Instead the label text is shown for reference and the producer types in
+// the rate they're actually using; this tool only does the arithmetic
+// (rate x acres, and tank-fill math) on the number they confirm.
+
+const SPRAY_UNITS = [
+  { id: "floz", label: "fl oz/ac", unit: "fl oz", toGal: 1 / 128 },
+  { id: "pt", label: "pt/ac", unit: "pt", toGal: 1 / 8 },
+  { id: "qt", label: "qt/ac", unit: "qt", toGal: 1 / 4 },
+  { id: "gal", label: "gal/ac", unit: "gal", toGal: 1 },
+  { id: "oz", label: "oz dry/ac", unit: "oz (dry)", toGal: null },
+  { id: "lb", label: "lb/ac", unit: "lb", toGal: null },
+];
+let sprayCalcIdCounter = 0;
+
+function addToSprayCalc(name, rateLabel) {
+  state.sprayCalc.products.push({ id: "sc" + (sprayCalcIdCounter++), name, rateLabel, rateValue: "", unit: "pt" });
+  renderSprayCalculator();
+}
+
+function unitLabel(u) { return (SPRAY_UNITS.find(x => x.id === u) || {}).unit || u; }
+function galEquivalent(value, u) {
+  const unit = SPRAY_UNITS.find(x => x.id === u);
+  if (!unit || unit.toGal == null || !value) return "";
+  return ` (&asymp; ${(value * unit.toGal).toFixed(2)} gal)`;
+}
+
+function renderSprayCalculator() {
+  const el = document.getElementById("sprayCalcHost");
+  if (!el) return;
+  const sc = state.sprayCalc;
+
+  if (!sc.products.length) {
+    el.innerHTML = `
+      <div class="card spray-calc-card">
+        <h3>Spray &amp; tank-mix calculator</h3>
+        <div class="hint">Click "+ Add to spray calculator" on any product above to work out how much product to put in the tank for your acres.</div>
+      </div>
+    `;
+    return;
+  }
+
+  const acres = parseFloat(sc.acres) || 0;
+  const gpa = parseFloat(sc.gpa) || 0;
+  const tank = parseFloat(sc.tankSize) || 0;
+  const acresPerTank = (gpa > 0 && tank > 0) ? tank / gpa : null;
+  const totalSprayGal = (gpa > 0 && acres > 0) ? gpa * acres : null;
+  const tankLoads = (acresPerTank && acres > 0) ? acres / acresPerTank : null;
+
+  const rows = sc.products.map(p => {
+    const rate = parseFloat(p.rateValue) || 0;
+    const totalField = (acres > 0 && rate > 0) ? rate * acres : null;
+    const perTank = (acresPerTank && rate > 0) ? rate * acresPerTank : null;
+    return `
+      <div class="spray-product-row">
+        <div class="spray-product-head">
+          <strong>${escapeHtml(p.name)}</strong>
+          <button type="button" class="spray-remove-btn" data-remove="${p.id}" title="Remove">&times;</button>
+        </div>
+        <div class="hint">Label rate(s) for reference: ${escapeHtml(p.rateLabel)}</div>
+        <div class="advisor-search-row spray-rate-row">
+          <input type="number" inputmode="decimal" step="any" min="0" class="spray-rate-input" data-id="${p.id}" value="${escapeHtml(p.rateValue)}" placeholder="rate you're using">
+          <select class="spray-unit-select" data-id="${p.id}">
+            ${SPRAY_UNITS.map(u => `<option value="${u.id}" ${p.unit === u.id ? "selected" : ""}>${u.label}</option>`).join("")}
+          </select>
+        </div>
+        ${perTank != null ? `<div class="spray-result"><strong>${perTank.toFixed(2)} ${unitLabel(p.unit)}</strong> per full tank (covers ${acresPerTank.toFixed(1)} ac)${galEquivalent(perTank, p.unit)}</div>` : ""}
+        ${totalField != null ? `<div class="hint">Whole field: ${totalField.toFixed(2)} ${unitLabel(p.unit)}${galEquivalent(totalField, p.unit)}</div>` : ""}
+      </div>
+    `;
+  }).join("");
+
+  el.innerHTML = `
+    <div class="card spray-calc-card">
+      <h3>Spray &amp; tank-mix calculator</h3>
+      <div class="hint">Read each product's rate off its label text below, enter the rate you're using and your acres &ndash; this does the multiplication and tank-fill math, it does not pick the rate for you.</div>
+      <div class="advisor-controls fert-grid">
+        <div class="advisor-field">
+          <label for="scAcres">Acres to treat</label>
+          <input type="number" inputmode="decimal" step="any" min="0" id="scAcres" value="${escapeHtml(sc.acres)}" placeholder="e.g. 120">
+        </div>
+        <div class="advisor-field">
+          <label for="scGpa">Carrier volume (gal/ac)</label>
+          <input type="number" inputmode="decimal" step="any" min="0" id="scGpa" value="${escapeHtml(sc.gpa)}" placeholder="check the label, often 10-20">
+        </div>
+        <div class="advisor-field">
+          <label for="scTank">Sprayer tank size (gal) &ndash; optional</label>
+          <input type="number" inputmode="decimal" step="any" min="0" id="scTank" value="${escapeHtml(sc.tankSize)}" placeholder="e.g. 500">
+        </div>
+      </div>
+      ${totalSprayGal != null ? `<div class="hint">Total spray solution for the field: ${totalSprayGal.toFixed(0)} gal${tankLoads != null ? ` &middot; ${tankLoads.toFixed(1)} tank load${Math.abs(tankLoads - 1) < 0.05 ? "" : "s"} of ${tank} gal` : ""}.</div>` : ""}
+      ${rows}
+      <div class="hint spray-disclaimer">Always confirm the rate against the current product label &ndash; rates vary by weed size, soil type, and formulation. This tool only multiplies the number you enter; it does not verify label legality for your field.</div>
+    </div>
+  `;
+
+  document.getElementById("scAcres").oninput = (e) => { sc.acres = e.target.value; renderSprayCalculator(); };
+  document.getElementById("scGpa").oninput = (e) => { sc.gpa = e.target.value; renderSprayCalculator(); };
+  document.getElementById("scTank").oninput = (e) => { sc.tankSize = e.target.value; renderSprayCalculator(); };
+  el.querySelectorAll(".spray-rate-input").forEach(inp => {
+    inp.oninput = (e) => {
+      const p = sc.products.find(x => x.id === e.target.dataset.id);
+      if (p) p.rateValue = e.target.value;
+      renderSprayCalculator();
+    };
+  });
+  el.querySelectorAll(".spray-unit-select").forEach(sel => {
+    sel.onchange = (e) => {
+      const p = sc.products.find(x => x.id === e.target.dataset.id);
+      if (p) p.unit = e.target.value;
+      renderSprayCalculator();
+    };
+  });
+  el.querySelectorAll(".spray-remove-btn").forEach(btn => {
+    btn.onclick = () => {
+      sc.products = sc.products.filter(x => x.id !== btn.dataset.remove);
+      renderSprayCalculator();
+    };
+  });
 }
 
 // --- Disease ID ----------------------------------------------------------

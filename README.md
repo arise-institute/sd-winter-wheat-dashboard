@@ -155,8 +155,8 @@ heading-date/maturity records) or after any change to
   so it only needs re-loading when SDCIA publishes a new directory.
 - **Management** &mdash; an interactive, mobile-first "one-stop shop" so a
   producer doesn't have to leave the dashboard or dig through PDFs in the
-  field. Sub-tabs: Planting, Fertility, Herbicide, Disease ID, Fungicides,
-  Pest, Crop Budget. Herbicide, Fungicides, and
+  field. Sub-tabs: Planting, Fertility, Weeds, Disease ID, Fungicides,
+  Pest, Crop Budget. Weeds, Fungicides, and
   Pest are sourced from the **2026** SDSU Pest Management Guide -- Wheat
   (S-0041-04-26) -- the 2024 edition (S-0041-04-24) was used for the first
   build and fully superseded once the 2026 edition was confirmed to exist;
@@ -213,12 +213,12 @@ heading-date/maturity records) or after any change to
     percentages; liquid UAN/ATS densities (lbs/gallon) were cross-checked
     against multiple university Extension sources rather than assumed from
     memory, since getting those wrong would misstate an actual field rate.
-  - **Herbicide**: tap a growth stage and/or one of the 11 weeds with their
-    own column in the SDSU weed-response table, or type/speak a product,
-    weed, or active-ingredient name. Shows the weed's herbicide-control +
-    wheat-crop-response ratings (direct table lookup) plus matching
-    winter-wheat-labeled products (rate, timing, restrictions, cost),
-    filtered to winter wheat only. Extracted into
+  - **Weeds** (formerly "Herbicide"): tap a growth stage and/or one of the
+    11 weeds with their own column in the SDSU weed-response table, or
+    type/speak a product, weed, or active-ingredient name. Shows the
+    weed's herbicide-control + wheat-crop-response ratings (direct table
+    lookup) plus matching winter-wheat-labeled products (rate, timing,
+    restrictions, cost), filtered to winter wheat only. Extracted into
     `etl/data/herbicide_guide_2026.json`. The source's weed-response table
     has a column-header layout bug in the original text extraction (values
     are correct, but column labels get rotated) -- this was caught and
@@ -230,7 +230,28 @@ heading-date/maturity records) or after any change to
     89&rarr;90 vs. 2024 (added Irongate, Tolvera, Vios FX; dropped Fallow
     Star, confirmed absent from the 2026 text); a new "CoAXium Wheat" Beyond
     entry was added alongside the existing Clearfield-Wheat Beyond entry
-    (two different trait platforms, not a duplicate).
+    (two different trait platforms, not a duplicate). Expanded beyond a
+    lookup table into a broader weed-management tool, framed around
+    [GROW IWM](https://growiwm.org/weed-management-toolbox/)'s integrated
+    weed management model: an IWM primer (prevention / cultural /
+    mechanical / biological / chemical tactics, herbicides as one tool
+    among several); a herbicide site-of-action (SOA) diversity check that
+    reads each matching product's real `site_of_action_group` field
+    (including premix combos like "2 + 4") and warns when fewer than two
+    distinct SOA groups are represented for the selected weed, to support
+    resistance management; a Kochia ALS-resistance warning surfaced from
+    `weed_response_table.legend.footnotes`, which already existed in the
+    source data but wasn't shown anywhere in the UI before; identification
+    photos for each weed (in the weed filter chips and on the ratings
+    card), sourced from Wikimedia Commons at a standard hotlink-safe
+    thumbnail width with verified license + author shown for each, in
+    `weed_images.json`; and a spray/tank-mix calculator that lets a
+    producer add one or more matched products, enter the rate they're
+    actually using (read manually off the displayed label text -- the
+    tool never parses or guesses a rate from the label string, since a
+    misread herbicide rate is a real-world risk, not a cosmetic bug) plus
+    acres, carrier volume, and optional sprayer tank size, and computes
+    the per-tank-load and whole-field product totals.
   - **Fungicides**: tap one of the 11 diseases in the SDSU disease-efficacy
     table, or type/speak a product/active-ingredient/disease name. Shows
     which products protect against the selected disease (direct table

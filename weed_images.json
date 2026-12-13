@@ -1,0 +1,63 @@
+{
+  "_note": "Identification photos for the Weeds tool. Each image_url is a Wikimedia Commons thumbnail at a standard width (500px) per Wikimedia's hotlinking policy (https://w.wiki/GHai) -- hotlinking non-standard widths or full-size originals is rate-limited/rejected. License and author were verified on each image's own Commons file description page (commons_page_url), not just its Wikipedia article, on 2026-12-13.",
+  "Green foxtail": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Groene_naaldaar_aarpluim_%28Setaria_viridis%29.jpg/500px-Groene_naaldaar_aarpluim_%28Setaria_viridis%29.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Groene_naaldaar_aarpluim_(Setaria_viridis).jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Rasbak"
+  },
+  "Yellow foxtail": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Setaria_pumila_20141024.jpg/500px-Setaria_pumila_20141024.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Setaria_pumila_20141024.jpg",
+    "license": "Public domain (CC0)",
+    "author": "Adrián Pablo Rodríguez Quiroga"
+  },
+  "Wild oats": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Avena_May_2010-3.jpg/500px-Avena_May_2010-3.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Avena_May_2010-3.jpg",
+    "license": "CC BY-SA 3.0",
+    "author": "Alvesgaspar"
+  },
+  "Wild buckwheat": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Fallopia_convolvulus1pl.jpg/500px-Fallopia_convolvulus1pl.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Fallopia_convolvulus1pl.jpg",
+    "license": "Public domain",
+    "author": "Aung"
+  },
+  "Prickly lettuce": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/20180518Lactuca_serriola1.jpg/500px-20180518Lactuca_serriola1.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:20180518Lactuca_serriola1.jpg",
+    "license": "Public domain (CC0)",
+    "author": "AnRo0002"
+  },
+  "Kochia": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Bassia_scoparia_sl16.jpg/500px-Bassia_scoparia_sl16.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Bassia_scoparia_sl16.jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Stefan.lefnaer"
+  },
+  "Common ragweed": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Ambrosia_artemisiifolia_plant7_%2811741895306%29.jpg/500px-Ambrosia_artemisiifolia_plant7_%2811741895306%29.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Ambrosia_artemisiifolia_plant7_(11741895306).jpg",
+    "license": "CC BY 2.0",
+    "author": "Harry Rose"
+  },
+  "Mustard": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Brassicaceae_-_Sinapis_arvensis_%283%29.JPG/500px-Brassicaceae_-_Sinapis_arvensis_%283%29.JPG",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Brassicaceae_-_Sinapis_arvensis_(3).JPG",
+    "license": "CC BY-SA 3.0",
+    "author": "Hectonichus"
+  },
+  "Canada thistle": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Cirsium_arvense_with_Bees_Richard_Bartz.jpg/500px-Cirsium_arvense_with_Bees_Richard_Bartz.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Cirsium_arvense_with_Bees_Richard_Bartz.jpg",
+    "license": "CC BY-SA 2.5",
+    "author": "Richard Bartz"
+  },
+  "Field bindweed": {
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Convolvulus_arvensis_in_Aveyron_%282%29.jpg/500px-Convolvulus_arvensis_in_Aveyron_%282%29.jpg",
+    "commons_page_url": "https://commons.wikimedia.org/wiki/File:Convolvulus_arvensis_in_Aveyron_(2).jpg",
+    "license": "CC BY-SA 4.0",
+    "author": "Krzysztof Golik"
+  }
+}

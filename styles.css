@@ -580,6 +580,45 @@ input[type="number"], input[type="search"], input[type="text"] {
 .fert-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 @media (min-width: 640px) { .fert-grid { grid-template-columns: 1fr 1fr; } }
 .fert-field label input[type="checkbox"] { margin-right: 6px; }
+
+/* --- Weeds tool: IWM primer, SOA chips, weed photos, spray calculator --- */
+.iwm-primer summary { cursor: pointer; list-style: none; margin-bottom: 10px; }
+.iwm-primer summary::-webkit-details-marker { display: none; }
+.iwm-tactic-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .iwm-tactic-grid { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); } }
+.iwm-tactic-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: var(--bg); }
+.iwm-tactic-label { font-weight: 700; font-size: 13px; color: var(--sd-blue); margin-bottom: 6px; }
+.iwm-tactic-icon { margin-right: 6px; }
+.iwm-tactic-card ul { margin: 0; padding-left: 16px; font-size: 12px; line-height: 1.5; color: var(--text); }
+.iwm-tactic-card li { margin-bottom: 4px; }
+
+.soa-chip { display: inline-block; min-width: 18px; text-align: center; padding: 2px 6px; border-radius: 999px; font-weight: 700; font-size: 11px; color: #fff; margin-right: 2px; }
+.herb-card-name, .herb-card-ai { margin-right: 4px; }
+
+.soa-diversity-note { margin-top: 10px; font-size: 12.5px; }
+.weed-resistance-warning {
+  background: #fdecea; border: 1px solid #f3c2bd; color: #8a2a1f;
+  border-radius: 7px; padding: 8px 10px; font-size: 12.5px; margin: 8px 0; line-height: 1.5;
+}
+
+.weed-id-photo { margin: 6px 0 10px; }
+.weed-id-photo img { max-width: 240px; width: 100%; border-radius: 8px; display: block; }
+.weed-chip-thumb { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 6px; }
+
+.spray-calc-card { margin-top: 16px; }
+.spray-calc-card h3 { font-size: 13.5px; margin: 0 0 8px; color: var(--sd-blue); }
+.spray-product-row { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+.spray-product-head { display: flex; justify-content: space-between; align-items: baseline; }
+.spray-rate-row { margin: 8px 0 6px; }
+.spray-rate-row select { width: auto; flex: 0 0 auto; }
+.spray-result { font-size: 13px; margin-top: 4px; }
+.spray-remove-btn { border: none; background: none; color: var(--text-muted); font-size: 16px; line-height: 1; cursor: pointer; padding: 2px 6px; }
+.spray-add-btn {
+  margin-top: 10px; border: 1px solid var(--sd-blue); background: none; color: var(--sd-blue);
+  border-radius: 7px; padding: 6px 10px; font-size: 12.5px; cursor: pointer;
+}
+.spray-add-btn:hover { background: var(--sd-blue); color: #fff; }
+.spray-disclaimer { margin-top: 10px; }
 .fert-field label:has(input[type="checkbox"]) { text-transform: none; font-weight: 400; letter-spacing: 0; font-size: 13px; color: var(--text); }
 .fert-help { margin-top: 6px; }
 .fert-default-btn {
