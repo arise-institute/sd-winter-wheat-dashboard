@@ -862,18 +862,67 @@ function galEquivalent(value, u) {
   return ` (&asymp; ${(value * unit.toGal).toFixed(2)} gal)`;
 }
 
+/** Full pick list for the spray calculator's own "+ Select a product" dropdown,
+ * scoped to whichever Management subpage is active -- lets a producer add a
+ * product directly from the calculator without having to filter/search and
+ * expand a card above first. Mirrors the same winter-wheat/foliar-only
+ * filtering each tool's own results list applies. */
+function sprayCalcProductOptions() {
+  if (state.managementSubpage === "herbicide" && state.herbicideData) {
+    return state.herbicideData.products
+      .filter(p => p.crop_sections.some(cs => cs.applies_to_winter_wheat))
+      .map(p => ({ name: p.trade_names.join(" / "), rateLabel: (p.rates || []).join(" | ") }));
+  }
+  if (state.managementSubpage === "fungicides" && state.fungicideData) {
+    return state.fungicideData.products
+      .map(p => ({ name: p.trade_names.join(" / "), rateLabel: (p.application_rates || []).join(" | ") }));
+  }
+  if (state.managementSubpage === "pest" && state.pestData) {
+    return state.pestData.products
+      .filter(p => p.treatment_type !== "seed_treatment")
+      .map(p => ({ name: p.trade_names.join(" / "), rateLabel: (p.rates || []).join(" | ") || p.application_rate || p.restrictions || "" }));
+  }
+  return [];
+}
+
+function sprayCalcPickerHtml() {
+  const options = sprayCalcProductOptions();
+  if (!options.length) return "";
+  return `
+    <div class="spray-picker-row">
+      <select id="scProductPicker">
+        <option value="">+ Select a product to add&hellip;</option>
+        ${options.map((p, i) => `<option value="${i}">${escapeHtml(p.name)}</option>`).join("")}
+      </select>
+    </div>
+  `;
+}
+
+function wireSprayCalcPicker(el) {
+  const picker = el.querySelector("#scProductPicker");
+  if (!picker) return;
+  picker.onchange = () => {
+    const options = sprayCalcProductOptions();
+    const opt = options[+picker.value];
+    if (opt) addToSprayCalc(opt.name, opt.rateLabel);
+  };
+}
+
 function renderSprayCalculator() {
   const el = document.getElementById("sprayCalcHost");
   if (!el) return;
   const sc = state.sprayCalc;
 
   if (!sc.products.length) {
+    const picker = sprayCalcPickerHtml();
     el.innerHTML = `
       <div class="card spray-calc-card">
         <h3>Spray &amp; tank-mix calculator</h3>
-        <div class="hint">Click "+ Add to spray calculator" on any product above to work out how much product to put in the tank for your acres.</div>
+        <div class="hint">${picker ? "Select a product below, or click \"+ Add to spray calculator\" on any product above" : "Click \"+ Add to spray calculator\" on any product above"} to work out how much product to put in the tank for your acres.</div>
+        ${picker}
       </div>
     `;
+    wireSprayCalcPicker(el);
     return;
   }
 
@@ -927,10 +976,12 @@ function renderSprayCalculator() {
       </div>
       ${totalSprayGal != null ? `<div class="hint">Total spray solution for the field: ${totalSprayGal.toFixed(0)} gal${tankLoads != null ? ` &middot; ${tankLoads.toFixed(1)} tank load${Math.abs(tankLoads - 1) < 0.05 ? "" : "s"} of ${tank} gal` : ""}.</div>` : ""}
       ${rows}
+      ${sprayCalcPickerHtml()}
       <div class="hint spray-disclaimer">Always confirm the rate against the current product label &ndash; rates vary by target, crop stage, and formulation. This tool only multiplies the number you enter; it does not verify label legality for your field.</div>
     </div>
   `;
 
+  wireSprayCalcPicker(el);
   document.getElementById("scAcres").oninput = (e) => { sc.acres = e.target.value; renderSprayCalculator(); };
   document.getElementById("scGpa").oninput = (e) => { sc.gpa = e.target.value; renderSprayCalculator(); };
   document.getElementById("scTank").oninput = (e) => { sc.tankSize = e.target.value; renderSprayCalculator(); };

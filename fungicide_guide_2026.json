@@ -635,7 +635,8 @@
         "tan spot"
       ],
       "suppression_only_diseases": [],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 64
     },
     {
       "id": "aframe",
@@ -674,7 +675,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes growth stage 10.54 (full head emergence)"
-      ]
+      ],
+      "source_page": 64
     },
     {
       "id": "aframe-plus",
@@ -713,7 +715,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes growth stage 10.5.4"
-      ]
+      ],
+      "source_page": 64
     },
     {
       "id": "alto-100sl",
@@ -750,7 +753,8 @@
       "feekes_stage_mentions": [
         "Feekes 10.5.1",
         "Feekes 8"
-      ]
+      ],
+      "source_page": 64
     },
     {
       "id": "bumper-41-8ec",
@@ -799,7 +803,8 @@
       "feekes_stage_mentions": [
         "Feekes growth stage 10.5 (heading)",
         "Feekes growth stage 10.5.4 (Tilt)"
-      ]
+      ],
+      "source_page": 65
     },
     {
       "id": "aproach",
@@ -835,7 +840,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes growth stage 9"
-      ]
+      ],
+      "source_page": 65
     },
     {
       "id": "aproach-prima",
@@ -873,7 +879,8 @@
       ],
       "feekes_stage_mentions": [
         "Feekes growth stage 9"
-      ]
+      ],
+      "source_page": 65
     },
     {
       "id": "badge-sc",
@@ -903,7 +910,8 @@
         "powdery mildew suppression"
       ],
       "suppression_only_diseases": [],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 65
     },
     {
       "id": "onset-3-6l",
@@ -942,7 +950,8 @@
       "feekes_stage_mentions": [
         "Feekes 10.51",
         "Feekes growth stage 10.5"
-      ]
+      ],
+      "source_page": 66
     },
     {
       "id": "caramba",
@@ -983,7 +992,8 @@
       ],
       "feekes_stage_mentions": [
         "Feekes growth stage 9"
-      ]
+      ],
+      "source_page": 66
     },
     {
       "id": "delaro-complete",
@@ -1018,7 +1028,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes 10.5"
-      ]
+      ],
+      "source_page": 66
     },
     {
       "id": "dithane-f-45-rainshield",
@@ -1047,7 +1058,8 @@
         "tan spot"
       ],
       "suppression_only_diseases": [],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 66
     },
     {
       "id": "dithane-m45",
@@ -1085,7 +1097,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes growth stage 10.5"
-      ]
+      ],
+      "source_page": 67
     },
     {
       "id": "evito-480-sc",
@@ -1127,7 +1140,8 @@
         "Feekes growth stage 10.5",
         "Feekes growth stage 10.5 (heading)",
         "Feekes growth stage 5"
-      ]
+      ],
+      "source_page": 67
     },
     {
       "id": "fortix",
@@ -1161,7 +1175,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes 10.5"
-      ]
+      ],
+      "source_page": 67
     },
     {
       "id": "headline",
@@ -1197,7 +1212,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes growth stage 10.5"
-      ]
+      ],
+      "source_page": 67
     },
     {
       "id": "lucento",
@@ -1229,7 +1245,8 @@
         "powdery mildew"
       ],
       "suppression_only_diseases": [],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 68
     },
     {
       "id": "microthiol-disperss",
@@ -1256,7 +1273,8 @@
         "Powdery mildew"
       ],
       "suppression_only_diseases": [],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 68
     },
     {
       "id": "miravis-ace",
@@ -1295,7 +1313,8 @@
         "Feekes 10.5.2 (mid-flowering)",
         "Feekes 2",
         "Feekes growth stage 10.3 (head emerging)"
-      ]
+      ],
+      "source_page": 68
     },
     {
       "id": "nexicor",
@@ -1333,7 +1352,8 @@
       "feekes_stage_mentions": [
         "Feekes growth stage 10.5",
         "Feekes growth stage 9"
-      ]
+      ],
+      "source_page": 68
     },
     {
       "id": "priaxor-xemium",
@@ -1370,7 +1390,8 @@
       "feekes_stage_mentions": [
         "Feekes growth stage 10.5",
         "Feekes growth stage 9"
-      ]
+      ],
+      "source_page": 69
     },
     {
       "id": "proline-480-sc",
@@ -1407,7 +1428,8 @@
       ],
       "feekes_stage_mentions": [
         "Feekes growth stage 10.51"
-      ]
+      ],
+      "source_page": 69
     },
     {
       "id": "prosaro-421-sc",
@@ -1439,7 +1461,8 @@
         "powdery mildew"
       ],
       "suppression_only_diseases": [],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 69
     },
     {
       "id": "serenade-aso",
@@ -1471,7 +1494,8 @@
         "streak"
       ],
       "suppression_only_diseases": [],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 69
     },
     {
       "id": "sonata",
@@ -1489,7 +1513,7 @@
       "rei": "4 hours",
       "target_diseases_text": "Leaf rust, stem rust, stripe rust, and powdery mildew",
       "resistance_management": "",
-      "restrictions": "Begin applications when conditions favor disease development and repeat at 7\u201314 day interval as needed. Use the higher rates and shorter intervals when disease pressure is high. Sonata has a 0-day pre-harvest interval. Sonata may be applied by ground, air (3-20 ga diluent) or chemigation.",
+      "restrictions": "Begin applications when conditions favor disease development and repeat at 7–14 day interval as needed. Use the higher rates and shorter intervals when disease pressure is high. Sonata has a 0-day pre-harvest interval. Sonata may be applied by ground, air (3-20 ga diluent) or chemigation.",
       "other_notes": {},
       "intro_note": "",
       "target_diseases": [
@@ -1499,7 +1523,8 @@
         "powdery mildew"
       ],
       "suppression_only_diseases": [],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 70
     },
     {
       "id": "sphaerex",
@@ -1537,7 +1562,8 @@
         "Fusarium head blight"
       ],
       "suppression_only_diseases": [],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 70
     },
     {
       "id": "stratego",
@@ -1572,7 +1598,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes growth stage 10.5"
-      ]
+      ],
+      "source_page": 70
     },
     {
       "id": "stratego-yld",
@@ -1607,7 +1634,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes growth stage 10.5"
-      ]
+      ],
+      "source_page": 70
     },
     {
       "id": "topguard",
@@ -1640,7 +1668,8 @@
       "suppression_only_diseases": [
         "Fusarium head blight"
       ],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 71
     },
     {
       "id": "topguard-eq",
@@ -1674,7 +1703,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes 10.54"
-      ]
+      ],
+      "source_page": 71
     },
     {
       "id": "trivapro",
@@ -1712,7 +1742,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes 10.5.4 (watery ripe)"
-      ]
+      ],
+      "source_page": 71
     },
     {
       "id": "twinline",
@@ -1749,7 +1780,8 @@
       "suppression_only_diseases": [],
       "feekes_stage_mentions": [
         "Feekes 10.5"
-      ]
+      ],
+      "source_page": 71
     },
     {
       "id": "vertisan",
@@ -1788,7 +1820,8 @@
       "feekes_stage_mentions": [
         "Feekes growth stage 10.51",
         "Feekes growth stage 9"
-      ]
+      ],
+      "source_page": 72
     },
     {
       "id": "viathon",
@@ -1822,7 +1855,8 @@
       "suppression_only_diseases": [
         "Fusarium head blight"
       ],
-      "feekes_stage_mentions": []
+      "feekes_stage_mentions": [],
+      "source_page": 72
     }
   ]
 }

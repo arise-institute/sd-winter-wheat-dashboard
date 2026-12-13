@@ -619,6 +619,8 @@ input[type="number"], input[type="search"], input[type="text"] {
 }
 .spray-add-btn:hover { background: var(--sd-blue); color: #fff; }
 .spray-disclaimer { margin-top: 10px; }
+.spray-picker-row { margin-top: 12px; }
+.spray-picker-row select { width: 100%; }
 
 /* --- Growth Stages (Feekes scale) tool --- */
 .growth-intro h3 { margin-top: 0; }
