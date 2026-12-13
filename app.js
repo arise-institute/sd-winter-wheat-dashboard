@@ -41,7 +41,7 @@ const state = {
   herbicideWeed: "", // weed name/search filter, "" = all
   herbicideSearch: "", // free-text/voice search filter
   weedImagesData: null, // lazy-loaded from weed_images.json (ID photos, non-blocking enhancement)
-  sprayCalc: { acres: "", gpa: "", tankSize: "", products: [] }, // Weeds tab spray/tank-mix calculator
+  sprayCalc: { acres: "", gpa: "", tankSize: "", products: [] }, // shared spray/tank-mix calculator (Herbicide + Fungicides + Pest tabs)
   growthStagesData: null,
   growthStageSelected: null,
   diseaseData: null, // lazy-loaded from disease_id_guide.json
@@ -927,7 +927,7 @@ function renderSprayCalculator() {
       </div>
       ${totalSprayGal != null ? `<div class="hint">Total spray solution for the field: ${totalSprayGal.toFixed(0)} gal${tankLoads != null ? ` &middot; ${tankLoads.toFixed(1)} tank load${Math.abs(tankLoads - 1) < 0.05 ? "" : "s"} of ${tank} gal` : ""}.</div>` : ""}
       ${rows}
-      <div class="hint spray-disclaimer">Always confirm the rate against the current product label &ndash; rates vary by weed size, soil type, and formulation. This tool only multiplies the number you enter; it does not verify label legality for your field.</div>
+      <div class="hint spray-disclaimer">Always confirm the rate against the current product label &ndash; rates vary by target, crop stage, and formulation. This tool only multiplies the number you enter; it does not verify label legality for your field.</div>
     </div>
   `;
 
@@ -1108,6 +1108,7 @@ function renderFungicideTool(host) {
     </div>
     <div id="fungicideRatings"></div>
     <div id="fungicideResults"></div>
+    <div id="sprayCalcHost"></div>
   `;
 
   document.querySelectorAll("#diseaseChipsF button").forEach(b => {
@@ -1124,6 +1125,7 @@ function renderFungicideTool(host) {
 
   renderFungicideRatings();
   renderFungicideResults();
+  renderSprayCalculator();
 }
 
 function renderFungicideRatings() {
@@ -1198,11 +1200,16 @@ function renderFungicideResults() {
 
   el.innerHTML = `<div class="hint advisor-count">${matches.length} product${matches.length === 1 ? "" : "s"} matched.</div>`
     + matches.map(fungicideCard).join("");
+
+  el.querySelectorAll("[data-spray-add]").forEach(btn => {
+    btn.onclick = () => addToSprayCalc(btn.dataset.sprayAdd, btn.dataset.sprayRates);
+  });
 }
 
 function fungicideCard(p) {
   const restricted = p.restricted_use ? `<span class="rating-badge rating-p">Restricted use</span>` : "";
   const frac = Array.isArray(p.frac_group) ? p.frac_group.join("+") : p.frac_group;
+  const ratesText = (p.application_rates || []).join(" | ");
   return `
     <details class="herb-card">
       <summary>
@@ -1214,6 +1221,7 @@ function fungicideCard(p) {
       <div class="herb-card-section"><strong>Targets:</strong> ${escapeHtml(p.target_diseases_text || "n/a")}</div>
       ${p.restrictions ? `<div class="herb-card-section">${escapeHtml(p.restrictions)}</div>` : ""}
       <div class="hint">REI: ${escapeHtml(p.rei || "not listed")} &middot; Source: 2026 SDSU Pest Management Guide, p.${p.source_page}</div>
+      <button type="button" class="spray-add-btn" data-spray-add="${escapeHtml(p.trade_names.join(" / "))}" data-spray-rates="${escapeHtml(ratesText)}">+ Add to spray calculator</button>
     </details>
   `;
 }
@@ -1250,6 +1258,7 @@ function renderPestTool(host) {
     </div>
     <div id="pestInfo"></div>
     <div id="pestResults"></div>
+    <div id="sprayCalcHost"></div>
   `;
 
   document.querySelectorAll("#pestChips button").forEach(b => {
@@ -1266,6 +1275,7 @@ function renderPestTool(host) {
 
   renderPestInfo();
   renderPestResults();
+  renderSprayCalculator();
 }
 
 function pestBiologyCard(b) {
@@ -1356,11 +1366,17 @@ function renderPestResults() {
 
   el.innerHTML = `<div class="hint advisor-count">${matches.length} product${matches.length === 1 ? "" : "s"} matched.</div>`
     + matches.map(pestCard).join("");
+
+  el.querySelectorAll("[data-spray-add]").forEach(btn => {
+    btn.onclick = () => addToSprayCalc(btn.dataset.sprayAdd, btn.dataset.sprayRates);
+  });
 }
 
 function pestCard(p) {
   const restricted = p.restricted_use ? `<span class="rating-badge rating-p">Restricted use</span>` : "";
-  const typeTag = p.treatment_type === "seed_treatment" ? "Seed treatment" : "Foliar";
+  const isFoliar = p.treatment_type !== "seed_treatment";
+  const typeTag = isFoliar ? "Foliar" : "Seed treatment";
+  const rateRef = (p.rates || []).join(" | ") || p.application_rate || p.restrictions || "";
   return `
     <details class="herb-card">
       <summary>
@@ -1372,6 +1388,7 @@ function pestCard(p) {
       <div class="herb-card-section"><strong>Targets:</strong> ${escapeHtml(p.targeted_insects_label_text || "n/a")}</div>
       ${p.restrictions ? `<div class="herb-card-section">${escapeHtml(p.restrictions)}</div>` : ""}
       <div class="hint">REI: ${escapeHtml(p.rei || "not listed")}${p.phi ? " &middot; PHI: " + escapeHtml(p.phi) : ""} &middot; Source: 2026 SDSU Pest Management Guide, p.${p.source_page}</div>
+      ${isFoliar ? `<button type="button" class="spray-add-btn" data-spray-add="${escapeHtml(p.trade_names.join(" / "))}" data-spray-rates="${escapeHtml(rateRef)}">+ Add to spray calculator</button>` : ""}
     </details>
   `;
 }
