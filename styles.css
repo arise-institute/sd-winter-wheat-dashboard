@@ -602,7 +602,11 @@ input[type="number"], input[type="search"], input[type="text"] {
 .empty-msg { color: var(--text-muted); font-size: 13.5px; padding: 20px 0; }
 
 .market-ticker-card { padding-bottom: 6px; }
-#tvTickerContainer { min-height: 46px; }
+.market-ticker-price { font-size: 28px; font-weight: 700; color: var(--text); display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 4px 0 6px; }
+.market-ticker-unit { font-size: 15px; font-weight: 500; color: var(--text-muted); margin-right: 4px; }
+.market-ticker-price .market-change-up, .market-ticker-price .market-change-down { font-size: 15px; font-weight: 600; }
+.market-change-up { color: #1a7f37; }
+.market-change-down { color: #cf222e; }
 #marketMap { height: 420px; width: 100%; border-radius: 10px; margin-top: 10px; z-index: 0; }
 .market-elevator-row { margin-top: 8px; }
 .leaflet-popup-content { font-size: 12.5px; line-height: 1.5; }

@@ -86,6 +86,7 @@ const state = {
   },
   grainBidsData: null, // lazy-loaded from grain_bids.json (USDA AMS, refreshed daily by GH Actions)
   elevatorsData: null, // lazy-loaded from sd_elevators.json (SD PUC licensed grain buyers, geocoded)
+  kcWheatFuturesData: null, // lazy-loaded from kc_wheat_futures.json (Yahoo Finance KE=F, refreshed daily by GH Actions)
   marketSearch: "", // free-text filter on elevator/company/town name
   userLocation: null, // {lat, lon} once the producer grants geolocation, else null
 };
@@ -1659,20 +1660,36 @@ function filterMarketElevators() {
   return list;
 }
 
-function injectTradingViewTicker(container) {
-  const script = document.createElement("script");
-  script.type = "text/javascript";
-  script.src = "https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";
-  script.async = true;
-  script.text = JSON.stringify({
-    symbols: [{ proName: "CBOT:KE1!", title: "KC HRW Wheat" }],
-    showSymbolLogo: false,
-    isTransparent: true,
-    displayMode: "regular",
-    colorTheme: "light",
-    locale: "en",
-  });
-  container.appendChild(script);
+/** TradingView's free ticker-tape embed can't resolve CBOT futures symbols
+ * (confirmed: CBOT:KE1!, CBOT:ZW1!, NYMEX:CL1!, COMEX:GC1! all show a
+ * permanent error icon in the anonymous/free embed -- futures data there
+ * needs a signed-in TradingView account). This quote is fetched server-side
+ * from Yahoo Finance's public chart API instead, the same daily-refresh
+ * pattern already used for grain_bids.json. */
+function kcWheatFuturesCard(q) {
+  if (!q) {
+    return `
+      <div class="card market-ticker-card">
+        <h3>Kansas City HRW Wheat futures</h3>
+        <div class="hint">Futures quote unavailable right now.</div>
+      </div>
+    `;
+  }
+  const up = q.change_per_bu > 0;
+  const down = q.change_per_bu < 0;
+  const arrow = up ? "&#9650;" : down ? "&#9660;" : "";
+  const changeClass = up ? "market-change-up" : down ? "market-change-down" : "";
+  const asOf = q.market_time_epoch ? new Date(q.market_time_epoch * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }) : "unknown";
+  return `
+    <div class="card market-ticker-card">
+      <h3>Kansas City HRW Wheat futures</h3>
+      <div class="market-ticker-price">
+        $${q.price_per_bu.toFixed(2)}<span class="market-ticker-unit">/bu</span>
+        <span class="${changeClass}">${arrow} ${Math.abs(q.change_per_bu).toFixed(2)} (${q.change_pct > 0 ? "+" : ""}${(q.change_pct || 0).toFixed(2)}%)</span>
+      </div>
+      <div class="hint">${escapeHtml(q.contract_label)} &middot; as of ${asOf} &middot; delayed quote via <a href="${q.source_url}" target="_blank" rel="noopener">Yahoo Finance</a>, for reference only &ndash; not a cash bid at any specific elevator.</div>
+    </div>
+  `;
 }
 
 function updateMarketMarkers() {
@@ -1740,14 +1757,15 @@ function renderMarketElevatorList() {
 
 function renderMarket() {
   const el = document.getElementById("page-market");
-  if (!state.grainBidsData || !state.elevatorsData) {
-    el.innerHTML = `<div class="card"><h2>Market Wheat</h2><div class="hint mgmt-coming-soon">Loading market data&hellip;</div></div>`;
+  if (!state.grainBidsData || !state.elevatorsData || !state.kcWheatFuturesData) {
+    el.innerHTML = `<div class="card"><h2>Market</h2><div class="hint mgmt-coming-soon">Loading market data&hellip;</div></div>`;
     const jobs = [];
     if (!state.grainBidsData) jobs.push(fetch("grain_bids.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { state.grainBidsData = d; }));
     if (!state.elevatorsData) jobs.push(fetch("sd_elevators.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { state.elevatorsData = d; }));
+    if (!state.kcWheatFuturesData) jobs.push(fetch("kc_wheat_futures.json", { cache: "no-store" }).then((r) => r.json()).then((d) => { state.kcWheatFuturesData = d; }).catch(() => { state.kcWheatFuturesData = false; }));
     Promise.all(jobs)
       .then(() => { if (state.page === "market") renderMarket(); })
-      .catch(() => { el.innerHTML = `<div class="card"><h2>Market Wheat</h2><div class="hint mgmt-coming-soon">Market data failed to load.</div></div>`; });
+      .catch(() => { el.innerHTML = `<div class="card"><h2>Market</h2><div class="hint mgmt-coming-soon">Market data failed to load.</div></div>`; });
     return;
   }
 
@@ -1771,15 +1789,9 @@ function renderMarket() {
   }
 
   el.innerHTML = `
-    <div class="card market-ticker-card">
-      <h3>Kansas City HRW Wheat &mdash; live</h3>
-      <div class="tradingview-widget-container" id="tvTickerContainer">
-        <div class="tradingview-widget-container__widget"></div>
-      </div>
-      <div class="hint">Live futures quote (CBOT:KE1!, continuous contract) via TradingView, for reference only &ndash; not a cash bid at any specific elevator.</div>
-    </div>
+    ${kcWheatFuturesCard(state.kcWheatFuturesData)}
     <div class="card">
-      <h2>Market Wheat</h2>
+      <h2>Market</h2>
       <div class="hint">Find SD grain elevators near you and today's USDA-reported regional wheat bid.</div>
     </div>
     ${bidTable(bids.hrw_wheat_bids, "Hard Red Winter (HRW) wheat bids by region")}
@@ -1797,7 +1809,6 @@ function renderMarket() {
     <div id="marketElevatorList"></div>
   `;
 
-  injectTradingViewTicker(document.getElementById("tvTickerContainer"));
   initMarketMap();
 
   document.getElementById("marketSearch").oninput = (e) => {

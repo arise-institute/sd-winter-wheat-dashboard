@@ -304,8 +304,7 @@ heading-date/maturity records) or after any change to
     values for all three zones before shipping. Source: SDSU Extension's
     [Crop Budgets](https://extension.sdstate.edu/crop-budgets) page
     (Sarah Sellars; originally developed by Jack Davis).
-- **Market Wheat** &mdash; a live Kansas City HRW wheat futures ticker
-  (TradingView widget, `CBOT:KE1!` continuous contract) at the top, today's
+- **Market** &mdash; a Kansas City HRW wheat futures quote at the top, today's
   USDA-reported HRW/HRS wheat bid tables by region, and a Leaflet/OpenStreetMap
   map of every SD PUC-licensed grain buyer/warehouse. Search or use
   geolocation to find elevators near you; clicking a pin shows the current
@@ -317,13 +316,24 @@ heading-date/maturity records) or after any change to
     of guessing. Region assignment is this dashboard's own nearest-anchor
     approximation (USDA doesn't publish a county-level crosswalk for its 5
     named regions), not an official boundary.
+  - The futures quote is fetched server-side from Yahoo Finance's public
+    chart API (`KE=F`, front-month continuous KC HRW wheat futures) into
+    `kc_wheat_futures.json` by `scripts/fetch_kc_wheat_futures.py`, on the
+    same GitHub Actions schedule as the grain bids. TradingView's free
+    ticker-tape embed was tried first but can't resolve CBOT/NYMEX/COMEX
+    futures symbols at all in the anonymous embed (confirmed by testing
+    `CBOT:KE1!`, `CBOT:ZW1!`, `NYMEX:CL1!`, `COMEX:GC1!` side by side with a
+    working ETF/forex symbol -- every futures symbol showed a permanent
+    error icon, since that data needs a signed-in TradingView account), so
+    it was dropped in favor of this static fetch-and-display.
   - Data: `grain_bids.json` (USDA AMS / SD Dept. of Ag Market News, report
     [AMS_3186](https://www.ams.usda.gov/mnreports/AMS_3186.pdf), parsed by
-    `scripts/parse_grain_bids.py`) refreshes automatically on a GitHub
-    Actions schedule (`.github/workflows/update-grain-bids.yml`, ~7-8am
-    Central most weekday mornings, not DST-adjusted). `sd_elevators.json`
-    (SD PUC licensed grain buyer/warehouse list, geocoded) is static and
-    updated manually as needed.
+    `scripts/parse_grain_bids.py`) and `kc_wheat_futures.json` refresh
+    automatically on a GitHub Actions schedule
+    (`.github/workflows/update-grain-bids.yml`, ~7-8am Central most weekday
+    mornings, not DST-adjusted). `sd_elevators.json` (SD PUC licensed grain
+    buyer/warehouse list, geocoded) is static and updated manually as
+    needed.
 - **Data Source** &mdash; a link to the SDSU Extension winter wheat variety
   trial results page.
 
