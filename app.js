@@ -2133,7 +2133,7 @@ function renderMarket() {
     </div>
     ${bidTable(bids.hrw_wheat_bids, "Hard Red Winter (HRW) wheat bids by region")}
     ${bidTable(bids.hrs_wheat_bids, "Hard Red Spring (HRS) wheat bids by region, for comparison")}
-    <div class="hint">Report date: ${escapeHtml(bids.report_date || "unknown")} &middot; Source: <a href="${bids.source_url}" target="_blank" rel="noopener">USDA AMS / SD Dept. of Ag Market News</a>, refreshed automatically most weekday mornings.</div>
+    <div class="hint">Report date: ${escapeHtml(bids.report_date || "unknown")} &middot; refreshed automatically most weekday mornings.</div>
     <div class="card">
       <h3>Elevator map</h3>
       <div class="advisor-search-row">
@@ -3099,29 +3099,66 @@ function renderSources() {
         <h3>State Variety Testing / Crop Variety Testing</h3>
         <p><a href="https://extension.sdstate.edu/winter-wheat-variety-trial-results" target="_blank" rel="noopener">extension.sdstate.edu/winter-wheat-variety-trial-results</a></p>
       </div>
+      <div class="source-entry">
+        <h3>Certified Seed Directory</h3>
+        <p class="hint"><a href="https://www.sdcrop.org/" target="_blank" rel="noopener">SD Crop Improvement Association</a></p>
+      </div>
     </div>
     <div class="card sources-body">
       <h2>Wheat Management guides &amp; disclaimers</h2>
       <div class="source-entry">
-        <h3>2026 South Dakota Pest Management Guide &ndash; Wheat (SDSU Extension, S-0041-04-26)</h3>
-        <p class="hint">Source for the Herbicide, Fungicides, and Pest tools. <a href="https://extension.sdstate.edu/sites/default/files/2026-01/S-0041-04-26.pdf" target="_blank" rel="noopener">Full guide (PDF)</a></p>
-        <p class="hint"><strong>Herbicide:</strong> Information is based on South Dakota Agricultural Experiment Station research and other research or observations; herbicides are included only after EPA registration for residue tolerances. This is a summary and does not imply a guarantee &ndash; the product label is the legal source of information and always governs. Rates, costs, and restrictions can change; consult the current product label and your dealer before applying.</p>
-        <p class="hint"><strong>Fungicides:</strong> For general guidance only. Always read and follow the actual product label before applying any fungicide; rates, restrictions and pre-harvest intervals here are condensed from the 2026 SDSU Pest Management Guide and may not reflect the most current label.</p>
-        <p class="hint"><strong>Pest:</strong> Information is based on South Dakota Agricultural Experiment Station research and other research or observations; insecticides are included only after EPA registration. This is a summary and does not imply a guarantee &ndash; the product label is the legal source of information and always takes precedence. Insecticides covered here are restricted use and require a South Dakota pesticide applicator license. Always read and follow the label. This guide does not include per-pest scouting thresholds or biology/life-cycle detail &ndash; for scouting guidance, consult SDSU Extension's iGrow pest alerts and your local Extension Field Specialist.</p>
+        <h3>Herbicide, Fungicides &amp; Pest</h3>
+        <p class="hint"><a href="https://extension.sdstate.edu/sites/default/files/2026-01/S-0041-04-26.pdf" target="_blank" rel="noopener">2026 SD Pest Management Guide &ndash; Wheat</a>, SDSU Extension.</p>
+        <p class="hint">Summary only &ndash; always follow the current product label. Restricted-use products require a SD applicator license.</p>
+        <p class="hint">Photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (credited in-app).</p>
+      </div>
+      <div class="source-entry">
+        <h3>Weeds</h3>
+        <p class="hint"><a href="https://growiwm.org/weed-management-toolbox/" target="_blank" rel="noopener">GROW IWM</a> &middot; photos: <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a> (credited in-app).</p>
+      </div>
+      <div class="source-entry">
+        <h3>Fertility</h3>
+        <p class="hint"><a href="https://extension.sdstate.edu/sites/default/files/2019-03/P-00039_0.pdf" target="_blank" rel="noopener">EC750 Fertilizer Recommendations</a> &middot; <a href="https://extension.sdstate.edu/winter-wheat-and-nitrogen-decisions-2027-growing-season" target="_blank" rel="noopener">Winter Wheat &amp; Nitrogen Decisions</a>, SDSU Extension.</p>
       </div>
       <div class="source-entry">
         <h3>Planting Information</h3>
-        <p class="hint"><a href="https://extension.sdstate.edu/winter-wheat-decisions" target="_blank" rel="noopener">Winter Wheat Decisions</a> &middot; <a href="https://extension.sdstate.edu/hessian-fly-winter-wheat-planting-date-considerations" target="_blank" rel="noopener">Hessian Fly: Planting Date Considerations</a></p>
+        <p class="hint"><a href="https://extension.sdstate.edu/winter-wheat-planting-considerations" target="_blank" rel="noopener">Planting Considerations</a> &middot; <a href="https://extension.sdstate.edu/winter-wheat-decisions" target="_blank" rel="noopener">Winter Wheat Decisions</a> &middot; <a href="https://extension.sdstate.edu/hessian-fly-winter-wheat-planting-date-considerations" target="_blank" rel="noopener">Hessian Fly</a> &middot; <a href="https://extension.sdstate.edu/wheat-seed-testing-pure-live-seed-and-seeding-rates" target="_blank" rel="noopener">Seeding Rates</a> &middot; <a href="https://extension.sdstate.edu/sites/default/files/2020-03/S-0005-08-Wheat.pdf" target="_blank" rel="noopener">iGrow Ch. 8</a>, SDSU Extension.</p>
       </div>
       <div class="source-entry">
         <h3>Growth Stages (Feekes scale)</h3>
-        <p class="hint">Stage descriptions, management notes, and close-up diagrams are from <a href="https://bookstore.ksre.ksu.edu/item/wheat-growth-and-development-poster-20x30_MF3300" target="_blank" rel="noopener">Lollato, R. (2018). Wheat Growth and Development. MF3300</a>, Kansas State University Agricultural Experiment Station and Cooperative Extension Service, in partnership with Kansas Wheat.</p>
+        <p class="hint"><a href="https://bookstore.ksre.ksu.edu/item/wheat-growth-and-development-poster-20x30_MF3300" target="_blank" rel="noopener">Lollato (2018), Wheat Growth and Development, MF3300</a>, Kansas State University.</p>
       </div>
       <div class="source-entry">
         <h3>Disease ID</h3>
-        <p class="hint">Decision-support summary of SDSU Extension disease-ID guides, not a diagnosis. When unsure, submit a sample to the SDSU Plant Diagnostic Clinic.</p>
-        <p class="hint">&middot; <a href="https://extension.sdstate.edu/grass-diseases-south-dakota-identification-guide" target="_blank" rel="noopener">Grass Diseases of South Dakota: An Identification Guide (2026)</a></p>
-        <p class="hint">&middot; <a href="https://extension.sdstate.edu/wheat-diseases-identification-pocket-guide" target="_blank" rel="noopener">Wheat Diseases Identification Pocket Guide (2018)</a></p>
+        <p class="hint"><a href="https://extension.sdstate.edu/grass-diseases-south-dakota-identification-guide" target="_blank" rel="noopener">Grass Diseases of SD (2026)</a> &middot; <a href="https://extension.sdstate.edu/wheat-diseases-identification-pocket-guide" target="_blank" rel="noopener">Wheat Diseases ID Pocket Guide (2018)</a>, SDSU Extension.</p>
+        <p class="hint">Not a diagnosis &ndash; submit samples to the SDSU Plant Diagnostic Clinic.</p>
+      </div>
+    </div>
+    <div class="card sources-body">
+      <h2>Crop Budget</h2>
+      <div class="source-entry">
+        <p class="hint">2026 Crop Production Budgets, P-00138-2026, SDSU Extension.</p>
+      </div>
+    </div>
+    <div class="card sources-body">
+      <h2>Market</h2>
+      <div class="source-entry">
+        <h3>Grain bids</h3>
+        <p class="hint"><a href="https://www.ams.usda.gov/mnreports/AMS_3186.pdf" target="_blank" rel="noopener">USDA AMS / SD Dept. of Ag Market News</a></p>
+      </div>
+      <div class="source-entry">
+        <h3>KC HRW wheat futures</h3>
+        <p class="hint"><a href="https://finance.yahoo.com/quote/KE=F/" target="_blank" rel="noopener">Yahoo Finance</a>, symbol KE=F (delayed).</p>
+      </div>
+      <div class="source-entry">
+        <h3>Elevator map</h3>
+        <p class="hint"><a href="https://puc.sd.gov/warehouse/" target="_blank" rel="noopener">SD PUC Grain Warehouse/Buyer list</a></p>
+      </div>
+    </div>
+    <div class="card sources-body">
+      <h2>Maps</h2>
+      <div class="source-entry">
+        <p class="hint">Map tiles &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
       </div>
     </div>
   `;
