@@ -522,7 +522,6 @@ function renderGrowthStagesTool(host) {
         <button type="button" class="growth-nav-btn" id="growthPrev" ${idx <= 0 ? "disabled" : ""}>&larr; Previous stage</button>
         <button type="button" class="growth-nav-btn" id="growthNext" ${idx >= stages.length - 1 ? "disabled" : ""}>Next stage &rarr;</button>
       </div>
-      <div class="hint">Source: <a href="${escapeHtml(data.source_url)}" target="_blank" rel="noopener">${escapeHtml(data.source)}</a></div>
     </div>
   `;
 
@@ -1628,7 +1627,6 @@ function renderPlantingTool(host) {
     <div class="card fert-card">
       <h3>Dates to know for South Dakota</h3>
       ${data.regional_notes.map(n => `<div class="herb-card-section"><strong>${escapeHtml(n.label)}:</strong> ${escapeHtml(n.text)}</div>`).join("")}
-      <div class="hint">Sources: <a href="${data.winter_wheat_decisions_url}" target="_blank" rel="noopener">Winter Wheat Decisions</a> &middot; <a href="${data.hessian_fly_source_url}" target="_blank" rel="noopener">Hessian Fly: Planting Date Considerations</a></div>
     </div>
     <div class="card fert-card">
       <h3>Seed &amp; planting window</h3>
@@ -3107,6 +3105,10 @@ function renderSources() {
         <p class="hint"><strong>Herbicide:</strong> Information is based on South Dakota Agricultural Experiment Station research and other research or observations; herbicides are included only after EPA registration for residue tolerances. This is a summary and does not imply a guarantee &ndash; the product label is the legal source of information and always governs. Rates, costs, and restrictions can change; consult the current product label and your dealer before applying.</p>
         <p class="hint"><strong>Fungicides:</strong> For general guidance only. Always read and follow the actual product label before applying any fungicide; rates, restrictions and pre-harvest intervals here are condensed from the 2026 SDSU Pest Management Guide and may not reflect the most current label.</p>
         <p class="hint"><strong>Pest:</strong> Information is based on South Dakota Agricultural Experiment Station research and other research or observations; insecticides are included only after EPA registration. This is a summary and does not imply a guarantee &ndash; the product label is the legal source of information and always takes precedence. Insecticides covered here are restricted use and require a South Dakota pesticide applicator license. Always read and follow the label. This guide does not include per-pest scouting thresholds or biology/life-cycle detail &ndash; for scouting guidance, consult SDSU Extension's iGrow pest alerts and your local Extension Field Specialist.</p>
+      </div>
+      <div class="source-entry">
+        <h3>Planting Information</h3>
+        <p class="hint"><a href="https://extension.sdstate.edu/winter-wheat-decisions" target="_blank" rel="noopener">Winter Wheat Decisions</a> &middot; <a href="https://extension.sdstate.edu/hessian-fly-winter-wheat-planting-date-considerations" target="_blank" rel="noopener">Hessian Fly: Planting Date Considerations</a></p>
       </div>
       <div class="source-entry">
         <h3>Growth Stages (Feekes scale)</h3>
