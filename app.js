@@ -42,6 +42,8 @@ const state = {
   herbicideSearch: "", // free-text/voice search filter
   weedImagesData: null, // lazy-loaded from weed_images.json (ID photos, non-blocking enhancement)
   sprayCalc: { acres: "", gpa: "", tankSize: "", products: [] }, // Weeds tab spray/tank-mix calculator
+  growthStagesData: null,
+  growthStageSelected: null,
   diseaseData: null, // lazy-loaded from disease_id_guide.json
   diseasePart: "", // plant-part filter, "" = all
   diseaseSearch: "", // free-text/voice search filter
@@ -327,6 +329,7 @@ function renderAll() {
 
 const MANAGEMENT_SUBPAGES = [
   { key: "planting", label: "Planting" },
+  { key: "growth_stages", label: "Growth Stages" },
   { key: "fertility", label: "Fertility" },
   { key: "herbicide", label: "Weeds" },
   { key: "disease", label: "Disease ID" },
@@ -358,6 +361,7 @@ function renderManagement() {
   else if (state.managementSubpage === "fertility") renderFertilityTool(host);
   else if (state.managementSubpage === "planting") renderPlantingTool(host);
   else if (state.managementSubpage === "budget") renderCropBudgetTool(host);
+  else if (state.managementSubpage === "growth_stages") renderGrowthStagesTool(host);
   else renderManagementComingSoon(host, state.managementSubpage);
 }
 
@@ -447,6 +451,90 @@ function ratingBadge(code, kind) {
 function renderManagementComingSoon(host, key) {
   const label = MANAGEMENT_SUBPAGES.find(s => s.key === key)?.label || key;
   host.innerHTML = `<div class="hint mgmt-coming-soon">${label} tool coming soon.</div>`;
+}
+
+// --- Growth Stages (Feekes scale) ----------------------------------------
+
+function growthCategoryColor(data, categoryId) {
+  const c = data.categories.find(c => c.id === categoryId);
+  return c ? c.color : "#5a6474";
+}
+
+function renderGrowthStagesTool(host) {
+  if (!state.growthStagesData) {
+    host.innerHTML = `<div class="hint">Loading growth-stage guide...</div>`;
+    fetch("wheat_growth_stages.json", { cache: "no-store" })
+      .then(r => r.json())
+      .then(data => {
+        state.growthStagesData = data;
+        if (!state.growthStageSelected) state.growthStageSelected = data.stages[0].id;
+        if (state.page === "management" && state.managementSubpage === "growth_stages") renderGrowthStagesTool(document.getElementById("mgmtSubpageHost"));
+      })
+      .catch(() => { host.innerHTML = `<div class="empty-msg">Could not load the growth-stage guide right now.</div>`; });
+    return;
+  }
+
+  const data = state.growthStagesData;
+  if (!state.growthStageSelected) state.growthStageSelected = data.stages[0].id;
+  const stages = data.stages;
+  const idx = stages.findIndex(s => s.id === state.growthStageSelected);
+  const stage = stages[idx] || stages[0];
+  const color = growthCategoryColor(data, stage.category);
+
+  host.innerHTML = `
+    <div class="card growth-intro">
+      <h3>Wheat Growth Stages &ndash; Feekes Scale</h3>
+      <div class="hint">Tap a stage below, or use the quick ID helper, to see a close-up of what that stage looks like in the field and what to do about it.</div>
+      <img class="growth-overview-img" src="${escapeHtml(data.overview_image)}" alt="Overview of all Feekes wheat growth stages, 1 through 11.4">
+    </div>
+
+    <details class="card growth-quickid" open>
+      <summary><h3 style="display:inline">Not sure which stage you're in? Quick ID</h3></summary>
+      <div class="advisor-chips growth-quickid-chips">
+        ${data.quick_id.map(q => `<button data-goto="${escapeHtml(q.stage)}">${escapeHtml(q.label)}</button>`).join("")}
+      </div>
+    </details>
+
+    <div class="card growth-stepper-card">
+      <div class="seg growth-stepper" id="growthStepper">
+        ${stages.map(s => `
+          <button data-stage="${s.id}" class="growth-step-btn ${s.id === stage.id ? "active" : ""}" style="${s.id === stage.id ? `background:${growthCategoryColor(data, s.category)};border-color:${growthCategoryColor(data, s.category)}` : `border-color:${growthCategoryColor(data, s.category)}33`}">${escapeHtml(s.feekes)}</button>
+        `).join("")}
+      </div>
+    </div>
+
+    <div class="card growth-stage-card" style="border-top:5px solid ${color}">
+      <div class="growth-stage-head">
+        <span class="growth-stage-badge" style="background:${color}">Feekes ${escapeHtml(stage.feekes)}</span>
+        <h3>${escapeHtml(stage.title)}</h3>
+      </div>
+      <img class="growth-stage-img" src="${escapeHtml(stage.image)}" alt="Close-up diagram of wheat at Feekes ${escapeHtml(stage.feekes)}, ${escapeHtml(stage.title)}">
+      <p>${escapeHtml(stage.description)}</p>
+      ${stage.facts ? `<div class="growth-fact-row">${stage.facts.map(f => `<span class="growth-fact-chip">${escapeHtml(f)}</span>`).join("")}</div>` : ""}
+      <div class="growth-mgmt"><strong>Management:</strong> ${escapeHtml(stage.management)}</div>
+      ${stage.category === "stem_elongation" ? `
+        <details class="growth-science-note">
+          <summary>${escapeHtml(data.head_development_note.title)}</summary>
+          <p>${escapeHtml(data.head_development_note.text)}</p>
+        </details>
+      ` : ""}
+      <div class="growth-nav-row">
+        <button type="button" class="growth-nav-btn" id="growthPrev" ${idx <= 0 ? "disabled" : ""}>&larr; Previous stage</button>
+        <button type="button" class="growth-nav-btn" id="growthNext" ${idx >= stages.length - 1 ? "disabled" : ""}>Next stage &rarr;</button>
+      </div>
+      <div class="hint">Source: <a href="${escapeHtml(data.source_url)}" target="_blank" rel="noopener">${escapeHtml(data.source)}</a></div>
+    </div>
+  `;
+
+  const goTo = (id) => { state.growthStageSelected = id; renderGrowthStagesTool(host); };
+  host.querySelectorAll("[data-goto]").forEach(b => { b.onclick = () => goTo(b.dataset.goto); });
+  host.querySelectorAll("[data-stage]").forEach(b => { b.onclick = () => goTo(b.dataset.stage); });
+  const activeStep = host.querySelector(".growth-step-btn.active");
+  if (activeStep) activeStep.scrollIntoView({ inline: "center", block: "nearest" });
+  const prevBtn = document.getElementById("growthPrev");
+  const nextBtn = document.getElementById("growthNext");
+  if (prevBtn) prevBtn.onclick = () => { if (idx > 0) goTo(stages[idx - 1].id); };
+  if (nextBtn) nextBtn.onclick = () => { if (idx < stages.length - 1) goTo(stages[idx + 1].id); };
 }
 
 // --- Herbicide Advisor --------------------------------------------------
@@ -3019,6 +3107,10 @@ function renderSources() {
         <p class="hint"><strong>Herbicide:</strong> Information is based on South Dakota Agricultural Experiment Station research and other research or observations; herbicides are included only after EPA registration for residue tolerances. This is a summary and does not imply a guarantee &ndash; the product label is the legal source of information and always governs. Rates, costs, and restrictions can change; consult the current product label and your dealer before applying.</p>
         <p class="hint"><strong>Fungicides:</strong> For general guidance only. Always read and follow the actual product label before applying any fungicide; rates, restrictions and pre-harvest intervals here are condensed from the 2026 SDSU Pest Management Guide and may not reflect the most current label.</p>
         <p class="hint"><strong>Pest:</strong> Information is based on South Dakota Agricultural Experiment Station research and other research or observations; insecticides are included only after EPA registration. This is a summary and does not imply a guarantee &ndash; the product label is the legal source of information and always takes precedence. Insecticides covered here are restricted use and require a South Dakota pesticide applicator license. Always read and follow the label. This guide does not include per-pest scouting thresholds or biology/life-cycle detail &ndash; for scouting guidance, consult SDSU Extension's iGrow pest alerts and your local Extension Field Specialist.</p>
+      </div>
+      <div class="source-entry">
+        <h3>Growth Stages (Feekes scale)</h3>
+        <p class="hint">Stage descriptions, management notes, and close-up diagrams are from <a href="https://bookstore.ksre.ksu.edu/item/wheat-growth-and-development-poster-20x30_MF3300" target="_blank" rel="noopener">Lollato, R. (2018). Wheat Growth and Development. MF3300</a>, Kansas State University Agricultural Experiment Station and Cooperative Extension Service, in partnership with Kansas Wheat.</p>
       </div>
       <div class="source-entry">
         <h3>Disease ID</h3>

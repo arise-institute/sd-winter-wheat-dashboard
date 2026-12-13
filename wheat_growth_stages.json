@@ -1,0 +1,219 @@
+{
+  "source": "Lollato, R. (2018). Wheat Growth and Development. MF3300. Kansas State University Agricultural Experiment Station and Cooperative Extension Service, in partnership with Kansas Wheat.",
+  "source_url": "https://bookstore.ksre.ksu.edu/item/wheat-growth-and-development-poster-20x30_MF3300",
+  "source_pdf_url": "https://bookstore.ksre.ksu.edu/pubs/MF3300.pdf",
+  "overview_image": "images/wheat_stages/overview_strip.jpg",
+  "categories": [
+    { "id": "leaf_tiller", "label": "Leaf and Tiller Development", "color": "#2f8f3f" },
+    { "id": "stem_elongation", "label": "Stem Elongation", "color": "#c7791f" },
+    { "id": "heading_flowering", "label": "Heading and Flowering", "color": "#4b3f8f" },
+    { "id": "grain_filling", "label": "Grain Filling", "color": "#0f7a68" },
+    { "id": "ripening", "label": "Ripening", "color": "#1783c9" }
+  ],
+  "head_development_note": {
+    "title": "Behind the scenes: head development (Feekes 3-9)",
+    "text": "The microscopic head is developing inside the pseudo-stem well before you can see it. Double ridge: primordia that will become spikelets become visible once vernalization requirements are met; floret initiation starts slightly above the middle of the microscopic head and moves outward, and the number of florets initiated determines the potential number of kernels per head. Terminal spikelet (occurs at Feekes 5): marks the completion of the spikelet-initiation phase -- the number of spikelets per head has now been determined. Head growth: rapid head growth happens in parallel with stem elongation during Feekes 6 through 9, as florets become ready for pollination and fertilization. Head emergence: tiller development synchronizes with the main stem, so flowering occurs almost simultaneously on the main stem and tillers, regardless of differences in when the tillers formed."
+  },
+  "stages": [
+    {
+      "id": "germination",
+      "feekes": "Pre-1",
+      "title": "Germination",
+      "category": "leaf_tiller",
+      "image": "images/wheat_stages/germination.jpg",
+      "description": "Seeds absorb water and oxygen. The radicle, seminal roots, and the coleoptile (the leaf-like structure enclosing the first true leaf) emerge from the seed. Temperatures between 54 and 77 degrees Fahrenheit are optimal for germination.",
+      "management": "Use certified seed or ensure good seed cleaning and sizing. Fungicide and insecticide seed treatments can help manage early-season diseases and insect pests. Soil test and ensure 30 to 40 pounds of nitrogen per acre are available for fall growth. In dual-purpose systems, ensure 40 pounds of nitrogen per acre are available per 1,000 pounds per acre of forage goal."
+    },
+    {
+      "id": "feekes1",
+      "feekes": "1",
+      "title": "Emergence",
+      "category": "leaf_tiller",
+      "image": "images/wheat_stages/feekes1.jpg",
+      "description": "Emerging from the soil, the coleoptile stops growing when it senses light. The first true leaf emerges through the tip of the coleoptile. Three leaves fully develop before tillering initiation. The seminal rooting system expands. The crown forms between the seed and soil surface.",
+      "management": "Scout for proper emergence with a targeted stand of 15 to 25 plants per square foot, depending on annual precipitation. Monitor fields for fall armyworm and other early-season pests."
+    },
+    {
+      "id": "feekes2",
+      "feekes": "2",
+      "title": "Tillering initiation",
+      "category": "leaf_tiller",
+      "image": "images/wheat_stages/feekes2.jpg",
+      "description": "Tillers are initially encased in a protective structure called the prophyll. If there are three leaves visible, a tiller will be at the base of the first leaf. Fall-formed tillers contribute more to grain yield than spring-formed tillers. The crown root system starts to develop.",
+      "management": "In dual-purpose systems, start grazing only after establishment of crown roots, which anchor plants in the soil."
+    },
+    {
+      "id": "feekes3_fall",
+      "feekes": "3",
+      "title": "Continued tillering",
+      "category": "leaf_tiller",
+      "image": "images/wheat_stages/feekes3_fall.jpg",
+      "description": "Primary tillers develop in the axils of the first four or more true leaves of the main stem. Secondary tillers may develop from the base of primary tillers. Tiller development is prioritized based on their sequential formation. The development of the crown root system increases extensively. 5 to 15 percent of the total dry matter is accumulated by this stage, depending on sowing date, seeding rate, fertility, fall temperatures, and moisture availability.",
+      "management": "Scout for insect pests and weeds. Fall herbicide applications generally provide better control, reducing weed competition."
+    },
+    {
+      "id": "winter_dormancy",
+      "feekes": "--",
+      "title": "Winter dormancy (vernalization)",
+      "category": "leaf_tiller",
+      "image": "images/wheat_stages/winter_dormancy.jpg",
+      "description": "Gradually lowering temperatures and shortening day length induce winter hardiness in winter wheat. Vernalization requirements range from three to eight weeks of temperatures below 50 degrees Fahrenheit.",
+      "management": "Manage stocking density in dual-purpose wheat systems and try to maintain 60 percent canopy coverage."
+    },
+    {
+      "id": "feekes3_spring",
+      "feekes": "3",
+      "title": "Completion of tillering",
+      "category": "leaf_tiller",
+      "image": "images/wheat_stages/feekes3_spring.jpg",
+      "description": "Once vernalization requirements are met, the growing point differentiates and the embryonic head reaches the double ridge stage. Depending on the season and planting date, some tillering occurs in spring. Genetic potential and environmental conditions determine the number of tillers on a plant. Tillers with three or more leaves are nutritionally independent from the main stem.",
+      "management": "If fewer than 70 tillers per square foot are present, an early nitrogen application can increase spring tillering to compensate for thin stands."
+    },
+    {
+      "id": "feekes4",
+      "feekes": "4",
+      "title": "Leaf sheaths lengthen (spring greenup)",
+      "category": "leaf_tiller",
+      "image": "images/wheat_stages/feekes4.jpg",
+      "description": "Leaf sheaths begin to lengthen. The pseudo-stem, a succession of leaf sheaths wrapped around each other, starts to become erect.",
+      "management": "Ideal time to make single spring nitrogen applications based on yield goal. Scout for insects and weeds."
+    },
+    {
+      "id": "feekes5",
+      "feekes": "5",
+      "title": "Leaf sheaths strongly erect",
+      "category": "stem_elongation",
+      "image": "images/wheat_stages/feekes5.jpg",
+      "description": "The pseudo-stem is strongly erect and leaf sheaths are elongated. The developing head reaches the terminal spikelet stage and is pushed up into the pseudo-stem. The potential number of spikelets per head is determined at Feekes 5. The first hollow-stem stage occurs when there is approximately 0.6 inch of hollow stem below the developing head.",
+      "facts": ["Crop water use is about 0.1 inch per day."],
+      "management": "Ideal time for a second nitrogen application if split-applying in the spring. Cattle should be removed from dual-purpose wheat before first hollow stem."
+    },
+    {
+      "id": "feekes6",
+      "feekes": "6",
+      "title": "First node of stem visible (jointing)",
+      "category": "stem_elongation",
+      "image": "images/wheat_stages/feekes6.jpg",
+      "description": "The first node of the stem becomes visible as a result of internode elongation. Nodes are stacked and move up as the internodes elongate, much like a telescope. Sensitivity to low temperatures increases as the developing head is pushed up by the expanding stem.",
+      "facts": ["Crop water demand increases to about 0.25 inch per day.", "Approximately 25 percent of the total dry matter is accumulated by this stage."],
+      "management": "Consider a first fungicide application under significant disease pressure. Do not apply dicamba or 2,4-D after wheat reaches jointing, and avoid equipment with wide tires."
+    },
+    {
+      "id": "feekes7",
+      "feekes": "7",
+      "title": "Second node of stem visible",
+      "category": "stem_elongation",
+      "image": "images/wheat_stages/feekes7.jpg",
+      "description": "As the second node of the stem becomes visible, the next-to-last leaf is just visible. Demand for water and nutrients increases. Temperatures lower than 24 degrees Fahrenheit can damage the developing head.",
+      "management": "Plant growth regulators may be applied at this growth stage. Scout for insects, weeds, and diseases."
+    },
+    {
+      "id": "feekes8",
+      "feekes": "8",
+      "title": "Last leaf just visible",
+      "category": "stem_elongation",
+      "image": "images/wheat_stages/feekes8.jpg",
+      "description": "The flag leaf starts to emerge from the whorl above the third or fourth node. Strong partitioning of photosynthates to the developing head begins.",
+      "facts": ["Crop water demand increases to about 0.3 inch per day.", "Approximately 45 percent of the total dry matter is accumulated by this stage."],
+      "management": "To maintain optimal leaf area, scout for diseases and pests."
+    },
+    {
+      "id": "feekes9",
+      "feekes": "9",
+      "title": "Ligule of flag leaf visible",
+      "category": "stem_elongation",
+      "image": "images/wheat_stages/feekes9.jpg",
+      "description": "The flag leaf is completely emerged from the whorl. The flag leaf and the next-to-last leaf (penultimate leaf) combined account for 70 to 90 percent of the photosynthates used for grain fill and must be protected for the plant to develop to its full potential.",
+      "management": "Scout for insects and diseases. Consider a fungicide application to protect the flag leaf if foliar diseases are present on the lower canopy. Nitrogen application at this stage can increase grain protein levels."
+    },
+    {
+      "id": "feekes10",
+      "feekes": "10",
+      "title": "Boot",
+      "category": "stem_elongation",
+      "image": "images/wheat_stages/feekes10.jpg",
+      "description": "The head is inside the leaf sheath, giving it a swollen appearance. The flag leaf sheath and peduncle elongate and the developing head is pushed through the flag leaf sheath. Temperatures below 28 degrees Fahrenheit may cause damage to the developing head.",
+      "management": "Scout for insects, weeds, and diseases. Application of 2,4-D after wheat reaches the boot stage can result in trapped heads, missing florets, or twisted awns."
+    },
+    {
+      "id": "feekes10_1_10_5",
+      "feekes": "10.1-10.5",
+      "title": "Heading",
+      "category": "heading_flowering",
+      "image": "images/wheat_stages/feekes10_1_10_5.jpg",
+      "description": "The first heads escape through a split in the flag leaf sheath at Feekes 10.1. All heads are out of the sheath at Feekes 10.5. It usually takes 3 to 5 days for the head to fully extend above the flag leaf. Temperatures below 30 degrees Fahrenheit may damage the developing head.",
+      "facts": ["Crop water demand can exceed 0.3 inch per day during heading through the soft dough stage."],
+      "management": "Scout for insects, weeds, and diseases. A fungicide application may be considered to protect heads from scab. Check the fungicide label for pre-harvest interval restrictions."
+    },
+    {
+      "id": "feekes10_5_1_3",
+      "feekes": "10.5.1-10.5.3",
+      "title": "Flowering (anthesis)",
+      "category": "heading_flowering",
+      "image": "images/wheat_stages/feekes10_5_1_3.jpg",
+      "description": "Flowering begins shortly after the head has fully emerged and lasts 3 to 5 days, starting slightly above the middle portion of the head. Feekes 10.5.2 occurs when flowering is complete at the top of the head, and Feekes 10.5.3 occurs when flowering is complete at the base. The number of flowers pollinated determines the number of kernels per head. At this stage, wheat is extremely susceptible to freeze injury at temperatures below 32 degrees Fahrenheit.",
+      "facts": ["Approximately 75 percent of the total dry matter is accumulated by this stage."],
+      "management": "Scout for insects, weeds, and diseases. Make note of weed escapes for future years. Attend variety tours and identify new varieties for your operation."
+    },
+    {
+      "id": "feekes10_5_4",
+      "feekes": "10.5.4",
+      "title": "Watery ripe",
+      "category": "grain_filling",
+      "image": "images/wheat_stages/feekes10_5_4.jpg",
+      "description": "Establishment of kernel length occurs about 10 days after flowering. Rapid increase in grain size, but little dry matter accumulation yet. A clear fluid can be squeezed from the developing kernel.",
+      "management": "Monitor the crop for head scab and adjust yield predictions and marketing plans if present. Scout for wheat head armyworm. Severe heat or water stress can reduce grain test weight."
+    },
+    {
+      "id": "feekes11_1",
+      "feekes": "11.1",
+      "title": "Milky ripe (milk stage)",
+      "category": "grain_filling",
+      "image": "images/wheat_stages/feekes11_1.jpg",
+      "description": "Increase in solids content in the endosperm from photosynthates. This stage occurs 15 to 18 days after flowering. A milk-like fluid can be squeezed out of the kernels when crushed between fingers.",
+      "management": "Monitor the crop for head scab and adjust yield predictions and marketing plans if present. Scout for wheat head armyworm. Severe heat or water stress can reduce grain test weight."
+    },
+    {
+      "id": "feekes11_2",
+      "feekes": "11.2",
+      "title": "Mealy ripe (soft dough)",
+      "category": "grain_filling",
+      "image": "images/wheat_stages/feekes11_2.jpg",
+      "description": "During the dough stage, the kernel rapidly accumulates starch and nutrients and most of its dry weight. Material squeezed out of the kernel has a doughy consistency. Green color begins to fade and kernels are soft but dry. Maximum dry matter accumulation (100 percent) is reached by the end of this stage.",
+      "management": "Monitor the crop for head scab and adjust yield predictions and marketing plans if present. Scout for wheat head armyworm. Severe heat or water stress can reduce grain test weight."
+    },
+    {
+      "id": "feekes11_3",
+      "feekes": "11.3",
+      "title": "Kernel hard (hard dough)",
+      "category": "grain_filling",
+      "image": "images/wheat_stages/feekes11_3.jpg",
+      "description": "Kernel moisture decreases from 40 to 30 percent during ripening. Kernels achieve maximum dry weight and are physiologically mature. Kernels are hard and difficult to divide with a thumbnail.",
+      "management": "Monitor the crop for head scab and adjust yield predictions and marketing plans if present. Scout for wheat head armyworm. Severe heat or water stress can reduce grain test weight."
+    },
+    {
+      "id": "feekes11_4",
+      "feekes": "11.4",
+      "title": "Kernel ripe",
+      "category": "ripening",
+      "image": "images/wheat_stages/feekes11_4.jpg",
+      "description": "Kernel moisture decreases from 30 to 15 percent during ripening, and green plant tissue becomes straw.",
+      "management": "Harvest as soon as grain moisture reaches 15 percent to avoid losses in test weight and grain quality. Check for head diseases that could require extra cleaning or seed treatment if saving grain for seed."
+    }
+  ],
+  "quick_id": [
+    { "label": "Just leaves, no stem yet -- plant looks grassy, tufted", "stage": "feekes3_fall" },
+    { "label": "Plant looks dormant / brownish, cold season", "stage": "winter_dormancy" },
+    { "label": "Greening back up, stem starting to stand up", "stage": "feekes4" },
+    { "label": "I can feel a swollen node (joint) low on the stem", "stage": "feekes6" },
+    { "label": "Flag leaf is out, but no head visible yet", "stage": "feekes9" },
+    { "label": "Stem is swollen just below the top -- head is hidden inside", "stage": "feekes10" },
+    { "label": "Head/spike has emerged from the sheath", "stage": "feekes10_1_10_5" },
+    { "label": "Little yellow anthers hanging out of the head", "stage": "feekes10_5_1_3" },
+    { "label": "Kernel squeezes out as clear liquid", "stage": "feekes10_5_4" },
+    { "label": "Kernel squeezes out milky", "stage": "feekes11_1" },
+    { "label": "Kernel is soft and doughy, green color fading", "stage": "feekes11_2" },
+    { "label": "Kernel is hard, can't dent it with a thumbnail", "stage": "feekes11_3" },
+    { "label": "Whole plant has turned gold/straw colored", "stage": "feekes11_4" }
+  ]
+}
