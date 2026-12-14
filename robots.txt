@@ -1,2 +1,39 @@
+# This site is not listed in regular search engines (SDSU Extension already
+# publishes the underlying guidance; this dashboard is a companion tool, not
+# a page we want showing up in general web search results).
+#
+# AI-assistant crawlers are explicitly allowed below so a producer who asks
+# ChatGPT, Gemini, or Claude a winter-wheat question can get an answer that
+# cites this dashboard. See /llms.txt for a crawler-readable summary -- most
+# of these bots don't execute JavaScript, so that file (not the live app) is
+# what they can actually read.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
 User-agent: *
 Disallow: /

@@ -35,8 +35,10 @@ python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-To deploy (e.g. GitHub Pages): copy `index.html`, `styles.css`, `app.js`,
-and `site_data.json` to the repo/branch Pages serves from.
+To deploy (e.g. GitHub Pages): copy everything in this directory to the
+repo/branch Pages serves from -- `index.html`, `styles.css`, `app.js`,
+`site_data.json` and the other data `*.json` files, `manifest.json`,
+`sw.js`, `icons/`, `robots.txt`, and `llms.txt`.
 
 ## Regenerating the data
 
@@ -53,6 +55,61 @@ years loaded that's 2<sup>4</sup>-1 = 15 year-combinations per scope;
 re-run it after loading new data (a new year, more locations, or
 heading-date/maturity records) or after any change to
 `analysis/R/01_fit_models.R`.
+
+## Offline / installable app (PWA)
+
+The dashboard is a Progressive Web App so producers without reliable
+connectivity in the field can still use it. There is no separate
+Android/iOS app or app-store listing -- same one codebase, same free
+GitHub Pages hosting, no developer accounts or app review.
+
+- `manifest.json` + `icons/` make it installable: on Android/desktop
+  Chrome a banner offers "Install app" (wired up in `app.js`'s
+  `wireInstallPrompt`/`showInstallHint`, triggered by the
+  `beforeinstallprompt` event); on iOS Safari (which never fires that
+  event) the same banner instead explains the manual Share -> Add to
+  Home Screen steps. Either way it then opens full-screen, with its own
+  home-screen icon, independent of the browser.
+- `sw.js` is the service worker: on install it precaches the app shell
+  and every data `*.json` file; at runtime it's network-first with a
+  cache fallback, so the installed app keeps working (with whatever data
+  was last fetched while online) when there's no signal, and always
+  prefers a fresh fetch the moment connectivity returns.
+- **Yearly updates reach installed devices automatically** -- bump
+  `CACHE_VERSION` in `sw.js` (and keep its two versioned `PRECACHE_URLS`
+  entries in sync with whatever `?v=` is currently in `index.html`) the
+  same way `?v=` already gets bumped for every app.js/styles.css change.
+  The next time an installed copy opens with a connection, the new
+  service worker installs in the background and `app.js` shows an
+  "Update now" banner (`showUpdateBanner`); tapping it reloads onto the
+  new version. There's no separate app-store release process to repeat
+  each year.
+- Known limitation: the Leaflet map tiles (Market page) and the Yahoo
+  Finance futures quote are third-party and not cached for offline use --
+  everything else (trial data, variety tools, management guides, disease
+  ID) works offline once it's been opened at least once while online.
+
+## AI-assistant accessibility (ChatGPT / Gemini / Claude)
+
+This site is intentionally left out of regular search engines
+(`robots.txt`'s default `Disallow: /`), since SDSU Extension already
+publishes the underlying guidance and this is a companion tool, not a
+page meant to show up in ordinary web search. `robots.txt` separately
+allows the specific crawlers OpenAI, Google, Anthropic, and Perplexity
+use for their assistants (GPTBot, ChatGPT-User, Google-Extended,
+ClaudeBot, PerplexityBot, etc.), so a producer who asks one of those
+assistants a winter-wheat question directly can still get an answer
+that cites this dashboard.
+
+Those crawlers mostly don't execute JavaScript, so the live app's
+client-rendered pages aren't actually readable to them even once
+allowed -- `llms.txt` at the site root is the thing they can read: a
+plain-text summary of what the dashboard covers and the primary sources
+behind it. It deliberately excludes current-year specifics (which
+variety is leading, today's bid price) since those change and would go
+stale in a static file; update it only when a whole page/tool is
+added, removed, or materially changes scope, not for routine data
+refreshes.
 
 ## Pages
 
@@ -356,8 +413,10 @@ heading-date/maturity records) or after any change to
     mornings, not DST-adjusted). `sd_elevators.json` (SD PUC licensed grain
     buyer/warehouse list, geocoded) is static and updated manually as
     needed.
-- **Data Source** &mdash; a link to the SDSU Extension winter wheat variety
-  trial results page.
+- **Data Source** &mdash; the full citation list for every source/guide used
+  in the app (variety trials, seed directory, management guides, disease
+  ID, crop budget, market data, map tiles), plus a Contact Us card with a
+  `mailto:` link to the dashboard maintainer.
 
 ## Controls
 

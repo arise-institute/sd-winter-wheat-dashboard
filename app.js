@@ -96,13 +96,114 @@ const state = {
 };
 
 async function boot() {
+  registerServiceWorker();
   const res = await fetch("site_data.json", { cache: "no-store" });
   state.data = await res.json();
   state.years = [Math.max(...state.data.meta.years)];
   buildControls();
   wireTabs();
   wireMenu();
+  wireInstallPrompt();
   renderAll();
+}
+
+// Offline app support -----------------------------------------------------
+// Registers sw.js (see that file for the caching strategy) and shows a
+// bottom banner once a new version has finished installing in the
+// background, so a yearly data refresh reaches producers even if they
+// never think to check for updates themselves.
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker
+    .register("sw.js")
+    .then((reg) => {
+      reg.addEventListener("updatefound", () => {
+        const installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener("statechange", () => {
+          if (installing.state === "installed" && navigator.serviceWorker.controller) {
+            showUpdateBanner(reg);
+          }
+        });
+      });
+    })
+    .catch(() => {});
+
+  // The new service worker only takes over once this reloads; without this
+  // listener, clicking "Update now" would finish silently with no effect.
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (reloading) return;
+    reloading = true;
+    window.location.reload();
+  });
+}
+
+function showUpdateBanner(reg) {
+  if (document.getElementById("updateBanner")) return;
+  const banner = document.createElement("div");
+  banner.id = "updateBanner";
+  banner.className = "update-banner";
+  banner.innerHTML = `
+    <span>A new version of the dashboard is ready.</span>
+    <button type="button" class="update-banner-btn">Update now</button>
+  `;
+  banner.querySelector("button").onclick = () => {
+    if (reg.waiting) reg.waiting.postMessage("skipWaiting");
+    banner.remove();
+  };
+  document.body.appendChild(banner);
+}
+
+// "Add to home screen" hint: Chrome/Edge/Android fire beforeinstallprompt
+// and let us trigger the native install dialog directly. iOS Safari never
+// fires this event (no programmatic install API), so the hint there just
+// explains the manual Share -> Add to Home Screen steps instead.
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  showInstallHint();
+});
+
+function isStandalone() {
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+
+function wireInstallPrompt() {
+  if (isStandalone() || localStorage.getItem("installHintDismissed") === "1") return;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (isIOS) showInstallHint(); // Android/desktop Chrome wait for beforeinstallprompt instead.
+}
+
+function showInstallHint() {
+  if (document.getElementById("installHint") || isStandalone()) return;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const host = document.querySelector("main") || document.body;
+  const box = document.createElement("div");
+  box.id = "installHint";
+  box.className = "install-hint";
+  box.innerHTML = isIOS
+    ? `<span>Install this dashboard on your phone: tap Share, then "Add to Home Screen" -- it then works without internet.</span>
+       <button type="button" class="install-hint-close" aria-label="Dismiss">&times;</button>`
+    : `<span>Install this dashboard on your phone so it works without internet in the field.</span>
+       <button type="button" class="install-hint-btn">Install app</button>
+       <button type="button" class="install-hint-close" aria-label="Dismiss">&times;</button>`;
+  const installBtn = box.querySelector(".install-hint-btn");
+  if (installBtn) {
+    installBtn.onclick = async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      box.remove();
+    };
+  }
+  box.querySelector(".install-hint-close").onclick = () => {
+    localStorage.setItem("installHintDismissed", "1");
+    box.remove();
+  };
+  host.insertBefore(box, host.firstChild);
 }
 
 function wireMenu() {
@@ -3251,6 +3352,14 @@ function renderSources() {
       <h2>Maps</h2>
       <div class="source-entry">
         <p class="hint">Map tiles &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
+      </div>
+    </div>
+    <div class="card sources-body">
+      <h2>Contact Us</h2>
+      <div class="contact-us-box">
+        <p>Questions, a bug to report, or a variety/location missing from the trial data? Email the dashboard maintainer.</p>
+        <a class="contact-us-btn"
+           href="mailto:sunishsehgal@gmail.com?subject=${encodeURIComponent("SD Winter Wheat Dashboard")}">Email us</a>
       </div>
     </div>
   `;

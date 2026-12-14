@@ -3,9 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
+<!-- Kept out of regular search engines on purpose (robots.txt disallows
+     generic crawlers); AI-assistant crawlers are allowed there specifically
+     so ChatGPT/Gemini/Claude can read and cite this site -- see llms.txt. -->
 <title>SD Winter Wheat Dashboard</title>
-<link rel="stylesheet" href="styles.css?v=55">
+<meta name="theme-color" content="#0033A0">
+<meta name="description" content="South Dakota winter wheat variety performance, management guidance, and disease/pest ID. Works offline once installed.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css?v=56">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
@@ -68,6 +75,6 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="app.js?v=55"></script>
+<script src="app.js?v=56"></script>
 </body>
 </html>
