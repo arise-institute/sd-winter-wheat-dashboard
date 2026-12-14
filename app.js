@@ -3307,7 +3307,7 @@ function renderSources() {
     <div class="card sources-body">
       <h2>Contact Us</h2>
       <div class="contact-us-box">
-        <p>Questions, a bug to report, or a variety/location missing from the trial data? Email the dashboard maintainer.</p>
+        <p>Questions, a bug to report, or a variety/location missing from the trial data? Email us.</p>
         <a class="contact-us-btn"
            href="mailto:sunishsehgal@gmail.com?subject=${encodeURIComponent("SD Winter Wheat Dashboard")}">Email us</a>
       </div>
