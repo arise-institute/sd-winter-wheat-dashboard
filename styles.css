@@ -783,6 +783,16 @@ input[type="number"], input[type="search"], input[type="text"] {
 }
 .contact-us-btn:hover { background: var(--sd-blue-dark); }
 
+.sidebar-contact {
+  background: var(--top-third);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.sidebar-contact h4 { margin: 0 0 4px; font-size: 13px; color: var(--text); }
+.sidebar-contact p { margin: 0 0 10px; font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+.sidebar-contact .contact-us-btn { display: block; width: 100%; box-sizing: border-box; text-align: center; }
+
 .install-hint {
   display: flex;
   align-items: center;
