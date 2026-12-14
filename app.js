@@ -155,15 +155,19 @@ function showUpdateBanner(reg) {
   document.body.appendChild(banner);
 }
 
-// "Add to home screen" hint: Chrome/Edge/Android fire beforeinstallprompt
-// and let us trigger the native install dialog directly. iOS Safari never
-// fires this event (no programmatic install API), so the hint there just
-// explains the manual Share -> Add to Home Screen steps instead.
+// "Add to home screen" hint. Only Chromium browsers (Chrome/Edge/Samsung
+// Internet, desktop or Android) fire beforeinstallprompt and let us trigger
+// a native install dialog directly. Safari (iOS and macOS) and Firefox
+// (desktop and Android) never fire it and have no equivalent JS API, so for
+// those we show manual steps instead -- detected via a short timeout rather
+// than User-Agent sniffing alone, since that's what actually distinguishes
+// "has a native prompt" from "doesn't," and degrades safely if a browser's
+// UA string ever changes.
 let deferredInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  showInstallHint();
+  showInstallHint("native");
 });
 
 function isStandalone() {
@@ -172,23 +176,37 @@ function isStandalone() {
 
 function wireInstallPrompt() {
   if (isStandalone() || localStorage.getItem("installHintDismissed") === "1") return;
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  if (isIOS) showInstallHint(); // Android/desktop Chrome wait for beforeinstallprompt instead.
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    showInstallHint("ios");
+    return;
+  }
+  // Give beforeinstallprompt a couple of seconds to fire (it fires on page
+  // load for an already-installable Chromium browser); if it hasn't by then,
+  // this browser doesn't support it (Firefox, desktop Safari) and gets
+  // manual per-browser instructions instead of no hint at all.
+  setTimeout(() => {
+    if (!deferredInstallPrompt && !document.getElementById("installHint")) {
+      const isFirefox = /firefox/i.test(navigator.userAgent);
+      showInstallHint(isFirefox ? "firefox" : "manual");
+    }
+  }, 2500);
 }
 
-function showInstallHint() {
+function showInstallHint(kind) {
   if (document.getElementById("installHint") || isStandalone()) return;
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
   const host = document.querySelector("main") || document.body;
   const box = document.createElement("div");
   box.id = "installHint";
   box.className = "install-hint";
-  box.innerHTML = isIOS
-    ? `<span>Install this dashboard on your phone: tap Share, then "Add to Home Screen" -- it then works without internet.</span>
-       <button type="button" class="install-hint-close" aria-label="Dismiss">&times;</button>`
-    : `<span>Install this dashboard on your phone so it works without internet in the field.</span>
-       <button type="button" class="install-hint-btn">Install app</button>
-       <button type="button" class="install-hint-close" aria-label="Dismiss">&times;</button>`;
+  const messages = {
+    ios: `Install this dashboard on your phone: tap Share, then "Add to Home Screen" -- it then works without internet.`,
+    firefox: `Firefox doesn't support installing this to your home screen, but once you've opened it here, it keeps working without internet. On Android Firefox, the menu (&#8942;) may also offer "Install" or "Add to Home screen" depending on your version.`,
+    manual: `Install this dashboard so it works without internet: look for an "Install" or "Add to Home Screen" option in your browser's menu (in Safari on Mac, it's in the File menu as "Add to Dock").`,
+    native: `Install this dashboard on your phone so it works without internet in the field.`,
+  };
+  box.innerHTML = `<span>${messages[kind]}</span>${
+    kind === "native" ? `<button type="button" class="install-hint-btn">Install app</button>` : ""
+  }<button type="button" class="install-hint-close" aria-label="Dismiss">&times;</button>`;
   const installBtn = box.querySelector(".install-hint-btn");
   if (installBtn) {
     installBtn.onclick = async () => {
@@ -3287,6 +3305,14 @@ function renderSources() {
   const el = document.getElementById("page-sources");
   el.innerHTML = `
     <div class="card sources-body">
+      <h2>Contact Us</h2>
+      <div class="contact-us-box">
+        <p>Questions, a bug to report, or a variety/location missing from the trial data? Email the dashboard maintainer.</p>
+        <a class="contact-us-btn"
+           href="mailto:sunishsehgal@gmail.com?subject=${encodeURIComponent("SD Winter Wheat Dashboard")}">Email us</a>
+      </div>
+    </div>
+    <div class="card sources-body">
       <h2>Data Source</h2>
       <div class="source-entry">
         <h3>State Variety Testing / Crop Variety Testing</h3>
@@ -3352,14 +3378,6 @@ function renderSources() {
       <h2>Maps</h2>
       <div class="source-entry">
         <p class="hint">Map tiles &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors.</p>
-      </div>
-    </div>
-    <div class="card sources-body">
-      <h2>Contact Us</h2>
-      <div class="contact-us-box">
-        <p>Questions, a bug to report, or a variety/location missing from the trial data? Email the dashboard maintainer.</p>
-        <a class="contact-us-btn"
-           href="mailto:sunishsehgal@gmail.com?subject=${encodeURIComponent("SD Winter Wheat Dashboard")}">Email us</a>
       </div>
     </div>
   `;
