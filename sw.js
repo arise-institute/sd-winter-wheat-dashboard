@@ -5,13 +5,13 @@
 // two PRECACHE_URLS entries below that carry a `?v=` must be kept in sync
 // with the same query string currently in index.html (see its <link>/<script>
 // tags) so the very first offline-capable install grabs the right files.
-const CACHE_VERSION = "sdwheat-v72";
+const CACHE_VERSION = "sdwheat-v73";
 
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./app.js?v=72",
-  "./styles.css?v=72",
+  "./app.js?v=73",
+  "./styles.css?v=73",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

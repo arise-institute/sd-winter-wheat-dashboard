@@ -468,24 +468,32 @@ function wireManagementFlyout() {
     flyout.hidden = true;
   }
 
-  // Touch devices never fire mouseenter on a tap, so the hover flyout
-  // above would never appear there -- tapping the tab toggles it instead,
-  // and tapping anywhere else closes it (still navigates to the Management
-  // page's last-viewed subpage, same as before, when tapped again).
-  if (window.matchMedia("(hover: none)").matches) {
-    tab.onclick = (e) => {
-      e.stopPropagation();
-      if (flyout.hidden) showFlyout(); else hideFlyout();
-    };
-    document.addEventListener("click", (e) => {
-      if (!flyout.hidden && !flyout.contains(e.target) && e.target !== tab) hideFlyout();
-    });
-  } else {
-    tab.addEventListener("mouseenter", showFlyout);
-    tab.addEventListener("mouseleave", scheduleHide);
-    flyout.addEventListener("mouseenter", () => clearTimeout(hideTimer));
-    flyout.addEventListener("mouseleave", scheduleHide);
-  }
+  // Hover preview for mouse/trackpad users -- harmless to attach
+  // unconditionally, since a touch tap doesn't fire mouseenter in any
+  // current mobile browser.
+  tab.addEventListener("mouseenter", showFlyout);
+  tab.addEventListener("mouseleave", scheduleHide);
+  flyout.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+  flyout.addEventListener("mouseleave", scheduleHide);
+
+  // Touch taps never fire hover, so they need their own open/close toggle.
+  // This used to branch on matchMedia("(hover: none)"), but that turned out
+  // to be unreliable on real iPhones -- WebKit documents hover media
+  // queries as reflecting what the hardware supports, not what input is
+  // actually being used, so a phone can report hover:hover while the user
+  // is plainly tapping with a finger. touchstart is the original, native
+  // iOS Safari touch API (not a feature guess), so it fires only for an
+  // actual finger tap regardless of what the device claims to support.
+  tab.addEventListener("touchstart", (e) => {
+    // Stops the compatibility click that normally follows a tap, so the
+    // generic tab handler (direct navigate) doesn't also fire right after.
+    e.preventDefault();
+    e.stopPropagation();
+    if (flyout.hidden) showFlyout(); else hideFlyout();
+  }, { passive: false });
+  document.addEventListener("touchstart", (e) => {
+    if (!flyout.hidden && !flyout.contains(e.target) && e.target !== tab) hideFlyout();
+  }, { passive: true });
 }
 
 // --- data access -----------------------------------------------------
