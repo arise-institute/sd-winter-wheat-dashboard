@@ -189,11 +189,21 @@ function isRealSafari(ua) {
   return /version\//i.test(ua) && /safari\//i.test(ua) && !/chrome|chromium|crios|fxios|edg|opr\//i.test(ua);
 }
 
+/** True for a real iPhone/iPad/iPod even when Safari's "Request Desktop
+ * Website" (on by default for iPad, and available on iPhone too) strips
+ * iPhone/iPad/Mobile out of the UA string -- iOS intentionally makes that UA
+ * identical to real Mac Safari's, which is exactly what was sending iPhone
+ * users the Mac-only "File menu -> Add to Dock" message. Real Macs have no
+ * touch screen, so maxTouchPoints is the tell the UA string can't fake. */
+function isIOSDevice(ua) {
+  return /iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
 function wireInstallPrompt() {
   if (isStandalone() || localStorage.getItem("installHintDismissed") === "1") return;
   const ua = navigator.userAgent;
 
-  if (/iphone|ipad|ipod/i.test(ua)) {
+  if (isIOSDevice(ua)) {
     showInstallHint("ios");
     return;
   }
@@ -234,16 +244,15 @@ function showInstallHint(kind) {
   box.id = "installHint";
   box.className = "install-hint";
   const ICON = INSTALL_HINT_ICONS;
-  // Each entry is [icon html or "", message html]. The help links go straight
-  // to Apple's/Google's/Mozilla's own current instructions for that exact
-  // browser, OS and feature, rather than this banner trying to keep its own
-  // copy of steps that change across versions.
+  // Each entry is [icon html or "", message html]. No external "read more"
+  // links -- they added a hop away from the page for no real benefit, so the
+  // instructions are self-contained instead.
   const messages = {
-    ios: [ICON.share, `This dashboard works offline automatically once you've opened it here -- no install needed. For a home-screen icon too: tap Share, then "Add to Home Screen" (<a href="https://support.apple.com/guide/iphone/bookmark-a-website-iph42ab2f3a7/ios" target="_blank" rel="noopener">Apple's guide</a>).`],
-    safari_dock: [ICON.share, `This dashboard works offline automatically once you've opened it here -- no install needed. For a dock icon too: File menu &rarr; "Add to Dock&hellip;" (or click the Share icon in the toolbar and choose "Add to Dock" -- <a href="https://support.apple.com/en-us/104996" target="_blank" rel="noopener">Apple's guide</a>).`],
+    ios: [ICON.share, `This dashboard works offline automatically once you've opened it here -- no install needed. For a home-screen icon too: tap Share, then "Add to Home Screen".`],
+    safari_dock: [ICON.share, `This dashboard works offline automatically once you've opened it here -- no install needed. For a dock icon too: File menu &rarr; "Add to Dock&hellip;" (or click the Share icon in the toolbar and choose "Add to Dock").`],
     safari_old: ["", `This dashboard works offline automatically once you've opened it here -- no install needed. (Your Safari version is older than macOS Sonoma's, so it doesn't offer "Add to Dock"; bookmarking this page works just as well.)`],
-    firefox_windows: [ICON.install, `This dashboard works offline automatically once you've opened it here -- no install needed. For an app shortcut too: click the apps icon in the address bar and choose "Install" (<a href="https://support.mozilla.org/en-US/kb/web-apps-firefox-windows" target="_blank" rel="noopener">Mozilla's guide</a>).`],
-    firefox_android: [ICON.menu, `This dashboard works offline automatically once you've opened it here -- no install needed. For a home-screen icon too: check Firefox's menu (&#8942;) for "Install" or "Add to Home screen" (<a href="https://support.mozilla.org/en-US/kb/use-web-apps-firefox-android" target="_blank" rel="noopener">Mozilla's guide</a>).`],
+    firefox_windows: [ICON.install, `This dashboard works offline automatically once you've opened it here -- no install needed. For an app shortcut too: click the apps icon in the address bar and choose "Install".`],
+    firefox_android: [ICON.menu, `This dashboard works offline automatically once you've opened it here -- no install needed. For a home-screen icon too: check Firefox's menu (&#8942;) for "Install" or "Add to Home screen".`],
     firefox_other: ["", `This dashboard works offline automatically once you've opened it here -- no install needed. Firefox on Mac/Linux has no home-screen/app-install option.`],
     manual: [ICON.menu, `This dashboard works offline automatically once you've opened it here -- no install needed. For quicker access too: look for an "Install" or "Add to Home Screen" option in your browser's menu.`],
     native: [ICON.install, `Install this dashboard on your phone so it's one tap away in the field -- it already works offline once opened here, even without installing.`],
