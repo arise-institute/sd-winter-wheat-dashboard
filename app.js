@@ -361,6 +361,49 @@ function wireTabs() {
       renderAll();
     };
   });
+  wireManagementFlyout();
+}
+
+/** Hover flyout on the sidebar's Management tab -- lets a producer jump
+ * straight to a subpage (Weeds, Fungicides, etc.) without a page-load first. */
+function wireManagementFlyout() {
+  const tab = document.getElementById("mgmtTab");
+  const flyout = document.getElementById("mgmtFlyout");
+  if (!tab || !flyout) return;
+
+  flyout.innerHTML = MANAGEMENT_SUBPAGES.map(s => `<button data-sub="${s.key}">${s.label}</button>`).join("");
+  flyout.querySelectorAll("button").forEach(b => {
+    b.onclick = () => {
+      state.managementSubpage = b.dataset.sub;
+      state.page = "management";
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.page === "management"));
+      document.querySelectorAll(".page").forEach(p => p.hidden = true);
+      document.getElementById("page-management").hidden = false;
+      hideFlyout();
+      closeMenu();
+      renderAll();
+    };
+  });
+
+  let hideTimer = null;
+  function showFlyout() {
+    clearTimeout(hideTimer);
+    const r = tab.getBoundingClientRect();
+    flyout.style.top = `${r.top}px`;
+    flyout.style.left = `${r.right + 6}px`;
+    flyout.hidden = false;
+  }
+  function scheduleHide() {
+    hideTimer = setTimeout(() => { flyout.hidden = true; }, 150);
+  }
+  function hideFlyout() {
+    clearTimeout(hideTimer);
+    flyout.hidden = true;
+  }
+  tab.addEventListener("mouseenter", showFlyout);
+  tab.addEventListener("mouseleave", scheduleHide);
+  flyout.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+  flyout.addEventListener("mouseleave", scheduleHide);
 }
 
 // --- data access -----------------------------------------------------
