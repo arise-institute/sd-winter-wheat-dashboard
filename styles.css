@@ -846,6 +846,10 @@ input[type="number"], input[type="search"], input[type="text"] {
   padding: 14px 16px;
   margin-bottom: 16px;
 }
+.install-hint > span { flex: 1 1 220px; }
+.install-hint-icon { width: 22px; height: 22px; flex-shrink: 0; color: var(--sd-blue); }
+.install-hint a { color: var(--sd-blue); font-weight: 600; }
+.install-hint a:hover { text-decoration: none; }
 .install-hint-btn {
   background: var(--sd-blue);
   color: #fff;
