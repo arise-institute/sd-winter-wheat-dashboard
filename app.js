@@ -2548,7 +2548,7 @@ function renderOverview(cell) {
     <div class="section">
       <div class="eyebrow">DETAIL</div>
       <h2 class="section-title">Yield vs. protein</h2>
-      <div class="hint">Each point is a variety in the current region / years selection. Hover for details. The faded crosshair marks the trial mean yield and protein; the shaded top-right corner is above both means -- high yield and high protein.</div>
+      <div class="hint">Each point is a variety in the current region / years selection. Hover for details. The faded crosshair marks the trial mean yield and protein. The shaded region is every above-average-yield variety at or above the yield-protein trendline -- gaining yield without giving up more protein than the overall trend predicts, not just the corner above both means.</div>
       <div class="scatter-wrap" id="scatterHost"></div>
     </div>
   `;
@@ -2697,28 +2697,46 @@ function drawScatter(host, rows) {
   const meanYield = xs.reduce((a, b) => a + b, 0) / xs.length;
   const meanProtein = ys.reduce((a, b) => a + b, 0) / ys.length;
   const meanX = X(meanYield), meanY = Y(meanProtein);
+  const hasTrend = xs.length >= 2 && new Set(xs).size > 1;
+  const reg = hasTrend ? linearRegression(xs, ys) : null;
 
-  // Shade the high-yield/high-protein quadrant first so it sits behind the
-  // grid, mean lines, trend line and dots.
+  // Shade the recommended region first so it sits behind the grid, mean
+  // lines, trend line and dots. An OLS trendline always passes through
+  // (mean yield, mean protein), so "higher yield without giving up more
+  // protein than the overall trend predicts" is exactly the area at/above
+  // the trendline and right of the mean yield -- one shape that naturally
+  // covers the whole high-yield/high-protein quadrant *and* the part of the
+  // high-yield/low-protein quadrant that still beats the trend, rather than
+  // just the quadrant above both means.
   let svg = `<svg viewBox="0 0 ${w} ${h}">`;
-  svg += `<rect class="quadrant-highlight" x="${meanX.toFixed(1)}" y="${pad}" width="${(w - pad - meanX).toFixed(1)}" height="${(meanY - pad).toFixed(1)}" />`;
-  svg += `<text class="quadrant-label" x="${(w - pad - 6).toFixed(1)}" y="${(pad + 14).toFixed(1)}" text-anchor="end">High yield &amp; protein</text>`;
+  if (reg) {
+    const trendYAtXMax = Math.min(Math.max(Y(reg.slope * xMax + reg.intercept), pad), h - pad);
+    const points = [
+      `${meanX.toFixed(1)},${pad}`,
+      `${(w - pad).toFixed(1)},${pad}`,
+      `${(w - pad).toFixed(1)},${trendYAtXMax.toFixed(1)}`,
+      `${meanX.toFixed(1)},${meanY.toFixed(1)}`,
+    ].join(" ");
+    svg += `<polygon class="quadrant-highlight" points="${points}" />`;
+  } else {
+    svg += `<rect class="quadrant-highlight" x="${meanX.toFixed(1)}" y="${pad}" width="${(w - pad - meanX).toFixed(1)}" height="${(meanY - pad).toFixed(1)}" />`;
+  }
+  svg += `<text class="quadrant-label" x="${(w - pad - 6).toFixed(1)}" y="${(pad + 14).toFixed(1)}" text-anchor="end">Recommended</text>`;
 
   for (let i = 0; i <= 4; i++) {
     const gy = pad + i * (h - 2 * pad) / 4;
     svg += `<line class="grid-line" x1="${pad}" x2="${w - pad}" y1="${gy}" y2="${gy}" />`;
   }
   // Faded reference lines at the trial mean yield (vertical) and mean
-  // protein (horizontal) -- together with the shaded corner above, these
-  // mark the quadrants so "high yield AND high protein" reads at a glance.
+  // protein (horizontal), purely for orientation -- the recommended shape
+  // above already accounts for the trendline, not just these means.
   svg += `<line class="mean-line" x1="${meanX.toFixed(1)}" x2="${meanX.toFixed(1)}" y1="${pad}" y2="${h - pad}"><title>Trial mean yield: ${meanYield.toFixed(1)} bu/a</title></line>`;
   svg += `<line class="mean-line" x1="${pad}" x2="${w - pad}" y1="${meanY.toFixed(1)}" y2="${meanY.toFixed(1)}"><title>Trial mean protein: ${meanProtein.toFixed(1)}%</title></line>`;
   svg += `<text class="axis-label" x="${w/2}" y="${h - 6}" text-anchor="middle">Yield (bu/a)</text>`;
   svg += `<text class="axis-label" x="14" y="${h/2}" text-anchor="middle" transform="rotate(-90 14 ${h/2})">Protein (%)</text>`;
 
   let trendLabel = "";
-  if (xs.length >= 2 && new Set(xs).size > 1) {
-    const reg = linearRegression(xs, ys);
+  if (reg) {
     svg += `<line class="reg-line scatter-trend" x1="${X(xMin).toFixed(1)}" y1="${Y(reg.slope * xMin + reg.intercept).toFixed(1)}" x2="${X(xMax).toFixed(1)}" y2="${Y(reg.slope * xMax + reg.intercept).toFixed(1)}" />`;
     trendLabel = `protein = ${reg.slope.toFixed(3)} &times; yield ${reg.intercept >= 0 ? "+" : "&minus;"} ${Math.abs(reg.intercept).toFixed(2)}`;
   }
