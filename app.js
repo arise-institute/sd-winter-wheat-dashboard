@@ -157,12 +157,21 @@ function showUpdateBanner(reg) {
 
 // "Add to home screen" hint. Only Chromium browsers (Chrome/Edge/Samsung
 // Internet, desktop or Android) fire beforeinstallprompt and let us trigger
-// a native install dialog directly. Safari (iOS and macOS) and Firefox
-// (desktop and Android) never fire it and have no equivalent JS API, so for
-// those we show manual steps instead -- detected via a short timeout rather
-// than User-Agent sniffing alone, since that's what actually distinguishes
-// "has a native prompt" from "doesn't," and degrades safely if a browser's
-// UA string ever changes.
+// a native install dialog directly. Safari and Firefox never fire it and
+// have no equivalent JS API, so for those we show manual steps instead --
+// detected via a short timeout rather than User-Agent sniffing alone, since
+// that's what actually distinguishes "has a native prompt" from "doesn't,"
+// and degrades safely if a browser's UA string ever changes.
+//
+// Offline access itself does NOT require any of this -- it comes from the
+// service worker (sw.js) precaching the app shell + data the first time it's
+// opened while online, independent of whether the page ever becomes a home
+// screen/dock icon. "Install"/"Add to Dock" is a shortcut convenience on top
+// of that, and critically isn't available everywhere: desktop Firefox has no
+// such option at all outside Windows, and Safari's "Add to Dock" only exists
+// on macOS Sonoma (14)/Safari 17 and later. Every message below leads with
+// the offline fact, which is true regardless of platform, rather than
+// implying an install step is required for it.
 let deferredInstallPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
@@ -174,20 +183,38 @@ function isStandalone() {
   return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 }
 
+/** Genuine Safari (iOS or macOS) -- excludes Chrome/Edge/Opera/etc. on Mac,
+ * which all include "Safari/" in their UA but never "Version/". */
+function isRealSafari(ua) {
+  return /version\//i.test(ua) && /safari\//i.test(ua) && !/chrome|chromium|crios|fxios|edg|opr\//i.test(ua);
+}
+
 function wireInstallPrompt() {
   if (isStandalone() || localStorage.getItem("installHintDismissed") === "1") return;
-  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+  const ua = navigator.userAgent;
+
+  if (/iphone|ipad|ipod/i.test(ua)) {
     showInstallHint("ios");
+    return;
+  }
+  if (/firefox/i.test(ua)) {
+    if (/windows/i.test(ua)) showInstallHint("firefox_windows");
+    else if (/android/i.test(ua)) showInstallHint("firefox_android");
+    else showInstallHint("firefox_other");
+    return;
+  }
+  if (isRealSafari(ua) && !/mobile/i.test(ua)) {
+    const major = parseInt((ua.match(/version\/(\d+)/i) || [])[1], 10) || 0;
+    showInstallHint(major >= 17 ? "safari_dock" : "safari_old");
     return;
   }
   // Give beforeinstallprompt a couple of seconds to fire (it fires on page
   // load for an already-installable Chromium browser); if it hasn't by then,
-  // this browser doesn't support it (Firefox, desktop Safari) and gets
-  // manual per-browser instructions instead of no hint at all.
+  // this browser doesn't support it and gets manual instructions instead of
+  // no hint at all.
   setTimeout(() => {
     if (!deferredInstallPrompt && !document.getElementById("installHint")) {
-      const isFirefox = /firefox/i.test(navigator.userAgent);
-      showInstallHint(isFirefox ? "firefox" : "manual");
+      showInstallHint("manual");
     }
   }, 2500);
 }
@@ -199,10 +226,14 @@ function showInstallHint(kind) {
   box.id = "installHint";
   box.className = "install-hint";
   const messages = {
-    ios: `Install this dashboard on your phone: tap Share, then "Add to Home Screen" -- it then works without internet.`,
-    firefox: `Firefox doesn't support installing this to your home screen, but once you've opened it here, it keeps working without internet. On Android Firefox, the menu (&#8942;) may also offer "Install" or "Add to Home screen" depending on your version.`,
-    manual: `Install this dashboard so it works without internet: look for an "Install" or "Add to Home Screen" option in your browser's menu (in Safari on Mac, it's in the File menu as "Add to Dock").`,
-    native: `Install this dashboard on your phone so it works without internet in the field.`,
+    ios: `This dashboard works offline automatically once you've opened it here -- no install needed. For a home-screen icon too: tap Share, then "Add to Home Screen".`,
+    safari_dock: `This dashboard works offline automatically once you've opened it here -- no install needed. For a dock icon too: File menu &rarr; "Add to Dock&hellip;" (or click the Share icon in the toolbar and choose "Add to Dock").`,
+    safari_old: `This dashboard works offline automatically once you've opened it here -- no install needed. (Your Safari version is older than macOS Sonoma's, so it doesn't offer "Add to Dock"; bookmarking this page works just as well.)`,
+    firefox_windows: `This dashboard works offline automatically once you've opened it here -- no install needed. For an app shortcut too: click the apps icon in the address bar and choose "Install".`,
+    firefox_android: `This dashboard works offline automatically once you've opened it here -- no install needed. For a home-screen icon too: check Firefox's menu (&#8942;) for "Install" or "Add to Home screen".`,
+    firefox_other: `This dashboard works offline automatically once you've opened it here -- no install needed. Firefox on Mac/Linux has no home-screen/app-install option.`,
+    manual: `This dashboard works offline automatically once you've opened it here -- no install needed. For quicker access too: look for an "Install" or "Add to Home Screen" option in your browser's menu.`,
+    native: `Install this dashboard on your phone so it's one tap away in the field -- it already works offline once opened here, even without installing.`,
   };
   box.innerHTML = `<span>${messages[kind]}</span>${
     kind === "native" ? `<button type="button" class="install-hint-btn">Install app</button>` : ""
