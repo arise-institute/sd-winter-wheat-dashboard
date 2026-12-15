@@ -442,10 +442,23 @@ function wireManagementFlyout() {
   let hideTimer = null;
   function showFlyout() {
     clearTimeout(hideTimer);
-    const r = tab.getBoundingClientRect();
-    flyout.style.top = `${r.top}px`;
-    flyout.style.left = `${r.right + 6}px`;
     flyout.hidden = false;
+    // Measure after it's visible so we can keep it on-screen -- on a
+    // narrow phone there's rarely room to the right of the sidebar, so
+    // fall back to dropping it below the tab like a normal menu.
+    const r = tab.getBoundingClientRect();
+    const margin = 8;
+    let left = r.right + 6;
+    let top = r.top;
+    if (left + flyout.offsetWidth > window.innerWidth - margin) {
+      left = Math.max(margin, Math.min(r.left, window.innerWidth - flyout.offsetWidth - margin));
+      top = r.bottom + 6;
+    }
+    if (top + flyout.offsetHeight > window.innerHeight - margin) {
+      top = Math.max(margin, window.innerHeight - flyout.offsetHeight - margin);
+    }
+    flyout.style.left = `${left}px`;
+    flyout.style.top = `${top}px`;
   }
   function scheduleHide() {
     hideTimer = setTimeout(() => { flyout.hidden = true; }, 150);
@@ -454,10 +467,25 @@ function wireManagementFlyout() {
     clearTimeout(hideTimer);
     flyout.hidden = true;
   }
-  tab.addEventListener("mouseenter", showFlyout);
-  tab.addEventListener("mouseleave", scheduleHide);
-  flyout.addEventListener("mouseenter", () => clearTimeout(hideTimer));
-  flyout.addEventListener("mouseleave", scheduleHide);
+
+  // Touch devices never fire mouseenter on a tap, so the hover flyout
+  // above would never appear there -- tapping the tab toggles it instead,
+  // and tapping anywhere else closes it (still navigates to the Management
+  // page's last-viewed subpage, same as before, when tapped again).
+  if (window.matchMedia("(hover: none)").matches) {
+    tab.onclick = (e) => {
+      e.stopPropagation();
+      if (flyout.hidden) showFlyout(); else hideFlyout();
+    };
+    document.addEventListener("click", (e) => {
+      if (!flyout.hidden && !flyout.contains(e.target) && e.target !== tab) hideFlyout();
+    });
+  } else {
+    tab.addEventListener("mouseenter", showFlyout);
+    tab.addEventListener("mouseleave", scheduleHide);
+    flyout.addEventListener("mouseenter", () => clearTimeout(hideTimer));
+    flyout.addEventListener("mouseleave", scheduleHide);
+  }
 }
 
 // --- data access -----------------------------------------------------

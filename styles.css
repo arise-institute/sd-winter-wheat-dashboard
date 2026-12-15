@@ -100,11 +100,6 @@ body {
   width: 100%;
 }
 .mgmt-flyout button:hover { background: var(--bg); color: var(--text); }
-/* Touch devices can emulate :hover on the first tap -- never let that
-   eat a tap into opening the flyout instead of navigating the tab. */
-@media (hover: none) {
-  .mgmt-flyout { display: none !important; }
-}
 
 .side-controls { display: flex; flex-direction: column; gap: 16px; padding-top: 6px; border-top: 1px solid var(--border); }
 .control-group { display: flex; flex-direction: column; gap: 6px; }
