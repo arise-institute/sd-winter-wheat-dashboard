@@ -60,6 +60,6 @@
     { "name": "Winner", "tkw_g": 32.75, "hessian_fly_resistance": "Low resistance (SDSU winter wheat breeding program observation) – weigh this against planting date in Hessian fly-prone areas." },
     { "name": "Draper", "tkw_g": 29.2 },
     { "name": "Expedition", "tkw_g": 27.35 },
-    { "name": "APClair", "tkw_g": 27.3 }
+    { "name": "AP Clair", "tkw_g": 27.3 }
   ]
 }
