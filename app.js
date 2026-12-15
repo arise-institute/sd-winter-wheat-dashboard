@@ -2378,12 +2378,12 @@ function renderMarket() {
     ${kcWheatFuturesCard(state.kcWheatFuturesData)}
     <div class="card">
       <h2>Market</h2>
-      <div class="hint">Find SD grain elevators near you and today's USDA-reported regional wheat bid.</div>
+      <div class="hint">Find SD grain elevators near you and today's USDA-reported regional wheat bid &ndash; enter your location in the <a href="#marketMapCard" id="marketMapJumpLink">elevator map below</a>.</div>
     </div>
     ${bidTable(bids.hrw_wheat_bids, "Hard Red Winter (HRW) wheat bids by region")}
     ${bidTable(bids.hrs_wheat_bids, "Hard Red Spring (HRS) wheat bids by region, for comparison")}
     <div class="hint">Report date: ${escapeHtml(bids.report_date || "unknown")} &middot; refreshed automatically most weekday mornings.</div>
-    <div class="card">
+    <div class="card" id="marketMapCard">
       <h3>Elevator map</h3>
       <div class="advisor-search-row">
         <input type="search" id="marketSearch" placeholder="Search by company or town..." value="${escapeHtml(state.marketSearch)}">
@@ -2413,6 +2413,13 @@ function renderMarket() {
       },
       () => {},
     );
+  };
+  document.getElementById("marketMapJumpLink").onclick = (e) => {
+    e.preventDefault();
+    document.getElementById("marketMapCard").scrollIntoView({ behavior: "smooth", block: "start" });
+    const search = document.getElementById("marketSearch");
+    search.classList.add("jump-highlight");
+    search.addEventListener("animationend", () => search.classList.remove("jump-highlight"), { once: true });
   };
 
   renderMarketElevatorList();

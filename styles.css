@@ -715,6 +715,14 @@ input[type="number"], input[type="search"], input[type="text"] {
 .market-elevator-row { margin-top: 8px; }
 .leaflet-popup-content { font-size: 12.5px; line-height: 1.5; }
 
+#marketMapJumpLink { color: var(--sd-blue); font-weight: 600; }
+.jump-highlight { animation: jump-pulse 1.2s ease; }
+@keyframes jump-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(0, 51, 160, 0.45); }
+  70%  { box-shadow: 0 0 0 8px rgba(0, 51, 160, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 51, 160, 0); }
+}
+
 /* ============================================================
    Responsive: tablet & phone collapse the sidebar into a
    slide-out drawer, toggled by the hamburger button.
