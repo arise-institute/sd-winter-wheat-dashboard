@@ -617,6 +617,11 @@ input[type="number"], input[type="search"], input[type="text"] {
 .fert-card summary strong { color: var(--sd-blue); }
 .fert-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
 @media (min-width: 640px) { .fert-grid { grid-template-columns: 1fr 1fr; } }
+/* Grid items default to min-width: auto, so a long <select> (e.g. the
+   previous-crop legume-credit options) or long label text can force the
+   column -- and the whole card -- wider than the screen on phones. */
+.fert-grid > .fert-field { min-width: 0; }
+.fert-field select { width: 100%; }
 .fert-field label input[type="checkbox"] { margin-right: 6px; }
 
 /* --- Weeds tool: IWM primer, SOA chips, weed photos, spray calculator --- */
