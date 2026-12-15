@@ -2548,7 +2548,7 @@ function renderOverview(cell) {
     <div class="section">
       <div class="eyebrow">DETAIL</div>
       <h2 class="section-title">Yield vs. protein</h2>
-      <div class="hint">Each point is a variety in the current region / years selection. Hover for details.</div>
+      <div class="hint">Each point is a variety in the current region / years selection. Hover for details. The faded crosshair marks the trial mean yield and protein; the shaded top-right corner is above both means -- high yield and high protein.</div>
       <div class="scatter-wrap" id="scatterHost"></div>
     </div>
   `;
@@ -2694,12 +2694,25 @@ function drawScatter(host, rows) {
   if (yMin === yMax) { yMin -= 1; yMax += 1; }
   const X = v => pad + (v - xMin) / (xMax - xMin) * (w - 2 * pad);
   const Y = v => h - pad - (v - yMin) / (yMax - yMin) * (h - 2 * pad);
+  const meanYield = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const meanProtein = ys.reduce((a, b) => a + b, 0) / ys.length;
+  const meanX = X(meanYield), meanY = Y(meanProtein);
 
+  // Shade the high-yield/high-protein quadrant first so it sits behind the
+  // grid, mean lines, trend line and dots.
   let svg = `<svg viewBox="0 0 ${w} ${h}">`;
+  svg += `<rect class="quadrant-highlight" x="${meanX.toFixed(1)}" y="${pad}" width="${(w - pad - meanX).toFixed(1)}" height="${(meanY - pad).toFixed(1)}" />`;
+  svg += `<text class="quadrant-label" x="${(w - pad - 6).toFixed(1)}" y="${(pad + 14).toFixed(1)}" text-anchor="end">High yield &amp; protein</text>`;
+
   for (let i = 0; i <= 4; i++) {
     const gy = pad + i * (h - 2 * pad) / 4;
     svg += `<line class="grid-line" x1="${pad}" x2="${w - pad}" y1="${gy}" y2="${gy}" />`;
   }
+  // Faded reference lines at the trial mean yield (vertical) and mean
+  // protein (horizontal) -- together with the shaded corner above, these
+  // mark the quadrants so "high yield AND high protein" reads at a glance.
+  svg += `<line class="mean-line" x1="${meanX.toFixed(1)}" x2="${meanX.toFixed(1)}" y1="${pad}" y2="${h - pad}"><title>Trial mean yield: ${meanYield.toFixed(1)} bu/a</title></line>`;
+  svg += `<line class="mean-line" x1="${pad}" x2="${w - pad}" y1="${meanY.toFixed(1)}" y2="${meanY.toFixed(1)}"><title>Trial mean protein: ${meanProtein.toFixed(1)}%</title></line>`;
   svg += `<text class="axis-label" x="${w/2}" y="${h - 6}" text-anchor="middle">Yield (bu/a)</text>`;
   svg += `<text class="axis-label" x="14" y="${h/2}" text-anchor="middle" transform="rotate(-90 14 ${h/2})">Protein (%)</text>`;
 
