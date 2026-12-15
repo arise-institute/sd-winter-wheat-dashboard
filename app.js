@@ -2687,10 +2687,10 @@ function drawScatter(host, rows) {
   const pts = rows.filter(r => r.yield_bu_ac != null && r.protein_pct != null);
   const w = 760, h = 360, pad = 44;
   if (pts.length === 0) { host.innerHTML = emptyMsg(); return; }
-  const xs = pts.map(p => p.protein_pct), ys = pts.map(p => p.yield_bu_ac);
-  let xMin = Math.min(...xs) - 0.3, xMax = Math.max(...xs) + 0.3;
+  const xs = pts.map(p => p.yield_bu_ac), ys = pts.map(p => p.protein_pct);
+  let xMin = Math.min(...xs) - 2, xMax = Math.max(...xs) + 2;
   if (xMin === xMax) { xMin -= 1; xMax += 1; }
-  let yMin = Math.min(...ys) - 2, yMax = Math.max(...ys) + 2;
+  let yMin = Math.min(...ys) - 0.3, yMax = Math.max(...ys) + 0.3;
   if (yMin === yMax) { yMin -= 1; yMax += 1; }
   const X = v => pad + (v - xMin) / (xMax - xMin) * (w - 2 * pad);
   const Y = v => h - pad - (v - yMin) / (yMax - yMin) * (h - 2 * pad);
@@ -2700,22 +2700,22 @@ function drawScatter(host, rows) {
     const gy = pad + i * (h - 2 * pad) / 4;
     svg += `<line class="grid-line" x1="${pad}" x2="${w - pad}" y1="${gy}" y2="${gy}" />`;
   }
-  svg += `<text class="axis-label" x="${w/2}" y="${h - 6}" text-anchor="middle">Protein (%)</text>`;
-  svg += `<text class="axis-label" x="14" y="${h/2}" text-anchor="middle" transform="rotate(-90 14 ${h/2})">Yield (bu/a)</text>`;
+  svg += `<text class="axis-label" x="${w/2}" y="${h - 6}" text-anchor="middle">Yield (bu/a)</text>`;
+  svg += `<text class="axis-label" x="14" y="${h/2}" text-anchor="middle" transform="rotate(-90 14 ${h/2})">Protein (%)</text>`;
 
   let trendLabel = "";
   if (xs.length >= 2 && new Set(xs).size > 1) {
     const reg = linearRegression(xs, ys);
     svg += `<line class="reg-line scatter-trend" x1="${X(xMin).toFixed(1)}" y1="${Y(reg.slope * xMin + reg.intercept).toFixed(1)}" x2="${X(xMax).toFixed(1)}" y2="${Y(reg.slope * xMax + reg.intercept).toFixed(1)}" />`;
-    trendLabel = `yield = ${reg.slope.toFixed(2)} &times; protein ${reg.intercept >= 0 ? "+" : "&minus;"} ${Math.abs(reg.intercept).toFixed(1)}`;
+    trendLabel = `protein = ${reg.slope.toFixed(3)} &times; yield ${reg.intercept >= 0 ? "+" : "&minus;"} ${Math.abs(reg.intercept).toFixed(2)}`;
   }
 
   pts.forEach(p => {
-    svg += `<circle class="dot" cx="${X(p.protein_pct).toFixed(1)}" cy="${Y(p.yield_bu_ac).toFixed(1)}" r="5">`
+    svg += `<circle class="dot" cx="${X(p.yield_bu_ac).toFixed(1)}" cy="${Y(p.protein_pct).toFixed(1)}" r="5">`
          + `<title>${p.variety}: ${p.yield_bu_ac} bu/a, ${p.protein_pct}% protein</title></circle>`;
   });
   svg += `</svg>`;
-  host.innerHTML = (trendLabel ? `<div class="hint scatter-trend-label">Trendline: ${trendLabel} &mdash; the whole-selection tendency for higher-protein entries to yield less, not a claim about any one variety.</div>` : "") + svg;
+  host.innerHTML = (trendLabel ? `<div class="hint scatter-trend-label">Trendline: ${trendLabel} &mdash; the whole-selection tendency for higher-yielding entries to run lower protein, not a claim about any one variety.</div>` : "") + svg;
 }
 
 function renderVarieties(cell) {
