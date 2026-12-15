@@ -2614,19 +2614,47 @@ function drawLocationMap(host, legendHost) {
   const w = 600, h = 380, pad = 24;
   const { X, Y } = sdProjection(w, h, pad);
 
-  let svg = `<svg viewBox="0 0 ${w} ${h}" class="sd-map-svg">${sdMapBackground(X, Y)}`;
-
+  // Some sites run two side-by-side trials at the same physical location
+  // (e.g. Brookings vs. Brookings-Fungicide) -- group same-coordinate names
+  // so their pins can be nudged apart instead of stacking exactly on top of
+  // each other. Rounded rather than exact-equal so near-duplicate GPS
+  // readings for the same town still group.
+  const groups = {};
   names.forEach(name => {
     const { lat, lon } = coords[name];
-    const region = locations[name];
-    const inView = state.scope === "Statewide" || state.scope === region || state.scope === name;
-    const isPicked = state.scope === name;
-    const cx = X(lon).toFixed(1), cy = Y(lat).toFixed(1);
-    svg += `<g class="map-pin${isPicked ? " active" : ""}" data-location="${name}">`
-         + `<circle cx="${cx}" cy="${cy}" r="${isPicked ? 8 : 5.5}" fill="${REGION_COLOR[region] || "#888"}" opacity="${inView ? 1 : 0.3}">`
-         + `<title>${name} (${region})</title></circle>`
-         + `<text class="pin-label" x="${cx}" y="${(Number(cy) - 10).toFixed(1)}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${name}</text>`
-         + `</g>`;
+    const key = `${lat.toFixed(3)},${lon.toFixed(3)}`;
+    (groups[key] = groups[key] || []).push(name);
+  });
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" class="sd-map-svg">${sdMapBackground(X, Y)}`;
+
+  Object.values(groups).forEach(group => {
+    group.forEach((name, i) => {
+      const { lat, lon } = coords[name];
+      const region = locations[name];
+      const inView = state.scope === "Statewide" || state.scope === region || state.scope === name;
+      const isPicked = state.scope === name;
+      const r = isPicked ? 8 : 5.5;
+      // Nudge same-site pins apart along a short horizontal offset so both
+      // stay visible, overlapping slightly rather than fully coinciding.
+      const offset = group.length > 1 ? (i - (group.length - 1) / 2) * (r + 2) : 0;
+      const cx = (X(lon) + offset).toFixed(1), cy = Y(lat).toFixed(1);
+      // A trial named "<Site>-Fungicide" gets a red ring around its dot so
+      // it reads as a variant of the plain site right next to it, rather
+      // than an unrelated location.
+      const isFungicideTrial = /-fungicide$/i.test(name);
+      const labelY = group.length > 1 && i % 2 === 1
+        ? (Number(cy) + r + 14).toFixed(1)
+        : (Number(cy) - 10).toFixed(1);
+      svg += `<g class="map-pin${isPicked ? " active" : ""}" data-location="${name}">`
+           + (isFungicideTrial
+               ? `<circle class="fungicide-ring" cx="${cx}" cy="${cy}" r="${(r + 2.5).toFixed(1)}" fill="none" opacity="${inView ? 1 : 0.3}"><title>${name} (${region}) -- fungicide trial</title></circle>`
+               : "")
+           + `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${REGION_COLOR[region] || "#888"}" opacity="${inView ? 1 : 0.3}">`
+           + `<title>${name} (${region})${isFungicideTrial ? " -- fungicide trial" : ""}</title></circle>`
+           + `<text class="pin-label" x="${cx}" y="${labelY}" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">${name}</text>`
+           + `</g>`;
+    });
   });
   svg += `</svg>`;
   host.innerHTML = svg;
@@ -2635,9 +2663,10 @@ function drawLocationMap(host, legendHost) {
   });
 
   if (legendHost) {
+    const hasFungicideTrial = names.some(name => /-fungicide$/i.test(name));
     legendHost.innerHTML = Object.entries(REGION_COLOR).map(([region, color]) =>
       `<span class="legend-item"><span class="legend-dot" style="background:${color}"></span>${region}</span>`
-    ).join("");
+    ).join("") + (hasFungicideTrial ? `<span class="legend-item"><span class="legend-dot legend-dot-fungicide"></span>Fungicide trial</span>` : "");
   }
 }
 
