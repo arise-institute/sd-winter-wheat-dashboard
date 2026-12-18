@@ -1,12 +1,12 @@
 {
   "symbol": "KE=F",
   "contract_label": "KC HRW Wheat Futures,Mar-2027",
-  "price_per_bu": 5.9225,
-  "change_per_bu": 0.005,
-  "change_pct": 0.084,
-  "day_high_per_bu": 5.99,
-  "day_low_per_bu": 5.8475,
-  "market_time_epoch": 1797532148,
+  "price_per_bu": 6.01,
+  "change_per_bu": 0.045,
+  "change_pct": 0.754,
+  "day_high_per_bu": 6.03,
+  "day_low_per_bu": 5.9225,
+  "market_time_epoch": 1797617606,
   "source": "Yahoo Finance (public chart API), symbol KE=F",
   "source_url": "https://finance.yahoo.com/quote/KE=F/",
   "note": "Front-month continuous KC HRW wheat futures (CBOT). Delayed quote, for reference only -- not a cash bid at any specific elevator."
