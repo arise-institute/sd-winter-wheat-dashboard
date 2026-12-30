@@ -1,6 +1,6 @@
 {
-  "report_date": "2026-12-29",
-  "fetched_at_utc": "2026-12-29T20:57:54.629603Z",
+  "report_date": "2026-12-30",
+  "fetched_at_utc": "2026-12-30T23:36:20.913948Z",
   "source": "USDA AMS / SD Dept. of Ag Market News - South Dakota Daily Grain Bids (report 3186)",
   "source_url": "https://www.ams.usda.gov/mnreports/AMS_3186.pdf",
   "futures_settlements": [
@@ -10,31 +10,31 @@
       "contracts": [
         {
           "month": "Mar 27",
-          "price_cents_per_bu": 445.75
+          "price_cents_per_bu": 444.0
         },
         {
           "month": "May 27",
-          "price_cents_per_bu": 456.5
+          "price_cents_per_bu": 454.5
         },
         {
           "month": "Jul 27",
-          "price_cents_per_bu": 465.25
+          "price_cents_per_bu": 463.25
         },
         {
           "month": "Sep 27",
-          "price_cents_per_bu": 467.25
+          "price_cents_per_bu": 465.75
         },
         {
           "month": "Dec 27",
-          "price_cents_per_bu": 482.5
+          "price_cents_per_bu": 481.25
         },
         {
           "month": "Mar 28",
-          "price_cents_per_bu": 495.75
+          "price_cents_per_bu": 494.5
         },
         {
           "month": "May 28",
-          "price_cents_per_bu": 503.25
+          "price_cents_per_bu": 502.25
         }
       ]
     },
@@ -44,31 +44,31 @@
       "contracts": [
         {
           "month": "Jan 27",
-          "price_cents_per_bu": 1265.75
+          "price_cents_per_bu": 1266.25
         },
         {
           "month": "Mar 27",
-          "price_cents_per_bu": 1261.25
+          "price_cents_per_bu": 1260.25
         },
         {
           "month": "May 27",
-          "price_cents_per_bu": 1265.0
+          "price_cents_per_bu": 1263.75
         },
         {
           "month": "Jul 27",
-          "price_cents_per_bu": 1269.0
+          "price_cents_per_bu": 1267.25
         },
         {
           "month": "Aug 27",
-          "price_cents_per_bu": 1248.0
+          "price_cents_per_bu": 1246.5
         },
         {
           "month": "Sep 27",
-          "price_cents_per_bu": 1213.0
+          "price_cents_per_bu": 1212.0
         },
         {
           "month": "Nov 27",
-          "price_cents_per_bu": 1210.0
+          "price_cents_per_bu": 1208.75
         }
       ]
     },
@@ -78,31 +78,31 @@
       "contracts": [
         {
           "month": "Mar 27",
-          "price_cents_per_bu": 548.25
+          "price_cents_per_bu": 551.0
         },
         {
           "month": "May 27",
-          "price_cents_per_bu": 557.0
+          "price_cents_per_bu": 559.75
         },
         {
           "month": "Jul 27",
-          "price_cents_per_bu": 567.0
+          "price_cents_per_bu": 569.0
         },
         {
           "month": "Sep 27",
-          "price_cents_per_bu": 582.0
+          "price_cents_per_bu": 583.75
         },
         {
           "month": "Dec 27",
-          "price_cents_per_bu": 603.25
+          "price_cents_per_bu": 605.0
         },
         {
           "month": "Mar 28",
-          "price_cents_per_bu": 621.25
+          "price_cents_per_bu": 622.75
         },
         {
           "month": "May 28",
-          "price_cents_per_bu": 630.5
+          "price_cents_per_bu": 632.0
         }
       ]
     },
@@ -112,31 +112,31 @@
       "contracts": [
         {
           "month": "Mar 27",
-          "price_cents_per_bu": 357.5
+          "price_cents_per_bu": 356.0
         },
         {
           "month": "May 27",
-          "price_cents_per_bu": 364.75
+          "price_cents_per_bu": 363.5
         },
         {
           "month": "Jul 27",
-          "price_cents_per_bu": 369.5
-        },
-        {
-          "month": "Sep 27",
-          "price_cents_per_bu": 374.25
-        },
-        {
-          "month": "Dec 27",
           "price_cents_per_bu": 368.25
         },
         {
+          "month": "Sep 27",
+          "price_cents_per_bu": 373.0
+        },
+        {
+          "month": "Dec 27",
+          "price_cents_per_bu": 367.0
+        },
+        {
           "month": "Mar 28",
-          "price_cents_per_bu": 361.5
+          "price_cents_per_bu": 360.25
         },
         {
           "month": "May 28",
-          "price_cents_per_bu": 367.5
+          "price_cents_per_bu": 366.25
         }
       ]
     },
@@ -146,31 +146,31 @@
       "contracts": [
         {
           "month": "Mar 27",
-          "price_cents_per_bu": 587.5
+          "price_cents_per_bu": 589.5
         },
         {
           "month": "May 27",
-          "price_cents_per_bu": 594.0
+          "price_cents_per_bu": 595.75
         },
         {
           "month": "Jul 27",
-          "price_cents_per_bu": 599.75
+          "price_cents_per_bu": 601.5
         },
         {
           "month": "Sep 27",
-          "price_cents_per_bu": 612.5
+          "price_cents_per_bu": 614.0
         },
         {
           "month": "Dec 27",
-          "price_cents_per_bu": 631.5
+          "price_cents_per_bu": 632.75
         },
         {
           "month": "Mar 28",
-          "price_cents_per_bu": 646.0
+          "price_cents_per_bu": 647.0
         },
         {
           "month": "May 28",
-          "price_cents_per_bu": 650.75
+          "price_cents_per_bu": 651.5
         }
       ]
     },
@@ -180,27 +180,27 @@
       "contracts": [
         {
           "month": "Mar 27",
-          "price_cents_per_bu": 615.5
+          "price_cents_per_bu": 618.0
         },
         {
           "month": "May 27",
-          "price_cents_per_bu": 623.75
+          "price_cents_per_bu": 626.25
         },
         {
           "month": "Jul 27",
-          "price_cents_per_bu": 633.25
+          "price_cents_per_bu": 635.75
         },
         {
           "month": "Sep 27",
-          "price_cents_per_bu": 642.5
+          "price_cents_per_bu": 645.0
         },
         {
           "month": "Dec 27",
-          "price_cents_per_bu": 658.25
+          "price_cents_per_bu": 661.0
         },
         {
           "month": "Mar 28",
-          "price_cents_per_bu": 670.0
+          "price_cents_per_bu": 674.0
         }
       ]
     }
@@ -212,11 +212,11 @@
       "grade_or_protein": "Ordinary",
       "basis": "-90.00H",
       "basis_change": "UNCH",
-      "price_low": 4.975,
-      "price_high": 4.975,
-      "price_change": "UP 0.0850",
-      "average": 4.975,
-      "year_ago": 4.27
+      "price_low": 4.995,
+      "price_high": 4.995,
+      "price_change": "UP 0.0200",
+      "average": 4.995,
+      "year_ago": 4.1975
     },
     {
       "region": "Northeast",
@@ -224,11 +224,11 @@
       "grade_or_protein": "Ordinary",
       "basis": "-150.00H to -95.00H",
       "basis_change": "UNCH",
-      "price_low": 4.375,
-      "price_high": 4.925,
-      "price_change": "UP 0.0850",
-      "average": 4.685,
-      "year_ago": 4.134
+      "price_low": 4.395,
+      "price_high": 4.945,
+      "price_change": "UP 0.0200",
+      "average": 4.705,
+      "year_ago": 4.0615
     },
     {
       "region": "Central",
@@ -236,11 +236,11 @@
       "grade_or_protein": "Ordinary",
       "basis": "-100.00H to -90.00H",
       "basis_change": "UNCH",
-      "price_low": 4.875,
-      "price_high": 4.975,
-      "price_change": "UP 0.0850",
-      "average": 4.925,
-      "year_ago": 4.27
+      "price_low": 4.895,
+      "price_high": 4.995,
+      "price_change": "UP 0.0200",
+      "average": 4.945,
+      "year_ago": 4.1975
     },
     {
       "region": "East Central",
@@ -248,11 +248,11 @@
       "grade_or_protein": "Ordinary",
       "basis": "-140.00H to -100.00H",
       "basis_change": "UNCH",
-      "price_low": 4.475,
-      "price_high": 4.875,
-      "price_change": "UP 0.0850",
-      "average": 4.725,
-      "year_ago": 4.08
+      "price_low": 4.495,
+      "price_high": 4.895,
+      "price_change": "UP 0.0200",
+      "average": 4.745,
+      "year_ago": 4.0075
     }
   ],
   "hrs_wheat_bids": [
@@ -262,11 +262,11 @@
       "grade_or_protein": "14.0%",
       "basis": "-65.00H to -55.00H",
       "basis_change": "UNCH",
-      "price_low": 5.505,
-      "price_high": 5.605,
-      "price_change": "UP 0.0175",
-      "average": 5.535,
-      "year_ago": 5.095
+      "price_low": 5.53,
+      "price_high": 5.63,
+      "price_change": "UP 0.0250",
+      "average": 5.56,
+      "year_ago": 5.05
     },
     {
       "region": "Northeast",
@@ -274,11 +274,11 @@
       "grade_or_protein": "14.0%",
       "basis": "-107.00H to -55.00H",
       "basis_change": "UNCH",
-      "price_low": 5.085,
-      "price_high": 5.605,
-      "price_change": "UP 0.0175",
-      "average": 5.3988,
-      "year_ago": 5.08
+      "price_low": 5.11,
+      "price_high": 5.63,
+      "price_change": "UP 0.0250",
+      "average": 5.4238,
+      "year_ago": 5.035
     },
     {
       "region": "Central",
@@ -286,11 +286,11 @@
       "grade_or_protein": "14.0%",
       "basis": "-65.00H to -55.00H",
       "basis_change": "UNCH",
-      "price_low": 5.505,
-      "price_high": 5.605,
-      "price_change": "UP 0.0175",
-      "average": 5.555,
-      "year_ago": 5.135
+      "price_low": 5.53,
+      "price_high": 5.63,
+      "price_change": "UP 0.0250",
+      "average": 5.58,
+      "year_ago": 5.09
     },
     {
       "region": "East Central",
@@ -298,11 +298,11 @@
       "grade_or_protein": "14.0%",
       "basis": "-70.00H to -65.00H",
       "basis_change": "UNCH",
-      "price_low": 5.455,
-      "price_high": 5.505,
-      "price_change": "UP 0.0175",
-      "average": 5.48,
-      "year_ago": 4.935
+      "price_low": 5.48,
+      "price_high": 5.53,
+      "price_change": "UP 0.0250",
+      "average": 5.505,
+      "year_ago": 4.875
     }
   ]
 }
